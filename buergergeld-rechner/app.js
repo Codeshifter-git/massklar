@@ -1,4 +1,4 @@
-// Bürgergeld-Rechner — Anspruch aus Regelbedarf, Miete und Einkommen.
+// Grundsicherungsgeld-Rechner — Anspruch aus Regelbedarf, Miete und Einkommen.
 // Regelsätze 2026 (BMAS): allein 563 €, Partner je 506 €, Kinder 357 / 390 /
 // 471 €, 18–24: 451 €. Kindergeld 259 € je Kind bis 17, Sofortzuschlag 25 €.
 // Freibetrag § 11b SGB II: 100 € frei, dann 20 % bis 520 €, 30 % bis 1.000 €,
