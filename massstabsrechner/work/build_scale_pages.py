@@ -70,7 +70,7 @@ DATA = {
         use_line="Für Zimmer und Wohnungen.", use_short="Zimmer, Wohnungen",
         map_label="ZIMMERPLAN",
         example="Ein Beispiel: Ein Zimmer ist auf dem Plan 16 cm lang — in echt sind das 4 m (16 × 25 = 400 cm).",
-        wofuer=("1:25 ist der Maßstab für ein einzelnes Zimmer. Ein Zimmer von 4 m × 3 m ist auf dem Plan 16 cm × 12 cm groß — das passt auf ein A4-Blatt, und man kann noch jeden Schrank und jedes Bett einzeichnen. Wer eine Wohnung einrichten will, zeichnet jedes Zimmer in 1:25 und schiebt die Möbel auf dem Papier hin und her, statt sie in echt zu rücken. Ein Bett von 2 m Länge ist auf dem Plan 8 cm lang, ein Kleiderschrank von 60 cm Tiefe nur 2,4 cm. Auch Modellautos gibt es in 1:25, vor allem in den USA — ein Auto von 4,5 m wird dort 18 cm lang."),
+        wofuer=("1:25 ist der Maßstab für ein einzelnes Zimmer. Ein Zimmer von 4 m × 3 m ist auf dem Plan 16 cm × 12 cm groß — das passt auf ein A4-Blatt, und man kann noch jeden Schrank und jedes Bett einzeichnen. Wer eine Wohnung einrichten will, zeichnet <a href=\"../../quadratmeter-rechner/\">jedes Zimmer</a> in 1:25 und schiebt die Möbel auf dem Papier hin und her, statt sie in echt zu rücken. Ein Bett von 2 m Länge ist auf dem Plan 8 cm lang, ein Kleiderschrank von 60 cm Tiefe nur 2,4 cm. Auch Modellautos gibt es in 1:25, vor allem in den USA — ein Auto von 4,5 m wird dort 18 cm lang."),
         tipp="Tipp: Bei 1:25 ist 1 cm auf dem Plan genau 25 cm in echt — ein Viertelmeter. Das macht das Rechnen im Kopf leicht: 4 cm sind ein Meter, 8 cm sind zwei Meter, 12 cm sind drei Meter. Wenn du einen Raumplan schnell prüfen willst, zähl einfach die Zentimeter und teil sie durch vier — das Ergebnis ist die Länge in Metern.",
         step1=("Nimm die Länge auf dem Plan mal die Maßstabszahl. Bei 1:25 werden aus 3 cm auf dem Plan 75 cm in echt.",
                "3 cm × 25 = 75 cm"),
@@ -84,7 +84,7 @@ DATA = {
         use_line="Für Grundrisse und Wohnungen.", use_short="Wohnungsgrundrisse",
         map_label="GRUNDRISS",
         example="Ein Beispiel: Eine Wand ist auf dem Plan 6 cm lang — in echt sind das 3 m (6 × 50 = 300 cm).",
-        wofuer=("1:50 ist der Standardmaßstab für Wohnungsgrundrisse — in Deutschland und in fast ganz Europa. Eine Wohnung von 10 m × 8 m ist auf dem Plan 20 cm × 16 cm groß und passt damit genau auf ein A4-Blatt. Darum liegt fast jedem Mietvertrag und jeder Wohnungsanzeige ein Grundriss in 1:50 bei: Man sieht auf einen Blick, wo die Küche ist, wie groß das Bad ist und ob das Sofa an die Wand passt. Ein Sofa von 2,20 m ist auf dem Plan 4,4 cm lang, eine Tür von 90 cm Breite nur 1,8 cm. Wer Möbel kaufen will, misst sie zu Hause nach und zeichnet sie in den Grundriss ein, bevor er sie bestellt."),
+        wofuer=("1:50 ist der Standardmaßstab für <a href=\"../../quadratmeter-rechner/\">Wohnungsgrundrisse</a> — in Deutschland und in fast ganz Europa. Eine Wohnung von 10 m × 8 m ist auf dem Plan 20 cm × 16 cm groß und passt damit genau auf ein A4-Blatt. Darum liegt fast jedem Mietvertrag und jeder Wohnungsanzeige ein Grundriss in 1:50 bei: Man sieht auf einen Blick, wo die Küche ist, wie groß das Bad ist und ob das Sofa an die Wand passt. Ein Sofa von 2,20 m ist auf dem Plan 4,4 cm lang, eine Tür von 90 cm Breite nur 1,8 cm. Wer Möbel kaufen will, misst sie zu Hause nach und zeichnet sie in den Grundriss ein, bevor er sie bestellt."),
         tipp="Tipp: Bei 1:50 ist 1 cm auf dem Plan genau ein halber Meter in echt. 2 cm sind ein Meter, 10 cm sind fünf Meter — darum lässt sich mit 1:50 so leicht im Kopf rechnen. Achtung bei alten Plänen: Manche wurden beim Kopieren verkleinert, dann stimmt der Maßstab nicht mehr. Verlass dich in dem Fall auf die Maßangaben, die auf dem Plan stehen, nicht auf dein Lineal.",
         step1=("Nimm die Länge auf dem Plan mal die Maßstabszahl. Bei 1:50 werden aus 3 cm auf dem Plan 150 cm — also 1,5 m — in echt.",
                "3 cm × 50 = 150 cm = 1,5 m"),
@@ -98,7 +98,7 @@ DATA = {
         use_line="Für Baupläne und Grundrisse.", use_short="Baupläne, Grundrisse",
         map_label="BAUPLAN",
         example="Ein Beispiel: Eine Wand ist auf dem Grundriss 5 cm lang — in echt sind das 5 m (5 × 100 = 500 cm).",
-        wofuer=("1:100 ist der Maßstab, in dem die meisten Häuser geplant werden. Ein Haus von 10 m × 8 m ist auf dem Plan 10 cm × 8 cm groß — das passt auf ein A4-Blatt, und man sieht trotzdem jedes Zimmer. Bauanträge enthalten fast immer Grundrisse in 1:100, weil das Bauamt damit arbeiten kann, ohne dass der Plan riesig wird. Eine Wand von 5 m ist auf dem Plan 5 cm lang, ein Fenster von 1,20 m nur 1,2 cm. Wer ein Haus kauft oder baut, bekommt die Pläne in 1:100 — und wer sie liest, muss nur die Zentimeter mal 100 nehmen, um die echten Meter zu bekommen."),
+        wofuer=("1:100 ist der Maßstab, in dem die meisten Häuser geplant werden. Ein Haus von 10 m × 8 m ist auf dem Plan 10 cm × 8 cm groß — das passt auf ein A4-Blatt, und man sieht trotzdem <a href=\"../../quadratmeter-rechner/\">jedes Zimmer</a>. Bauanträge enthalten fast immer Grundrisse in 1:100, weil das Bauamt damit arbeiten kann, ohne dass der Plan riesig wird. Eine Wand von 5 m ist auf dem Plan 5 cm lang, ein Fenster von 1,20 m nur 1,2 cm. Wer ein Haus kauft oder baut, bekommt die Pläne in 1:100 — und wer sie liest, muss nur die Zentimeter mal 100 nehmen, um die echten Meter zu bekommen."),
         tipp="Tipp: 1:100 ist der leichteste Maßstab zum Rechnen: 1 cm auf dem Plan ist genau 1 m in echt. Ein Zimmer, das auf dem Plan 4 cm breit ist, ist in echt 4 m breit — du musst gar nichts rechnen, nur die Einheit wechseln. Der häufigste Fehler ist, 1:100 mit 1:10 zu verwechseln: Bei 1:10 ist 1 cm nur 10 cm in echt, also zehnmal weniger.",
         step1=("Nimm die Länge auf dem Plan mal die Maßstabszahl. Bei 1:100 werden aus 3 cm auf dem Plan 300 cm — also 3 m — in echt.",
                "3 cm × 100 = 300 cm = 3 m"),
@@ -360,7 +360,7 @@ MORE_TOOLS = [
     ("🏠", "Indexmiete-Rechner", "Neue Nettokaltmiete aus dem Verbraucherpreisindex — mit Rechenweg und Fristen.", "../../indexmiete-rechner/"),
     ("🧱", "Quadratmeter-Rechner", "Fläche von Zimmern und Grundstücken — mit Verschnitt und Kosten.", "../../quadratmeter-rechner/"),
     ("🌙", "Schlafzyklus-Rechner", "Besser aufwachen: Schlafenszeit in 90-Minuten-Schritten planen.", "../../schlafzyklus-rechner/"),
-    ("🧾", "Bürgergeld-Rechner", "Regelbedarf, Miete und Einkommen — schätze deinen Anspruch.", "../../buergergeld-rechner/"),
+    ("🧾", "Grundsicherungsgeld-Rechner", "Regelbedarf, Miete und Einkommen — schätze deinen Anspruch.", "../../buergergeld-rechner/"),
     ("🏛️", "Grundsteuer-Rechner", "Grundsteuer im Jahr aus Grundsteuerwert, Messzahl und Hebesatz — mit Rechenweg.", "../../grundsteuer-rechner/"),
     ("💳", "Kreditrechner", "Monatsrate, Zinsen und Gesamtkosten — mit Tilgungsplan.", "../../kreditrechner/"),
     ("💶", "Brutto-Netto-Rechner", "Was bleibt vom Gehalt übrig? Steuern und Abgaben grob ausrechnen.", "../../brutto-netto-rechner/"),
@@ -547,6 +547,9 @@ def build_page(scale):
                '<a href="../../ratgeber/was-ist-ein-massstab/">')
     html = rep(html, '<a href="../ratgeber/massstab-berechnen/">',
                '<a href="../../ratgeber/massstab-berechnen/">')
+    # Quadratmeter link in the visible "Fläche" guide step: deepen its href.
+    html = rep(html, '<a href="../quadratmeter-rechner/">',
+               '<a href="../../quadratmeter-rechner/">')
 
     # --- hero ---
     html = rep(html, "<h1>Maßstabsrechner.<br><span>Für Karten, Grundrisse und Modelle.</span></h1>",
