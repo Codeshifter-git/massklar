@@ -556,12 +556,6 @@ def build_page(scale):
                f"<h1>Maßstab {label}.<br><span>{d['use_line']}</span></h1>")
     html = rep(html, '<p class="hero-description">Ein Maßstab sagt, wie viel kleiner etwas gezeichnet ist als in echt. Bei 1:25.000 ist 1 cm auf der Karte 250 m in echt. Echte Länge = Plan-Länge × Maßstabszahl.</p>',
                f'<p class="hero-description">{hero}</p>')
-    html = rep(html, "<span>STADTPLAN · 1:25.000</span>",
-               f"<span>{d['map_label']} · {label_de}</span>")
-    html = rep(html, '<div class="map-scale"><span>0</span><span class="scale-line"></span><span>500 m</span></div>',
-               f'<div class="map-scale"><span>0</span><span class="scale-line"></span><span>{bar_real}</span></div>')
-    html = rep(html, "<span><strong>1 km</strong><small>in echt</small></span>",
-               f"<span><strong>{four_real}</strong><small>in echt</small></span>")
 
     # --- calculator defaults + static result ---
     html = rep(html, 'id="scale-denominator" name="scale" type="number" min="0" step="any" value="25000"',

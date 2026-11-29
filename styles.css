@@ -1092,3 +1092,24 @@ body.has-cookie-banner .back-to-top { display: none; }
   .bruttonetto-page .example-card h3 { font-size: 16px; }
   .bruttonetto-page .example-result { flex-basis: 100%; }
 }
+
+/* Layout rebuild 2026-11-29: reset as text link, "Weitere Angaben" details,
+   Bürgergeld Kinder-Zähler, practice answers behind "Lösung anzeigen". */
+.reset-row { margin: 10px 0 0; text-align: right; }
+.reset-link { padding: 0; border: 0; background: none; color: var(--green); font: 600 13px var(--sans); cursor: pointer; }
+.reset-link:hover { text-decoration: underline; }
+.more-fields { margin: 4px 0 18px; padding: 14px 16px 16px; border: 1px solid #e2e7dc; border-radius: 12px; background: #f8faf4; }
+.more-fields summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--green); font-size: 14px; font-weight: 600; line-height: 1.5; list-style: none; cursor: pointer; }
+.more-fields summary::-webkit-details-marker { display: none; }
+.more-fields summary::after { content: "+"; color: var(--green); font: 22px var(--sans); transition: transform .2s; }
+.more-fields[open ] summary::after { transform: rotate(45deg); }
+.more-fields .field + .field { margin-top: 16px; }
+.more-fields .field:first-of-type { margin-top: 14px; }
+.bg-kinder-count { width: 64px; height: 40px; padding: 0 6px; border: 1px solid #d5dcd2; border-radius: 8px; background: #fff; color: var(--ink); font: 700 17px var(--mono); text-align: center; }
+.bg-kinder-count:focus { border-color: #82a993; outline: 0; box-shadow: 0 0 0 3px #245c4810; }
+.answer-details { margin: 12px 0 0; }
+.answer-details summary { color: var(--green); font-size: 14px; font-weight: 600; line-height: 1.5; list-style: none; cursor: pointer; }
+.answer-details summary::-webkit-details-marker { display: none; }
+.answer-details summary::after { content: " +"; font: 20px var(--sans); transition: transform .2s; }
+.answer-details[open ] summary::after { content: " \2212"; }
+.answer-details .practice-answer { margin: 8px 0 0; }

@@ -259,28 +259,24 @@ function syncKindergeldField() {
 function updateSteppers() {
   document.querySelectorAll(".bg-kinder-row").forEach(function (row) {
     const band = row.getAttribute("data-band");
-    const countEl = row.querySelector(".bg-step-count");
-    countEl.textContent = String(kids[band]);
-    row.querySelectorAll(".bg-step-btn").forEach(function (btn) {
-      const dir = Number(btn.getAttribute("data-dir"));
-      btn.disabled = (dir < 0 && kids[band] <= 0) || (dir > 0 && kids[band] >= 6);
-    });
+    const input = row.querySelector(".bg-kinder-count");
+    if (input) input.value = String(kids[band]);
   });
 }
 
-document.querySelectorAll(".bg-kinder-row").forEach(function (row) {
-  row.querySelectorAll(".bg-step-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const band = row.getAttribute("data-band");
-      const next = kids[band] + Number(btn.getAttribute("data-dir"));
-      if (next < 0 || next > 6) return;
-      kids[band] = next;
-      kindergeldManual = false;
-      syncKindergeldField();
-      updateSteppers();
-      compute();
-      save();
-    });
+document.querySelectorAll(".bg-kinder-row .bg-kinder-count").forEach(function (input) {
+  input.addEventListener("input", function () {
+    const row = input.closest(".bg-kinder-row");
+    const band = row.getAttribute("data-band");
+    let n = parseInt(input.value, 10);
+    if (isNaN(n)) n = 0;
+    if (n < 0) { n = 0; input.value = "0"; }
+    if (n > 6) { n = 6; input.value = "6"; }
+    kids[band] = n;
+    kindergeldManual = false;
+    syncKindergeldField();
+    compute();
+    save();
   });
 });
 

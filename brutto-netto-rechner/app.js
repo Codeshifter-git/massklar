@@ -18,12 +18,10 @@ const zeitraumButtons = Array.prototype.slice.call(zeitraumGrid.querySelectorAll
 const bruttoInput = document.getElementById("bn-brutto");
 const bruttoHint = document.getElementById("bn-brutto-hint");
 const stklSelect = document.getElementById("bn-stkl");
-const stklHint = document.getElementById("bn-stkl-hint");
 const bundeslandSelect = document.getElementById("bn-bundesland");
 const kinderSelect = document.getElementById("bn-kinder");
 const kvzInput = document.getElementById("bn-kvz");
-const kircheGrid = document.getElementById("bn-kirche");
-const kircheButtons = Array.prototype.slice.call(kircheGrid.querySelectorAll("[data-kirche]"));
+const kircheSelect = document.getElementById("bn-kirche");
 const rvGrid = document.getElementById("bn-rv");
 const rvButtons = Array.prototype.slice.call(rvGrid.querySelectorAll("[data-rv]"));
 const mieteInput = document.getElementById("bn-miete");
@@ -58,15 +56,6 @@ const EXAMPLES = {
   standard: { zeitraum: "monat", brutto: "3.500", stkl: "I", kinder: "0", kvz: "2,9", kirche: "nein", rv: "ja", miete: "" },
   familie: { zeitraum: "monat", brutto: "2.500", stkl: "III", kinder: "2", kvz: "2,9", kirche: "nein", rv: "ja", miete: "" },
   midijob: { zeitraum: "monat", brutto: "1.000", stkl: "I", kinder: "0", kvz: "2,9", kirche: "nein", rv: "ja", miete: "" }
-};
-
-const STKL_TEXTE = {
-  I: "I — ledig, ohne Kinder. Die Steuerklasse steht auf deiner Lohnabrechnung.",
-  II: "II — alleinerziehend mit Kind. Entlastungsbetrag 4.260 € im Jahr, plus 240 € je weiterem Kind.",
-  III: "III — verheiratet, dein Partner verdient weniger. Die Steuer ist niedrig, dein Partner zahlt in Klasse V mehr.",
-  IV: "IV — verheiratet, ihr verdient beide ähnlich viel. Jeder zahlt seine eigene Steuer.",
-  V: "V — verheiratet, dein Partner verdient mehr (Klasse III). Die Steuer ist hoch — am Jahresende gleicht die Steuererklärung das aus.",
-  VI: "VI — zweiter Job. Keine Pauschbeträge: Das zu versteuernde Einkommen ist das Brutto minus Vorsorgepauschale."
 };
 
 const fmtGeld = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 });
@@ -281,7 +270,7 @@ function readState() {
   const bundesland = bundeslandSelect.value;
   const kinder = parseInt(kinderSelect.value, 10);
   const kvz = parseDeutsch(kvzInput.value);
-  const kirche = kircheButtons.find(b => b.getAttribute("aria-pressed") === "true").dataset.kirche === "ja";
+  const kirche = kircheSelect.value === "ja";
   const rvPflichtig = rvButtons.find(b => b.getAttribute("aria-pressed") === "true").dataset.rv === "ja";
   const miete = parseDeutsch(mieteInput.value);
   return { zeitraum, brutto, stkl, bundesland, kinder, kvz, kirche, rvPflichtig, miete };
@@ -298,11 +287,10 @@ function applyState(s) {
     ? "Dein Brutto im Jahr — so wie es auf deinem Arbeitsvertrag steht. Der Rechner teilt es durch 12."
     : "Dein Brutto im Monat — so wie es auf deinem Arbeitsvertrag oder deiner Lohnabrechnung steht.";
   stklSelect.value = s.stkl;
-  stklHint.textContent = STKL_TEXTE[s.stkl];
   bundeslandSelect.value = s.bundesland;
   kinderSelect.value = String(s.kinder);
   kvzInput.value = s.kvz;
-  setMode(kircheGrid, kircheButtons, "kirche", s.kirche);
+  kircheSelect.value = s.kirche;
   setMode(rvGrid, rvButtons, "rv", s.rv);
   mieteInput.value = s.miete;
 }
@@ -439,7 +427,6 @@ function buildNettoTabelle() {
 klassenTbody.querySelectorAll(".bn-row").forEach(tr => {
   tr.addEventListener("click", () => {
     stklSelect.value = tr.dataset.stkl;
-    stklHint.textContent = STKL_TEXTE[tr.dataset.stkl];
     if (tr.dataset.stkl === "II" && kinderSelect.value === "0") kinderSelect.value = "1";
     render();
     document.getElementById("rechner").scrollIntoView({ behavior: "smooth" });
@@ -463,11 +450,8 @@ zeitraumButtons.forEach(btn => {
   });
 });
 
-kircheButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    setMode(kircheGrid, kircheButtons, "kirche", btn.dataset.kirche);
-    render();
-  });
+kircheSelect.addEventListener("change", () => {
+  render();
 });
 
 rvButtons.forEach(btn => {
@@ -478,7 +462,6 @@ rvButtons.forEach(btn => {
 });
 
 stklSelect.addEventListener("change", () => {
-  stklHint.textContent = STKL_TEXTE[stklSelect.value];
   render();
 });
 

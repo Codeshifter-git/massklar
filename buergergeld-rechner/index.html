@@ -19,7 +19,7 @@
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
     <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../styles.min.css?v=19">
+    <link rel="stylesheet" href="../styles.min.css?v=20">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -83,27 +83,10 @@
           <p class="hero-description">Seit 1. Juli 2026 heißt die Leistung offiziell Grundsicherungsgeld (früher Bürgergeld) — an der Höhe hat sich dadurch nichts geändert. Alleinstehend bekommst du 563 € Regelbedarf im Monat, dazu die Miete. Bei 520 € Warmmiete sind das 1.083 € Bedarf im Monat.</p>
           <a class="text-link" href="#rechner">Grundsicherungsgeld berechnen ↓</a>
         </div>
-        <div class="hero-visual">
-          <div class="bg-card" aria-hidden="true">
-            <div class="bg-card-top"><span>ALLEINSTEHEND · 563 €</span><span class="bg-badge">NUR EIN RICHTWERT</span></div>
-            <div class="bg-card-value">1.083 €</div>
-            <div class="bg-card-cat">Anspruch im Monat</div>
-            <p class="bg-card-note">563 € Regelbedarf + 520 € Miete — ohne Einkommen.</p>
-          </div>
-          <span class="hero-index">11 / 14</span>
-        </div>
       </section>
       <section class="calculator-section" id="rechner">
-        <div class="section-heading">
-          <h2>Grundsicherungsgeld-Rechner</h2>
-          <p class="section-sub">Regelbedarf, Miete und Einkommen — kostenlos</p>
-        </div>
         <div class="calculator">
           <div class="calc-main">
-            <div class="calc-toolbar">
-              <span class="live-indicator"><span class="live-dot" aria-hidden="true"></span>Live gerechnet · Stand: November 2026</span>
-              <button class="reset-button" id="buergergeld-reset" type="button">Zurücksetzen ⟲</button>
-            </div>
             <form id="buergergeld-form" novalidate>
               <div class="field">
                 <label id="haushalt-label">Haushalt</label>
@@ -111,41 +94,24 @@
                   <button class="mode-btn" type="button" data-household="single" aria-pressed="true">Alleinstehend</button>
                   <button class="mode-btn" type="button" data-household="partner" aria-pressed="false">Mit Partner</button>
                 </div>
-                <p class="field-hint">Ein Partner im Haushalt zählt mit 506 € Regelbedarf. Eine WG zählt nicht als Bedarfsgemeinschaft — nur die eigene Bedarfsgemeinschaft.</p>
               </div>
               <fieldset class="bg-kinder">
                 <legend>Kinder in der Bedarfsgemeinschaft</legend>
                 <div class="bg-kinder-row" data-band="0-5">
                   <span class="bg-kinder-label">Kinder 0–5 Jahre<small>357 € Regelbedarf je Kind</small></span>
-                  <span class="bg-stepper">
-                    <button class="bg-step-btn" type="button" data-dir="-1" aria-label="Ein Kind weniger (0–5 Jahre)">−</button>
-                    <span class="bg-step-count" aria-live="polite">0</span>
-                    <button class="bg-step-btn" type="button" data-dir="1" aria-label="Ein Kind mehr (0–5 Jahre)">+</button>
-                  </span>
+                  <input type="number" class="bg-kinder-count" min="0" max="6" step="1" inputmode="numeric" value="0" aria-label="Anzahl Kinder 0–5 Jahre">
                 </div>
                 <div class="bg-kinder-row" data-band="6-13">
                   <span class="bg-kinder-label">Kinder 6–13 Jahre<small>390 € Regelbedarf je Kind</small></span>
-                  <span class="bg-stepper">
-                    <button class="bg-step-btn" type="button" data-dir="-1" aria-label="Ein Kind weniger (6–13 Jahre)">−</button>
-                    <span class="bg-step-count" aria-live="polite">0</span>
-                    <button class="bg-step-btn" type="button" data-dir="1" aria-label="Ein Kind mehr (6–13 Jahre)">+</button>
-                  </span>
+                  <input type="number" class="bg-kinder-count" min="0" max="6" step="1" inputmode="numeric" value="0" aria-label="Anzahl Kinder 6–13 Jahre">
                 </div>
                 <div class="bg-kinder-row" data-band="14-17">
                   <span class="bg-kinder-label">Kinder 14–17 Jahre<small>471 € Regelbedarf je Kind</small></span>
-                  <span class="bg-stepper">
-                    <button class="bg-step-btn" type="button" data-dir="-1" aria-label="Ein Kind weniger (14–17 Jahre)">−</button>
-                    <span class="bg-step-count" aria-live="polite">0</span>
-                    <button class="bg-step-btn" type="button" data-dir="1" aria-label="Ein Kind mehr (14–17 Jahre)">+</button>
-                  </span>
+                  <input type="number" class="bg-kinder-count" min="0" max="6" step="1" inputmode="numeric" value="0" aria-label="Anzahl Kinder 14–17 Jahre">
                 </div>
                 <div class="bg-kinder-row" data-band="18-24">
                   <span class="bg-kinder-label">Kinder 18–24 Jahre<small>451 € Regelbedarf je Kind</small></span>
-                  <span class="bg-stepper">
-                    <button class="bg-step-btn" type="button" data-dir="-1" aria-label="Ein Kind weniger (18–24 Jahre)">−</button>
-                    <span class="bg-step-count" aria-live="polite">0</span>
-                    <button class="bg-step-btn" type="button" data-dir="1" aria-label="Ein Kind mehr (18–24 Jahre)">+</button>
-                  </span>
+                  <input type="number" class="bg-kinder-count" min="0" max="6" step="1" inputmode="numeric" value="0" aria-label="Anzahl Kinder 18–24 Jahre">
                 </div>
                 <p class="field-hint">Kindergeld (259 € je Kind bis 17) wird unten automatisch eingetragen — du kannst den Wert ändern.</p>
               </fieldset>
@@ -153,7 +119,6 @@
                 <label>Mehrbedarfe</label>
                 <label class="check-row"><input type="checkbox" id="bg-schwanger">Ich bin schwanger (ab der 13. Woche) — +95,71 €</label>
                 <label class="check-row" id="bg-allein-row"><input type="checkbox" id="bg-allein">Ich bin alleinerziehend</label>
-                <p class="field-hint">Alleinerziehend: 36 % des Regelbedarfs bei einem Kind unter 7 oder zwei bis drei Kindern unter 16, sonst 12 % je Kind (max. 60 %). Der Rechner nimmt an: Kinder 0–5 sind unter 7, Kinder bis 17 sind unter 16. Nur ohne Partner wählbar.</p>
               </div>
               <div class="input-grid">
                 <div class="field">
@@ -173,7 +138,6 @@
                 <div class="field">
                   <label for="bg-brutto">Brutto aus Arbeit</label>
                   <div class="input-with-unit"><input id="bg-brutto" inputmode="decimal" autocomplete="off" value="0"><span class="unit-suffix">€</span></div>
-                  <p class="field-hint">Der Freibetrag wird automatisch abgezogen.</p>
                 </div>
                 <div class="field">
                   <label for="bg-netto">Netto aus Arbeit <span class="field-optional">(optional)</span></label>
@@ -183,17 +147,16 @@
                 <div class="field">
                   <label for="bg-sonst">Sonstiges Einkommen</label>
                   <div class="input-with-unit"><input id="bg-sonst" inputmode="decimal" autocomplete="off" value="0"><span class="unit-suffix">€</span></div>
-                  <p class="field-hint">Z. B. Unterhalt oder Rente — wird voll angerechnet.</p>
                 </div>
               </div>
               <div class="field">
                 <label for="bg-kindergeld">Kindergeld im Monat</label>
                 <div class="input-with-unit"><input id="bg-kindergeld" inputmode="decimal" autocomplete="off" value="0"><span class="unit-suffix">€</span></div>
-                <p class="field-hint">Kindergeld wird als Einkommen des Kindes angerechnet und mindert den Anspruch. Automatisch 259 € je Kind bis 17 — änderbar.</p>
               </div>
               <p class="form-error" id="buergergeld-error" role="alert" hidden></p>
               <p class="live-hint">Schon beim Tippen neu gerechnet. Kein Konto, keine Anmeldung.</p>
             </form>
+            <p class="reset-row"><button type="button" class="reset-link" id="buergergeld-reset">Zurücksetzen</button></p>
             <div class="result-panel" id="buergergeld-result">
               <p class="result-label">DEIN ANSPRUCH (RICHTWERT)</p>
               <p class="result-value" id="result-value">1.083 €</p>
@@ -205,19 +168,8 @@
               <button class="copy-button" id="buergergeld-copy" type="button">Ergebnis kopieren</button>
             </div>
             </div>
-            <p class="calc-note">Das Ergebnis ist nur ein Richtwert zur Orientierung. Verbindlich entscheidet das Jobcenter per Bescheid. Stand: November 2026.</p>
-            <div class="preset-chips" aria-label="Beispiele laden">
-              <span class="preset-label">Beispiele:</span>
-              <button class="preset-chip" type="button" data-example="allein">Alleinstehend: 1.083 €</button>
-              <button class="preset-chip" type="button" data-example="paar">Paar + Kind: 2.018 €</button>
-              <button class="preset-chip" type="button" data-example="allein-kind">Alleinerziehend + Kind: 1.508,68 €</button>
-            </div>
+            <p class="calc-note">Das Ergebnis ist nur ein Richtwert zur Orientierung. Verbindlich entscheidet das Jobcenter per Bescheid — es prüft auch dein Vermögen und ob deine Miete angemessen ist. Stand: November 2026.</p>
           </div>
-          <aside class="calc-aside">
-            <h2>Gut zu wissen</h2>
-            <p>Der Rechner rechnet mit dem Regelbedarf — nicht mit deinem Konto. Er prüft weder dein Vermögen noch ob deine Miete angemessen ist. Das macht das Jobcenter.</p>
-            <a class="text-link" href="#anleitung">So funktioniert die Rechnung ↓</a>
-          </aside>
         </div>
         <div class="ad-slot" role="complementary" aria-label="Werbung">
           <span class="ad-label">Anzeige</span>
@@ -329,15 +281,10 @@
         <div class="guide-intro">
           <h2>So funktioniert der Grundsicherungsgeld-Rechner</h2>
           <p>Fünf Schritte — und du weißt, was dir ungefähr zusteht.</p>
-          <div class="formula-card">
-            <h3>Die Formel</h3>
-            <p class="formula">Anspruch = Regelbedarf + Mehrbedarfe + Kindersofortzuschlag + Miete − angerechnetes Einkommen − Kindergeld</p>
-            <p class="formula-example">Alleinstehend, 520 € Warmmiete, kein Einkommen: 563 € + 0 € + 0 € + 520 € − 0 € − 0 € = 1.083 €</p>
-          </div>
         </div>
         <div class="guide-steps">
           <article class="guide-step"><span class="step-number" aria-hidden="true">1</span><div><h3>Haushalt wählen</h3><p>Alleinstehend oder mit Partner — ein Partner zählt mit 506 € Regelbedarf. Und eine WG? Die ist keine Bedarfsgemeinschaft: Mitbewohner zählen nicht.</p></div></article>
-          <article class="guide-step"><span class="step-number" aria-hidden="true">2</span><div><h3>Kinder eintragen</h3><p>Tippe auf + und −, bis die Kinder nach Alter stimmen. Jedes Kind erhöht den Bedarf — und bringt 25 € Kindersofortzuschlag obendrauf.</p></div></article>
+          <article class="guide-step"><span class="step-number" aria-hidden="true">2</span><div><h3>Kinder eintragen</h3><p>Trag ein, wie viele Kinder in jeder Altersgruppe leben. Jedes Kind erhöht den Bedarf — und bringt 25 € Kindersofortzuschlag obendrauf.</p></div></article>
           <article class="guide-step"><span class="step-number" aria-hidden="true">3</span><div><h3>Miete eintragen</h3><p>Kaltmiete, Nebenkosten und Heizkosten zusammen — das sind die Kosten der Unterkunft. Das Jobcenter zahlt sie, wenn sie angemessen sind.</p></div></article>
           <article class="guide-step"><span class="step-number" aria-hidden="true">4</span><div><h3>Einkommen eintragen</h3><p><a href="../brutto-netto-rechner/">Brutto und Netto</a> aus Arbeit, dazu sonstiges Einkommen wie Unterhalt oder Rente. Den Freibetrag zieht der Rechner automatisch ab.</p></div></article>
           <article class="guide-step"><span class="step-number" aria-hidden="true">5</span><div><h3>Anspruch ablesen</h3><p>Der Rechner zieht das angerechnete Einkommen und das Kindergeld vom Bedarf ab. Was übrig bleibt, ist dein Anspruch — als Richtwert, nicht mehr.</p></div></article>
@@ -356,22 +303,30 @@
           <article class="practice-task">
             <h3>Aufgabe 1 · Alleinstehend</h3>
             <p>Du bist alleinstehend, deine Warmmiete ist 600 € und du hast kein Einkommen. Wie hoch ist dein Anspruch?</p>
-            <p class="practice-answer">Antwort: 1.163 € — 563 € Regelbedarf plus 600 € Miete.</p>
+            <details class="answer-details"><summary>Lösung anzeigen</summary>
+              <p class="practice-answer">Antwort: 1.163 € — 563 € Regelbedarf plus 600 € Miete.</p>
+            </details>
           </article>
           <article class="practice-task">
             <h3>Aufgabe 2 · Minijob</h3>
             <p>Gleiche Lage, aber jetzt hast du einen Minijob mit 520 € Brutto. Wie viel Anspruch bleibt?</p>
-            <p class="practice-answer">Antwort: 827 €. Der Bedarf ist 1.163 €, minus 336 € angerechnet — 520 € minus 184 € Freibetrag.</p>
+            <details class="answer-details"><summary>Lösung anzeigen</summary>
+              <p class="practice-answer">Antwort: 827 €. Der Bedarf ist 1.163 €, minus 336 € angerechnet — 520 € minus 184 € Freibetrag.</p>
+            </details>
           </article>
           <article class="practice-task">
             <h3>Aufgabe 3 · Paar ohne Kinder</h3>
             <p>Ihr seid ein Paar ohne Kinder, eure Warmmiete ist 700 € und ihr habt kein Einkommen. Wie hoch ist euer Anspruch?</p>
-            <p class="practice-answer">Antwort: 1.712 € — zweimal 506 € Regelbedarf plus 700 € Miete.</p>
+            <details class="answer-details"><summary>Lösung anzeigen</summary>
+              <p class="practice-answer">Antwort: 1.712 € — zweimal 506 € Regelbedarf plus 700 € Miete.</p>
+            </details>
           </article>
           <article class="practice-task">
             <h3>Aufgabe 4 · Freibetrag</h3>
             <p>Letzte Aufgabe: Du bist alleinstehend und verdienst 900 € Brutto im Monat. Wie hoch ist dein Freibetrag?</p>
-            <p class="practice-answer">Antwort: 298 € — 100 € plus 20 % von 420 € plus 30 % von 380 €.</p>
+            <details class="answer-details"><summary>Lösung anzeigen</summary>
+              <p class="practice-answer">Antwort: 298 € — 100 € plus 20 % von 420 € plus 30 % von 380 €.</p>
+            </details>
           </article>
         </div>
       </section>

@@ -23,7 +23,7 @@
     </script>
     <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../styles.min.css?v=19">
+    <link rel="stylesheet" href="../styles.min.css?v=20">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -85,33 +85,17 @@
         <div class="hero-copy">
           <p class="eyebrow">Der einfache Arbeitszeitrechner</p>
           <h1>Arbeitszeitrechner.<br><span>Stunden zwischen zwei Uhrzeiten berechnen.</span></h1>
-          <p class="hero-description">Von 08:30 bis 17:15 Uhr sind es 8 Stunden und 45 Minuten, und wenn du die 45 Minuten Pause abziehst, bleiben genau 8,00 Arbeitsstunden übrig. Hier rechnest du die Zeit zwischen zwei Uhrzeiten, ziehst die Pause ab und siehst das Ergebnis auch in Dezimalstunden — so, wie es auf dem Stundenzettel und in Excel stehen muss. Kostenlos und ohne Anmeldung.</p>
+          <p class="hero-description">Von 08:30 bis 17:15 Uhr sind es 8 Stunden und 45 Minuten — minus 45 Minuten Pause bleiben genau 8,00 Arbeitsstunden. Hier rechnest du die Zeit zwischen zwei Uhrzeiten, ziehst die Pause ab und siehst das Ergebnis auch in Dezimalstunden.</p>
           <div class="hero-actions">
             <a class="text-link" href="#rechner">Arbeitszeit berechnen ↓</a>
             <a class="text-link" href="#tabelle">Tabelle ansehen ↓</a>
           </div>
-        </div>
-        <div class="hero-visual" aria-label="Beispiel: Arbeitstag 08:30 bis 17:15 Uhr">
-          <div class="stunden-card">
-            <div class="stunden-card-top"><span>ARBEITSTAG · 08:30–17:15</span><span class="stunden-badge">8,00 STUNDEN</span></div>
-            <p class="stunden-card-value">8:00</p>
-            <p class="stunden-card-cat">Netto-Arbeitszeit</p>
-            <p class="stunden-card-note">45 Minuten Pause abgezogen</p>
-          </div>
-          <div class="floating-note"><span class="note-icon">↗</span><span><strong>8:45</strong><small>brutto</small></span><span class="note-equals">−</span><span><strong>0:45</strong><small>Pause</small></span><span class="note-equals">=</span><span><strong>8:00</strong><small>netto</small></span></div>
-          <span class="visual-orbit orbit-one"></span>
-          <span class="visual-orbit orbit-two"></span>
-          <span class="hero-index">07 / 14</span>
         </div>
       </section>
 
       <section class="calculator-section" id="rechner">
         <div class="calculator">
           <div class="calc-main">
-            <div class="calc-toolbar">
-              <span class="live-indicator"><span class="live-dot" aria-hidden="true"></span>Bereit — leg los</span>
-              <button class="reset-button" id="stunden-reset" type="button">Zurück zum Start ↺</button>
-            </div>
 
             <form id="stunden-form" novalidate>
               <span class="target-label" id="mode-label">Ich will wissen:</span>
@@ -232,6 +216,7 @@
             </div>
               <p class="live-hint">Du musst gar nicht erst auf den Knopf drücken: Sobald du tippst, steht das Ergebnis schon da.</p>
             </form>
+            <p class="reset-row"><button type="button" class="reset-link" id="stunden-reset">Zurücksetzen</button></p>
 
             <div class="result-panel" id="stunden-result" aria-live="polite">
               <p class="result-topline">DEIN ERGEBNIS ✓</p>
@@ -245,24 +230,8 @@
               </div>
             </div>
 
-            <div class="preset-chips" role="group" aria-label="Beispiele zum Ausprobieren">
-              <button class="preset-chip" type="button" data-mode="vonbis" data-start="08:00" data-end="16:30" data-pause="30">Arbeitstag 08:00–16:30 → 8:00 netto</button>
-              <button class="preset-chip" type="button" data-mode="vonbis" data-start="22:00" data-end="06:00" data-pause="30" data-nacht="1">Nachtschicht 22:00–06:00 → 7:30 netto</button>
-              <button class="preset-chip" type="button" data-mode="liste">Woche 40:30 bei 40 Soll → +0:30</button>
-            </div>
           </div>
 
-          <aside class="calc-aside">
-            <p class="aside-eyebrow">GUT ZU WISSEN</p>
-            <div class="aside-art" aria-hidden="true">
-              <span class="art-label">7,75</span>
-              <span class="art-short"></span>
-              <span class="art-long"></span>
-            </div>
-            <h2>7,45 oder 7:45?</h2>
-            <p>7,45 Stunden sind eben nicht 7 Stunden und 45 Minuten, denn 0,45 Stunden sind nur 27 Minuten. 7:45 Uhr dagegen sind 7,75 Stunden — sobald du tippst, zeigt dir der Rechner den Unterschied, damit dir der Fehler nicht auf dem Stundenzettel passiert.</p>
-            <a class="aside-link" href="#anleitung">Warum das so ist →</a>
-          </aside>
         </div>
 
         <div class="ad-slot" aria-hidden="true">
@@ -385,12 +354,6 @@
           <p class="eyebrow">Kurz erklärt</p>
           <h2>Stunden rechnen:<br><span>so funktioniert’s.</span></h2>
           <p>Stunden rechnen ist eigentlich einfach, sobald du weißt, dass eine Stunde 60 Minuten hat und eben nicht 100 — da liegt der häufigste Fehler. Die fünf Punkte unten reichen für fast jede Frage, vom normalen Arbeitstag bis zur Nachtschicht.</p>
-          <aside class="formula-card">
-            <p class="formula-eyebrow">Die Formeln, die du brauchst</p>
-            <p class="formula-main">Netto = Ende − Anfang − Pause</p>
-            <p>Dezimal rechnest du als Minuten ÷ 60, Industrieminuten als Dezimal × 100, und den Monat als Woche × 52 ÷ 12 — so sind 40 Stunden pro Woche genau 173,33 Stunden im Monat.</p>
-            <p class="formula-small">Die Pause zählt nie zur Arbeitszeit — auf den Stundenzettel kommt also immer nur die Netto-Zeit, nie die Brutto-Zeit.</p>
-          </aside>
           <aside class="formula-card">
             <p class="formula-eyebrow">So rechnest du das in Excel</p>
             <p class="formula-main">=(Ende − Anfang) * 24</p>
