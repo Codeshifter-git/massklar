@@ -4,22 +4,26 @@
     <meta charset="utf-8">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Grundsteuer Rechner 2026 – Steuer berechnen</title>
+    <title>Grundsteuer Rechner 2026 | maßklar</title>
     <meta name="description" content="Grundsteuer Rechner 2026: Jahressteuer aus Grundsteuerwert, Messzahl und Hebesatz berechnen – mit Rechenweg und Beispiel. Kostenlos.">
     <link rel="canonical" href="https://massklar-rechner.de/grundsteuer-rechner/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Grundsteuer Rechner 2026 – Steuer berechnen">
+    <meta property="og:title" content="Grundsteuer Rechner 2026 | maßklar">
     <meta property="og:description" content="Grundsteuer Rechner 2026: Jahressteuer aus Grundsteuerwert, Messzahl und Hebesatz berechnen – mit Rechenweg und Beispiel. Kostenlos.">
     <meta property="og:url" content="https://massklar-rechner.de/grundsteuer-rechner/">
     <meta property="og:site_name" content="maßklar">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Grundsteuer Rechner 2026 – Steuer berechnen">
+    <meta name="twitter:title" content="Grundsteuer Rechner 2026 | maßklar">
     <meta name="twitter:description" content="Grundsteuer Rechner 2026: Jahressteuer aus Grundsteuerwert, Messzahl und Hebesatz berechnen – mit Rechenweg und Beispiel. Kostenlos.">
     <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
     <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
     <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.min.css?v=21">
+    <style>
+      /* Grundsteuer: 4 Grundstücksarten brauchen 4 Spalten — sonst hängt die 4. allein in der 2. Zeile. Unter 681 px greift weiter die 2-spaltige Regel aus styles.css. */
+      @media (min-width: 681px) { .grundsteuer-page .mode-grid { grid-template-columns: repeat(4, 1fr); } }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -37,7 +41,7 @@
             "description": "So rechnest du deine Grundsteuer in fünf Schritten aus.",
             "step": [
               { "@type": "HowToStep", "name": "Grundsteuerwert finden", "text": "Der Grundsteuerwert steht auf dem Bescheid über den Grundsteuerwert (Feststellungsbescheid) vom Finanzamt." },
-              { "@type": "HowToStep", "name": "Messzahl nach Grundstücksart", "text": "Wohngrundstücke haben 0,31 Promille, unbebaute und andere bebaute Grundstücke 0,34 Promille (§ 15 Grundsteuergesetz)." },
+              { "@type": "HowToStep", "name": "Messzahl nach Grundstücksart", "text": "Wohngrundstücke haben 0,31 Promille, unbebaute und andere bebaute Grundstücke 0,34 Promille, Betriebe der Land- und Forstwirtschaft (Grundsteuer A) 0,55 Promille (§§ 14 und 15 Grundsteuergesetz)." },
               { "@type": "HowToStep", "name": "Messbetrag ausrechnen", "text": "Grundsteuerwert mal Messzahl ist der Messbetrag: 250.000 € mal 0,31 Promille sind 77,50 €." },
               { "@type": "HowToStep", "name": "Hebesatz eintragen", "text": "Der Hebesatz steht auf deinem Grundsteuerbescheid oder auf der Website deiner Gemeinde." },
               { "@type": "HowToStep", "name": "Jahressteuer ablesen", "text": "Messbetrag mal Hebesatz ist die Grundsteuer im Jahr. Durch 12 geteilt ist der Betrag im Monat." }
@@ -49,10 +53,10 @@
               { "@type": "Question", "name": "Wie berechnet sich die Grundsteuer?", "acceptedAnswer": { "@type": "Answer", "text": "In drei Schritten: Grundsteuerwert mal Messzahl ist der Messbetrag, Messbetrag mal Hebesatz ist die Grundsteuer im Jahr. Beispiel: 250.000 € mal 0,31 Promille sind 77,50 € Messbetrag, mal 400 % Hebesatz sind 310 € Grundsteuer im Jahr." } },
               { "@type": "Question", "name": "Was ist der Grundsteuerwert?", "acceptedAnswer": { "@type": "Answer", "text": "Der Grundsteuerwert ist der Steuerwert deines Grundstücks, den das Finanzamt feststellt. Er ist nicht der Marktwert: Er liegt meist unter dem Preis, für den du das Grundstück verkaufen könntest." } },
               { "@type": "Question", "name": "Wo steht mein Grundsteuerwert?", "acceptedAnswer": { "@type": "Answer", "text": "Auf dem Bescheid über den Grundsteuerwert — dem Feststellungsbescheid — vom Finanzamt. Der Messbetrag steht auf dem Bescheid über die Festsetzung des Grundsteuermessbetrags." } },
-              { "@type": "Question", "name": "Was ist die Messzahl?", "acceptedAnswer": { "@type": "Answer", "text": "Die Messzahl ist der Faktor aus § 15 Grundsteuergesetz: 0,31 Promille für Wohngrundstücke (Ein- und Zweifamilienhäuser, Mietwohngrundstücke, Wohnungseigentum), 0,34 Promille für unbebaute und andere bebaute Grundstücke." } },
+              { "@type": "Question", "name": "Was ist die Messzahl?", "acceptedAnswer": { "@type": "Answer", "text": "Die Messzahl ist der Faktor aus § 15 Grundsteuergesetz: 0,31 Promille für Wohngrundstücke (Ein- und Zweifamilienhäuser, Mietwohngrundstücke, Wohnungseigentum), 0,34 Promille für unbebaute und andere bebaute Grundstücke, 0,55 Promille für Betriebe der Land- und Forstwirtschaft (Grundsteuer A, § 14)." } },
               { "@type": "Question", "name": "Was ist der Hebesatz?", "acceptedAnswer": { "@type": "Answer", "text": "Der Hebesatz ist der Prozentwert, den deine Gemeinde festlegt. Er steht auf deinem Grundsteuerbescheid oder auf der Website deiner Gemeinde und kann sich jedes Jahr ändern." } },
               { "@type": "Question", "name": "Gilt der Rechner auch in Bayern?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Bayern rechnet nach einem eigenen Flächenmodell: Grundstücks- und Gebäudefläche mal Äquivalenzzahl, nicht nach dem Grundsteuerwert. Auch Hamburg, Hessen, Baden-Württemberg und Niedersachsen haben eigene Modelle. Der Rechner hier rechnet nur das Bundesmodell." } },
-              { "@type": "Question", "name": "Was ist Grundsteuer A?", "acceptedAnswer": { "@type": "Answer", "text": "Grundsteuer A gilt für Betriebe der Land- und Forstwirtschaft. Ihre Messzahl ist 0,55 Promille (§ 14 Grundsteuergesetz). Dieser Rechner ist für Grundsteuer B — Grundstücke — gebaut." } },
+              { "@type": "Question", "name": "Was ist Grundsteuer A?", "acceptedAnswer": { "@type": "Answer", "text": "Grundsteuer A gilt für Betriebe der Land- und Forstwirtschaft. Ihre Messzahl ist 0,55 Promille (§ 14 Grundsteuergesetz). Du wählst sie oben unter Grundstücksart aus — der Rechner rechnet sie genauso wie B." } },
               { "@type": "Question", "name": "Ist das Ergebnis verbindlich?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Der Rechner gibt nur einen Richtwert. Verbindlich ist der Bescheid deines Finanzamts und deiner Gemeinde. Der Hebesatz kann sich jedes Jahr ändern." } }
             ]
           }
@@ -99,6 +103,7 @@
                   <button class="mode-btn" type="button" data-art="wohnen" aria-pressed="true">Wohnen · 0,31 ‰</button>
                   <button class="mode-btn" type="button" data-art="gewerbe" aria-pressed="false">Gewerbe · 0,34 ‰</button>
                   <button class="mode-btn" type="button" data-art="unbebaut" aria-pressed="false">Unbebaut · 0,34 ‰</button>
+                  <button class="mode-btn" type="button" data-art="landwirtschaft" aria-pressed="false">Landwirtschaft (A) · 0,55 ‰</button>
                 </div>
               </div>
               <div class="field">
@@ -124,7 +129,7 @@
             <p class="calc-note">Das Ergebnis ist nur ein Richtwert. Er rechnet nur das Bundesmodell — das gilt in 11 von 16 Ländern. Bayern, Hamburg, Hessen, Baden-Württemberg und Niedersachsen haben ein eigenes Modell. Verbindlich ist der Bescheid deines Finanzamts und deiner Gemeinde — und der Hebesatz kann sich jedes Jahr ändern. Stand: November 2026.</p>
             <div class="grundsteuer-note">
               <h3>Wo steht mein Grundsteuerwert?</h3>
-              <p>Der Grundsteuerwert steht auf dem Bescheid über den Grundsteuerwert — dem Feststellungsbescheid — vom Finanzamt. Den Messbetrag findest du auf dem Bescheid über die Festsetzung des Grundsteuermessbetrags. Wichtig: Der Grundsteuerwert ist nicht der Marktwert. Er ist ein Steuerwert und liegt meist unter dem Preis, für den du das Grundstück verkaufen könntest. Für die Fläche deines Grundstücks hilft dir der <a href="../quadratmeter-rechner/">Quadratmeter-Rechner</a>.</p>
+              <p>Der Grundsteuerwert steht auf dem Bescheid über den Grundsteuerwert — dem Feststellungsbescheid — vom Finanzamt. Den Messbetrag findest du auf dem Bescheid über die Festsetzung des Grundsteuermessbetrags. Wichtig: Der Grundsteuerwert ist nicht der Marktwert. Er ist ein Steuerwert und liegt meist unter dem Preis, für den du das Grundstück verkaufen könntest. Für die Fläche deines Grundstücks hilft dir der <a href="../quadratmeter-rechner/">Quadratmeter-Rechner</a>. Wie du alles zusammenrechnest, zeigt die <a href="../ratgeber/grundsteuer-berechnen/">Anleitung zur Grundsteuer</a>.</p>
             </div>
           </div>
         </div>
@@ -180,6 +185,7 @@
               <tr><th scope="row">Wohngrundstücke</th><td>0,31 ‰</td><td>Ein- und Zweifamilienhäuser, Mietwohngrundstücke, Wohnungseigentum</td></tr>
               <tr><th scope="row">Unbebaute Grundstücke</th><td>0,34 ‰</td><td>Grundstücke ohne Gebäude</td></tr>
               <tr><th scope="row">Andere bebaute Grundstücke</th><td>0,34 ‰</td><td>Geschäftsgrundstücke, gemischt genutzte Grundstücke, Teileigentum, sonstige bebaute Grundstücke</td></tr>
+              <tr><th scope="row">Land- und Forstwirtschaft (Grundsteuer A)</th><td>0,55 ‰</td><td>Betriebe der Land- und Forstwirtschaft</td></tr>
             </tbody>
           </table>
           <p class="table-note">Quelle: § 15 Grundsteuergesetz. Für Betriebe der Land- und Forstwirtschaft gilt 0,55 ‰ (§ 14) — das ist die Grundsteuer A. In Berlin, Bremen, Saarland und Sachsen gelten andere Messzahlen; da zählt der Bescheid. Geförderter Wohnraum bekommt die Messzahl 25 % niedriger, Baudenkmäler 10 % niedriger — beides nur auf Antrag.</p>
@@ -202,7 +208,7 @@
               <tr><th scope="col">Modell</th><th scope="col">Wie wird gerechnet?</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Bundesmodell (11 Länder)</th><td>Grundsteuerwert × Messzahl (0,31 / 0,34 ‰) × Hebesatz — so rechnet dieser Rechner.</td></tr>
+              <tr><th scope="row">Bundesmodell (11 Länder)</th><td>Grundsteuerwert × Messzahl (0,31 / 0,34 / 0,55 ‰) × Hebesatz — so rechnet dieser Rechner.</td></tr>
               <tr><th scope="row">Bayern</th><td>Flächenmodell: Grundstücksfläche × 0,04 €/m² und Gebäudefläche × 0,50 €/m², Messzahl 100 % (Wohnflächen 70 %), mal Hebesatz.</td></tr>
               <tr><th scope="row">Hamburg</th><td>Flächenmodell mit Lagewert: Grundstücks- und Gebäudefläche mal Lagewert, mal Hebesatz.</td></tr>
               <tr><th scope="row">Hessen</th><td>Flächenfaktor-Modell: Fläche mal Flächenfaktor, mal Hebesatz.</td></tr>
@@ -220,14 +226,14 @@
         </div>
         <div class="guide-steps">
           <article class="guide-step"><span class="step-number" aria-hidden="true">1</span><div><h3>Grundsteuerwert finden</h3><p>Der Wert steht auf dem Bescheid über den Grundsteuerwert — dem Feststellungsbescheid — vom Finanzamt. Merke dir: Er ist ein Steuerwert, nicht der Preis, für den du das Grundstück verkaufen könntest.</p></div></article>
-          <article class="guide-step"><span class="step-number" aria-hidden="true">2</span><div><h3>Messzahl nach Grundstücksart</h3><p>Wohngrundstücke haben 0,31 Promille, unbebaute und andere bebaute Grundstücke 0,34 Promille. So steht es in § 15 Grundsteuergesetz.</p></div></article>
+          <article class="guide-step"><span class="step-number" aria-hidden="true">2</span><div><h3>Messzahl nach Grundstücksart</h3><p>Wohngrundstücke haben 0,31 Promille, unbebaute und andere bebaute Grundstücke 0,34 Promille, Betriebe der Land- und Forstwirtschaft (Grundsteuer A) 0,55 Promille. So steht es in §§ 14 und 15 Grundsteuergesetz.</p></div></article>
           <article class="guide-step"><span class="step-number" aria-hidden="true">3</span><div><h3>Messbetrag ausrechnen</h3><p>Grundsteuerwert mal Messzahl ist der Messbetrag. Bei 250.000 € mal 0,31 Promille sind das 77,50 €. Der Messbetrag steht übrigens auch auf deinem Bescheid.</p></div></article>
           <article class="guide-step"><span class="step-number" aria-hidden="true">4</span><div><h3>Hebesatz eintragen</h3><p>Der Hebesatz ist der Prozentwert deiner Gemeinde. Du findest ihn auf deinem Grundsteuerbescheid oder auf der Website deiner Gemeinde — und er kann sich jedes Jahr ändern.</p></div></article>
           <article class="guide-step"><span class="step-number" aria-hidden="true">5</span><div><h3>Jahressteuer ablesen</h3><p>Messbetrag mal Hebesatz ist die Grundsteuer im Jahr. Teilst du sie durch 12, hast du den Betrag im Monat. Bezahlt wird sie übrigens in vier Raten im Jahr.</p></div></article>
         </div>
         <div class="grundsteuer-note">
           <h3>Was der Rechner nicht rechnet</h3>
-          <p>Der Rechner rechnet nur das Bundesmodell — die Modelle von Bayern, Hamburg, Hessen, Baden-Württemberg und Niedersachsen sind nicht drin. Einen Grundsteuerwert rechnet er auch nicht aus; dafür braucht es Bodenrichtwert, Fläche und mehr. Genauso wenig die Grundsteuer A für Land- und Forstwirtschaft. Und Ermäßigungen für geförderten Wohnraum und Baudenkmäler fehlen auch. Diese Seite ist ein Rechner, keine Steuerberatung.</p>
+          <p>Der Rechner rechnet nur das Bundesmodell — die Modelle von Bayern, Hamburg, Hessen, Baden-Württemberg und Niedersachsen sind nicht drin. Einen Grundsteuerwert rechnet er auch nicht aus; dafür braucht es Bodenrichtwert, Fläche und mehr. Ermäßigungen für geförderten Wohnraum und Baudenkmäler fehlen auch. Diese Seite ist ein Rechner, keine Steuerberatung.</p>
         </div>
       </section>
       <section class="practice-section" id="ueben">
@@ -279,7 +285,7 @@
           </details>
           <details class="faq-item">
             <summary>Was ist die Messzahl?</summary>
-            <p>Die Messzahl ist der Faktor aus § 15 Grundsteuergesetz. Für Wohngrundstücke — Ein- und Zweifamilienhäuser, Mietwohngrundstücke, Wohnungseigentum — sind es 0,31 Promille. Für unbebaute und andere bebaute Grundstücke sind es 0,34 Promille.</p>
+            <p>Die Messzahl ist der Faktor aus § 15 Grundsteuergesetz. Für Wohngrundstücke — Ein- und Zweifamilienhäuser, Mietwohngrundstücke, Wohnungseigentum — sind es 0,31 Promille. Für unbebaute und andere bebaute Grundstücke sind es 0,34 Promille. Für Betriebe der Land- und Forstwirtschaft (Grundsteuer A) sind es 0,55 Promille (§ 14).</p>
           </details>
           <details class="faq-item">
             <summary>Was ist der Hebesatz?</summary>
@@ -291,7 +297,7 @@
           </details>
           <details class="faq-item">
             <summary>Was ist Grundsteuer A?</summary>
-            <p>Grundsteuer A gilt für Betriebe der Land- und Forstwirtschaft. Ihre Messzahl ist 0,55 Promille (§ 14 Grundsteuergesetz). Dieser Rechner ist für Grundsteuer B gebaut — also für Grundstücke.</p>
+            <p>Grundsteuer A gilt für Betriebe der Land- und Forstwirtschaft. Ihre Messzahl ist 0,55 Promille (§ 14 Grundsteuergesetz). Du wählst sie oben unter Grundstücksart aus — der Rechner rechnet sie genauso wie B.</p>
           </details>
           <details class="faq-item">
             <summary>Ist das Ergebnis verbindlich?</summary>
@@ -302,7 +308,7 @@
       <section class="table-section">
         <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2>Woher die Zahlen kommen.</h2></div>
         <p class="sources-line">Quellen: <a href="https://www.gesetze-im-internet.de/grstg_1973/" target="_blank" rel="noopener">Grundsteuergesetz — §§&nbsp;13, 15, 25 und 28 (Messzahl, Hebesatz, Fälligkeit)</a>; <a href="https://www.gesetze-im-internet.de/bewg/" target="_blank" rel="noopener">Bewertungsgesetz — §§&nbsp;218–257 (Grundsteuerwert, Stichtag 1.&nbsp;Januar 2022)</a>; <a href="https://www.grundsteuerreform.de/" target="_blank" rel="noopener">grundsteuerreform.de — das offizielle Portal der Länder zur Grundsteuerreform</a>. Neues System seit 1. Januar 2025.</p>
-        <p class="table-intro"><strong>Annahmen:</strong> Dieser Rechner rechnet nach dem Bundesmodell (11 Länder). Bayern, Baden-Württemberg, Hessen, Niedersachsen und Hamburg haben eigene Modelle — da zählt der Bescheid. Die Messzahl für Wohnen ist 0,31 ‰, für unbebaute Grundstücke 0,34 ‰. Den Hebesatz legt jede Gemeinde selbst fest — er steht auf deinem Bescheid.</p>
+        <p class="table-intro"><strong>Annahmen:</strong> Dieser Rechner rechnet nach dem Bundesmodell (11 Länder). Bayern, Baden-Württemberg, Hessen, Niedersachsen und Hamburg haben eigene Modelle — da zählt der Bescheid. Die Messzahl für Wohnen ist 0,31 ‰, für unbebaute Grundstücke 0,34 ‰, für Land- und Forstwirtschaft (A) 0,55 ‰. Den Hebesatz legt jede Gemeinde selbst fest — er steht auf deinem Bescheid.</p>
         <p class="sources-line">Zuletzt geprüft am 30. November 2026.</p>
       </section>
       <section class="more-tools" id="mehr-rechner">
@@ -311,6 +317,7 @@
           <p class="section-sub">Kostenlos, ohne Anmeldung — direkt im Browser</p>
         </div>
         <div class="tool-grid">
+          <a class="tool-card" href="../ratgeber/grundsteuer-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="tool-text"><span class="tool-title">Grundsteuer berechnen</span><span class="tool-desc">Formel, Beispiel und Hebesatz — Schritt für Schritt erklärt, mit Ländermodellen und Bescheid-Prüfung.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
           <a class="tool-card" href="../massstabsrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20 19 6v14H5z"/><path d="M12 13l3-3"/></svg></span><span class="tool-text"><span class="tool-title">Maßstabsrechner</span><span class="tool-desc">Vom Plan in die echte Welt — und zurück. Eine Zahl eintippen, beide Längen sehen.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
           <a class="tool-card" href="../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil — drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
           <a class="tool-card" href="../bmi-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M4 7h16"/><path d="M6 7l-2 4h4l-2-4zM18 7l-2 4h4l-2-4z"/></svg></span><span class="tool-text"><span class="tool-title">BMI-Rechner</span><span class="tool-desc">Größe und Gewicht eintippen, Body-Mass-Index sehen — und gleich dazu, wo du damit stehst.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>

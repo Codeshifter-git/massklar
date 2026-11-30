@@ -1,8 +1,9 @@
 // Grundsteuer-Rechner — Jahressteuer im Bundesmodell:
 // Grundsteuer = Grundsteuerwert × Messzahl × Hebesatz.
-// Messzahlen nach § 15 GrStG (seit 1. Januar 2025):
+// Messzahlen nach §§ 14, 15 GrStG (seit 1. Januar 2025):
 // Wohngrundstücke 0,31 Promille, unbebaute und andere bebaute
-// Grundstücke 0,34 Promille. Der Hebesatz kommt von der Gemeinde.
+// Grundstücke 0,34 Promille, Betriebe der Land- und Forstwirtschaft
+// (Grundsteuer A) 0,55 Promille. Der Hebesatz kommt von der Gemeinde.
 // Das Ergebnis ist nur ein Richtwert — der Bescheid zählt.
 
 const STORAGE_KEY = "massklar_grund_v1";
@@ -31,11 +32,12 @@ const DEFAULTS = {
   hebesatz: "400"
 };
 
-/* Messzahl je Grundstücksart, in Promille (§ 15 GrStG). */
+/* Messzahl je Grundstücksart, in Promille (§§ 14, 15 GrStG). */
 const ART = {
   wohnen: { label: "Wohngrundstück", messzahl: 0.31 },
   gewerbe: { label: "Geschäftsgrundstück", messzahl: 0.34 },
-  unbebaut: { label: "Unbebautes Grundstück", messzahl: 0.34 }
+  unbebaut: { label: "Unbebautes Grundstück", messzahl: 0.34 },
+  landwirtschaft: { label: "Landwirtschaft (A)", messzahl: 0.55 }
 };
 
 /* Hebesatz-Zeilen der Tabelle unten. */
