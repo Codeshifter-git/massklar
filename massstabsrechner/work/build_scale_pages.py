@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Build the 9 per-scale Maßstab pages for maßklar.
+"""Build the per-scale Maßstab pages for maßklar.
 
 Template: massstabsrechner/index.html + massstabsrechner/app.js
-Output:   massstabsrechner/1-zu-<scale>/index.html + app.js
-          for scales 10, 20, 25, 50, 100, 200, 250, 500, 1000.
+Output:   massstabsrechner/<num>-zu-<den>/index.html + app.js
+          for reductions (1, N) and enlargements (N, 1).
+
+Scales are (numerator, denominator) ratios: (1, 50) is 1:50, (2, 1) is
+2:1. The drawing->real multiplier is factor = den / num (50 for 1:50,
+0.5 for 2:1); the calculator's scale-denominator preset is that same
+factor (below 1 it means enlargement, which app.js already displays
+as "2 : 1").
 
 Re-run any time: the build is deterministic and idempotent (same input
 template -> byte-identical output). Do NOT edit the generated pages by
@@ -30,14 +36,22 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent  # massstabsrechner/
 TEMPLATE_HTML = BASE / "index.html"
 TEMPLATE_JS = BASE / "app.js"
-SCALES = [10, 20, 24, 25, 35, 50, 72, 87, 100, 200, 250, 500, 1000, 25000, 50000]
+# (num, den) ratios, display order: reductions by growing den, then
+# enlargements by growing num. 13 of these are new (2026-11-30):
+# 2:1, 3:1, 5:1, 10:1, 1:12, 1:16, 1:75, 1:150, 1:300, 1:2000, 1:2500,
+# 1:10000, 1:200000.
+SCALES = [(1, 10), (1, 12), (1, 16), (1, 20), (1, 24), (1, 25), (1, 35),
+          (1, 50), (1, 72), (1, 75), (1, 87), (1, 100), (1, 150), (1, 200),
+          (1, 250), (1, 300), (1, 500), (1, 1000), (1, 2000), (1, 2500),
+          (1, 10000), (1, 25000), (1, 50000), (1, 200000),
+          (2, 1), (3, 1), (5, 1), (10, 1)]
 LENGTH_CM = [0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9,
              10, 12, 14, 15, 16, 18, 20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 100]
 
 # Per-scale data. one_cm / ten_cm are the brief's values; everything else is
 # computed from them (or written out in plain German below).
 DATA = {
-    10: dict(
+    (1, 10): dict(
         one_cm="10 cm", ten_cm="1 m",
         use_line="Für Detailpläne und Modelle.", use_short="Detailpläne",
         map_label="DETAILPLAN",
@@ -51,7 +65,7 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 10 cm zu 1 m — das ist 1:10.",
                "10 cm : 100 cm = 1 : 10"),
     ),
-    20: dict(
+    (1, 20): dict(
         one_cm="20 cm", ten_cm="2 m",
         use_line="Für Treppen und Innenausbau.", use_short="Treppen, Ausbau",
         map_label="TREPPE",
@@ -65,7 +79,7 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 5 cm zu 1 m — das ist 1:20.",
                "5 cm : 100 cm = 1 : 20"),
     ),
-    25: dict(
+    (1, 25): dict(
         one_cm="25 cm", ten_cm="2,5 m",
         use_line="Für Zimmer und Wohnungen.", use_short="Zimmer, Wohnungen",
         map_label="ZIMMERPLAN",
@@ -79,7 +93,7 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 4 cm zu 1 m — das ist 1:25.",
                "4 cm : 100 cm = 1 : 25"),
     ),
-    50: dict(
+    (1, 50): dict(
         one_cm="50 cm", ten_cm="5 m",
         use_line="Für Grundrisse und Wohnungen.", use_short="Wohnungsgrundrisse",
         map_label="GRUNDRISS",
@@ -93,7 +107,7 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 2 cm zu 1 m — das ist 1:50.",
                "2 cm : 100 cm = 1 : 50"),
     ),
-    100: dict(
+    (1, 100): dict(
         one_cm="1 m", ten_cm="10 m",
         use_line="Für Baupläne und Grundrisse.", use_short="Baupläne, Grundrisse",
         map_label="BAUPLAN",
@@ -107,7 +121,7 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 1 cm zu 1 m — das ist 1:100.",
                "1 cm : 100 cm = 1 : 100"),
     ),
-    200: dict(
+    (1, 200): dict(
         one_cm="2 m", ten_cm="20 m",
         use_line="Für Lagepläne.", use_short="Lagepläne",
         map_label="LAGEPLAN",
@@ -121,7 +135,7 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 1 cm zu 2 m — das ist 1:200.",
                "1 cm : 200 cm = 1 : 200"),
     ),
-    250: dict(
+    (1, 250): dict(
         one_cm="2,5 m", ten_cm="25 m",
         use_line="Für Grundstücke und Lagepläne.", use_short="Grundstücke",
         map_label="LAGEPLAN",
@@ -135,7 +149,7 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 1 cm zu 2,5 m — das ist 1:250.",
                "1 cm : 250 cm = 1 : 250"),
     ),
-    500: dict(
+    (1, 500): dict(
         one_cm="5 m", ten_cm="50 m",
         use_line="Für Bebauungspläne.", use_short="Bebauungspläne",
         map_label="BEBAUUNGSPLAN",
@@ -149,7 +163,7 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 1 cm zu 5 m — das ist 1:500.",
                "1 cm : 500 cm = 1 : 500"),
     ),
-    1000: dict(
+    (1, 1000): dict(
         one_cm="10 m", ten_cm="100 m",
         use_line="Für Stadtpläne und Karten.", use_short="Stadtpläne, Karten",
         map_label="STADTPLAN",
@@ -164,7 +178,7 @@ DATA = {
                "1 cm : 1.000 cm = 1 : 1.000"),
     ),
     # --- Modellbau-Maßstäbe (neu, 2026-11-06) ---
-    87: dict(
+    (1, 87): dict(
         one_cm="87 cm", ten_cm="8,7 m",
         use_line="Für Modelleisenbahn Spur H0.",
         use_short="Modelleisenbahn H0",
@@ -180,7 +194,7 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge im Modell durch die echte Länge. 2 cm zu 1,74 m — das ist 1:87.",
                "2 cm : 174 cm = 1 : 87"),
     ),
-    24: dict(
+    (1, 24): dict(
         one_cm="24 cm", ten_cm="2,4 m",
         use_line="Für Modellautos und Puppenhäuser.",
         use_short="Modellautos",
@@ -196,7 +210,7 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge im Modell durch die echte Länge. 3 cm zu 72 cm — das ist 1:24.",
                "3 cm : 72 cm = 1 : 24"),
     ),
-    35: dict(
+    (1, 35): dict(
         one_cm="35 cm", ten_cm="3,5 m",
         use_line="Für Militärmodelle und Figuren.",
         use_short="Militärmodelle",
@@ -212,7 +226,7 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge im Modell durch die echte Länge. 3 cm zu 105 cm — das ist 1:35.",
                "3 cm : 105 cm = 1 : 35"),
     ),
-    72: dict(
+    (1, 72): dict(
         one_cm="72 cm", ten_cm="7,2 m",
         use_line="Für Flugzeugmodelle.",
         use_short="Flugzeugmodelle",
@@ -229,7 +243,7 @@ DATA = {
                "3 cm : 216 cm = 1 : 72"),
     ),
     # --- Karten-Maßstäbe (neu, 2026-11-06) ---
-    25000: dict(
+    (1, 25000): dict(
         one_cm="250 m", ten_cm="2,5 km",
         use_line="Für Wanderkarten (TK25).",
         use_short="Wanderkarten",
@@ -245,7 +259,7 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf der Karte durch die echte Länge. 3 cm zu 750 m — das ist 1:25000.",
                "3 cm : 75.000 cm = 1 : 25.000"),
     ),
-    50000: dict(
+    (1, 50000): dict(
         one_cm="500 m", ten_cm="5 km",
         use_line="Für Radkarten (TK50).",
         use_short="Radkarten TK50",
@@ -261,6 +275,214 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf der Karte durch die echte Länge. 3 cm zu 1,5 km — das ist 1:50000.",
                "3 cm : 150.000 cm = 1 : 50.000"),
     ),
+    (2, 1): dict(
+        one_cm="5 mm", ten_cm="5 cm",
+        use_line="Für kleine Teile in der technischen Zeichnung.",
+        use_short="Feinmechanik",
+        map_label="TECHNISCHE ZEICHNUNG",
+        meta_on="auf der Zeichnung",
+        example="Ein Beispiel: Eine Unterlegscheibe ist in echt 12 mm breit — auf der Zeichnung sind das 24 mm (12 × 2 = 24 mm).",
+        wofuer="2:1 heißt: Das Bild ist doppelt so groß wie das Original. Der Maßstab ist für kleine Bauteile in der technischen Zeichnung, wenn die Details in Originalgröße nicht mehr lesbar wären: Feinmechanik und Präzisionsteile wie Wellen, Lager und Federn, Uhrenbau mit Zahnrädern und Mikroschrauben, Schmuckdesign, Mikroelektronik und Leiterplatten, Zahntechnik und kleine Werkzeuge und Normteile wie Schrauben und Muttern. 2:1 gehört zu den genormten Vergrößerungen nach DIN ISO 5455. Die Felder überschneiden sich mit 3:1 und 5:1 — der Unterschied ist praktisch nur, wie klein das Teil ist und was noch aufs Blatt passt.",
+        tipp="Tipp: Bei 2:1 ist 1 cm auf der Zeichnung genau 5 mm in echt — ein Zentimeter wird zu einem halben Zentimeter. Ein Bauteil, das auf der Zeichnung 4 cm lang ist, ist in echt 2 cm lang. Und pass auf: 2:1 heißt, das Bild ist doppelt so groß — nicht das Teil. Auf dem Blatt sieht alles größer aus, als es in echt ist.",
+        step1=("Nimm die Länge auf der Zeichnung und teil sie durch 2. Bei 2:1 werden aus 9 cm auf der Zeichnung 4,5 cm in echt.",
+               "9 cm ÷ 2 = 4,5 cm"),
+        step2=("Nimm die echte Länge mal 2. Eine Unterlegscheibe, die 12 mm breit ist, ist im Maßstab 2:1 dann 24 mm breit auf der Zeichnung.",
+               "12 mm × 2 = 24 mm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf der Zeichnung durch die echte Länge. 10 mm zu 5 mm — das ist 2:1.",
+               "10 mm : 5 mm = 2 : 1"),
+    ),
+    (3, 1): dict(
+        one_cm="3,33 mm", ten_cm="3,33 cm",
+        use_line="Für sehr kleine Bauteile, dreimal so groß gezeichnet.",
+        use_short="Bauteile",
+        map_label="TECHNISCHE ZEICHNUNG",
+        meta_on="auf der Zeichnung",
+        example="Ein Beispiel: Ein Zahnrad-Zahn ist in echt 6 mm hoch — auf der Zeichnung sind das 18 mm (6 × 3 = 18 mm).",
+        wofuer="3:1 ist die Zwischenstufe, wenn 2:1 zu klein und 5:1 zu groß fürs Blatt wäre. Die Felder sind die gleichen wie bei 2:1: Feinmechanik, Uhrenbau, Schmuckdesign, Mikroelektronik und Leiterplatten, Zahntechnik und kleine Werkzeuge und Normteile. Der Unterschied ist nur die Größe: Ein Teil, das bei 2:1 noch gut aufs Blatt passt, braucht bei 3:1 schon mehr Platz — dafür sieht man die Details noch besser. 3:1 steht nicht in der Norm DIN ISO 5455 — dort gibt es nur 2:1, 5:1 und 10:1. Trotzdem ist 3:1 zulässig und wird in der Praxis oft benutzt.",
+        tipp="Tipp: Bei 3:1 ist 3 cm auf der Zeichnung genau 1 cm in echt — die Faustregel ist leicht zu merken. Ein Bauteil, das auf der Zeichnung 21 cm lang ist, ist in echt 7 cm lang. Und denk dran: 3 cm auf der Zeichnung sind 1 cm in echt, nicht 3 cm — bei einer Vergrößerung ist die Zeichnung größer als das Teil.",
+        step1=("Nimm die Länge auf der Zeichnung und teil sie durch 3. Bei 3:1 werden aus 21 cm auf der Zeichnung 7 cm in echt.",
+               "21 cm ÷ 3 = 7 cm"),
+        step2=("Nimm die echte Länge mal 3. Ein Zahnrad-Zahn, der 6 mm hoch ist, ist im Maßstab 3:1 dann 18 mm hoch auf der Zeichnung.",
+               "6 mm × 3 = 18 mm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf der Zeichnung durch die echte Länge. 9 mm zu 3 mm — das ist 3:1.",
+               "9 mm : 3 mm = 3 : 1"),
+    ),
+    (5, 1): dict(
+        one_cm="2 mm", ten_cm="2 cm",
+        use_line="Für winzige Bauteile, fünfmal so groß gezeichnet.",
+        use_short="Mikroelektronik",
+        map_label="TECHNISCHE ZEICHNUNG",
+        meta_on="auf der Zeichnung",
+        example="Ein Beispiel: Ein SMD-Widerstand ist in echt 4 mm lang — auf der Zeichnung sind das 20 mm (4 × 5 = 20 mm).",
+        wofuer="5:1 ist für besonders kleine Bauteile in der technischen Zeichnung: Mikroelektronik und Leiterplatten mit den kleinsten Bauelementen, Feinmechanik mit winzigen Wellen, Lagern und Federn, Uhrenbau, Schmuckdesign, Zahntechnik und kleinste Werkzeuge und Normteile wie Mikroschrauben. 5:1 gehört zu den genormten Vergrößerungen nach DIN ISO 5455. Die Felder überschneiden sich mit 2:1 und 3:1 — 5:1 nimmt man, wenn das Teil so klein ist, dass man es bei 2:1 kaum noch erkennen würde.",
+        tipp="Tipp: Bei 5:1 ist 1 cm auf der Zeichnung genau 2 mm in echt — ein Zentimeter wird zu zwei Millimetern. Ein Bauteil, das auf der Zeichnung 15 cm lang ist, ist in echt nur 3 cm lang. Wenn du mit 5:1 arbeitest, lohnt sich ein Lineal mit Millimeter-Teilung: Ein Millimeter daneben sind in echt schon 0,2 mm.",
+        step1=("Nimm die Länge auf der Zeichnung und teil sie durch 5. Bei 5:1 werden aus 15 cm auf der Zeichnung 3 cm in echt.",
+               "15 cm ÷ 5 = 3 cm"),
+        step2=("Nimm die echte Länge mal 5. Ein SMD-Widerstand, der 4 mm lang ist, ist im Maßstab 5:1 dann 20 mm lang auf der Zeichnung.",
+               "4 mm × 5 = 20 mm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf der Zeichnung durch die echte Länge. 10 mm zu 2 mm — das ist 5:1.",
+               "10 mm : 2 mm = 5 : 1"),
+    ),
+    (10, 1): dict(
+        one_cm="1 mm", ten_cm="1 cm",
+        use_line="Für kleinste Details, zehnmal so groß gezeichnet.",
+        use_short="Uhrmacherei",
+        map_label="TECHNISCHE ZEICHNUNG",
+        meta_on="auf der Zeichnung",
+        example="Ein Beispiel: Ein Gewinde M2 hat eine Steigung von 0,4 mm in echt — auf der Zeichnung sind das 4 mm (0,4 × 10 = 4 mm).",
+        wofuer="10:1 ist für einzelne Details, die man aus der Gesamtansicht herauslöst und daneben vergrößert zeichnet: Freistich, Fase und Dichtungsnut, Gewinde und Verzahnungen, Leiterplatten und SMD-Bauteile, Uhrmacherei und Feinmechanik, Schmuck mit Fassungen und Verschlüssen — und in Biologie und Schule Insekten, Samen und Blattdetails, zehnfach vergrößert gezeichnet. 10:1 gehört zu den genormten Vergrößerungen nach DIN ISO 5455. Flächen werden dabei hundertmal so groß, Volumen tausendmal: Ein Quadrat von 1 mm × 1 mm ist auf der Zeichnung 1 cm × 1 cm groß.",
+        tipp="Tipp: Bei 10:1 bleibt die Zahl gleich, nur die Einheit wechselt: 1 mm in echt wird auf der Zeichnung zu 1 cm. Ein Detail, das auf der Zeichnung 6 cm misst, ist in echt 6 mm groß. Darum ist 10:1 so beliebt für winzige Details — du musst fast nichts rechnen.",
+        step1=("Nimm die Länge auf der Zeichnung und teil sie durch 10. Bei 10:1 werden aus 6 cm auf der Zeichnung 6 mm in echt.",
+               "6 cm ÷ 10 = 6 mm"),
+        step2=("Nimm die echte Länge mal 10. Ein Gewinde mit 0,4 mm Steigung ist im Maßstab 10:1 dann 4 mm lang auf der Zeichnung.",
+               "0,4 mm × 10 = 4 mm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf der Zeichnung durch die echte Länge. 10 mm zu 1 mm — das ist 10:1.",
+               "10 mm : 1 mm = 10 : 1"),
+    ),
+    (1, 12): dict(
+        one_cm="12 cm", ten_cm="1,2 m",
+        use_line="Für Puppenhäuser und Motorradmodelle.",
+        use_short="Puppenhäuser",
+        map_label="PUPPENHAUS",
+        meta_on="im Modell",
+        example="Ein Beispiel: Ein Motorrad ist in echt 2,16 m lang — als Modell sind das 18 cm (216 ÷ 12 = 18 cm).",
+        wofuer="1:12 ist die klassische Puppenhausgröße. Auf Englisch heißt sie „One-Inch-Scale\": 1 Zoll am Modell ist genau 1 Fuß in echt. Darum gibt es in 1:12 fast alles fürs Puppenhaus: Möbel, Figuren, Geschirr und ganze Häuser zum Selberbauen. Der gleiche Maßstab gilt für Motorradmodelle — Tamiya, Italeri und Hasegawa bauen ihre Motorrad-Bausätze in 1:12 — und für große Automodell-Bausätze, Formel-1-Modelle und Actionfiguren von rund 15 cm Höhe. Auch Miniaturgitarren, Dioramen und Schaufensterdekoration gibt es in 1:12.",
+        tipp="Tipp: Bei 1:12 ist 1 Zoll am Modell genau 1 Fuß in echt — darum heißt der Maßstab auf Englisch „One-Inch-Scale\". Eine Figur von 1,80 m ist am Modell 15 cm groß. Wenn du Puppenhausmöbel kaufst, achte auf die Angabe „1:12\": Möbel in 1:16 oder 1:24 sind viel kleiner und passen nicht dazu.",
+        step1=("Nimm die Länge im Modell mal die Maßstabszahl. Bei 1:12 werden aus 7,5 cm im Modell 90 cm in echt.",
+               "7,5 cm × 12 = 90 cm"),
+        step2=("Teile die echte Länge durch die Maßstabszahl. Ein Motorrad, das 2,16 m lang ist, ist im Maßstab 1:12 dann 18 cm lang.",
+               "216 cm ÷ 12 = 18 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge im Modell durch die echte Länge. 7,5 cm zu 90 cm — das ist 1:12.",
+               "7,5 cm : 90 cm = 1 : 12"),
+    ),
+    (1, 16): dict(
+        one_cm="16 cm", ten_cm="1,6 m",
+        use_line="Für RC-Modelle und Puppenhäuser.",
+        use_short="Modellbau",
+        map_label="RC-MODELL",
+        meta_on="im Modell",
+        example="Ein Beispiel: Ein Traktor ist in echt 4,48 m lang — als Modell sind das 28 cm (448 ÷ 16 = 28 cm).",
+        wofuer="1:16 ist der Maßstab der ferngesteuerten Modelle: RC-Panzer von Heng Long, Torro und Tamiya, Traktoren und Landmaschinen von Bruder und Schuco, Baumaschinen und Nutzfahrzeuge wie Bagger und Radlader — manche sogar mit funktionierender Hydraulik. Dazu kommen militärische Standmodelle und Figuren von rund 11 cm Höhe. Der gleiche Maßstab gilt im Puppenhausbau: Dort heißt 1:16 „Three-Quarter-Inch-Scale\", weil ¾ Zoll einem Fuß entsprechen — ein alter Puppenhaus-Maßstab aus den 1930er- bis 1950er-Jahren. Wer ein RC-Modell und ein Puppenhaus im gleichen Maßstab hat, kann die Figuren sogar tauschen.",
+        tipp="Tipp: Bei 1:16 ist 1 m in echt am Modell 6,25 cm lang. Ein Traktor von 4,48 m wird 28 cm lang — groß genug, dass man noch Türen und Räder einzeln bauen kann. Und pass auf: 1:16 ist auch ein alter Puppenhaus-Maßstab (¾ Zoll = 1 Fuß). Ein Puppenhaus in 1:16 und ein Modellauto in 1:16 passen zusammen, aber nicht zu 1:12 — dort ist alles ein Drittel größer.",
+        step1=("Nimm die Länge im Modell mal die Maßstabszahl. Bei 1:16 werden aus 25 cm im Modell 400 cm — also 4 m — in echt.",
+               "25 cm × 16 = 400 cm = 4 m"),
+        step2=("Teile die echte Länge durch die Maßstabszahl. Ein Traktor, der 4,48 m lang ist, ist im Maßstab 1:16 dann 28 cm lang.",
+               "448 cm ÷ 16 = 28 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge im Modell durch die echte Länge. 25 cm zu 4 m — das ist 1:16.",
+               "25 cm : 400 cm = 1 : 16"),
+    ),
+    (1, 75): dict(
+        one_cm="75 cm", ten_cm="7,5 m",
+        use_line="Für Grundrisse, wenn 1:50 zu groß ist.",
+        use_short="Grundrisse",
+        map_label="GRUNDRISS",
+        meta_on="auf dem Plan",
+        example="Ein Beispiel: Ein Zimmer ist auf dem Plan 8 cm breit — in echt sind das 6 m (8 × 75 = 600 cm).",
+        wofuer="1:75 ist der Zwischenmaßstab zwischen 1:50 und 1:100. Man nimmt ihn, wenn ein Plan in 1:50 nicht mehr aufs Blatt passt und 1:100 zu wenig Details zeigt: Grundrisse und Innenausbaupläne größerer Wohnungen, Architektur- und Präsentationsmodelle, Dioramen und Geländemodelle und Schiffsmodellbau. Viele Dreikantmaßstäbe — die dreieckigen Lineale der Architekten — haben eine eigene 1:75-Kante. 1:75 steht nicht in der Norm DIN ISO 5455. Und nicht verwechseln mit 1:76,2: Das ist die britische Nenngröße OO für Modelleisenbahnen. Der Unterschied ist nur etwa 1,5 Prozent — Bauteile sehen daneben passend aus, maßlich stimmen sie aber nicht.",
+        tipp="Tipp: Bei 1:75 sind 4 cm auf dem Plan genau 3 m in echt — die Faustregel ist leicht zu merken. Viele Dreikantmaßstäbe haben eine eigene 1:75-Kante: Dreh das Lineal, bis du die 75 siehst, dann musst du gar nicht rechnen. Und pass auf: 1:75 ist nicht das Gleiche wie 1:76,2 (britische Spur 00) — der Unterschied ist klein, aber beim Modellbau zählt er.",
+        step1=("Nimm die Länge auf dem Plan mal die Maßstabszahl. Bei 1:75 werden aus 8 cm auf dem Plan 600 cm — also 6 m — in echt.",
+               "8 cm × 75 = 600 cm = 6 m"),
+        step2=("Teile die echte Länge durch die Maßstabszahl. Eine Wand, die 7,50 m lang ist, ist auf einem Plan im Maßstab 1:75 dann 10 cm lang.",
+               "750 cm ÷ 75 = 10 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 4 cm zu 3 m — das ist 1:75.",
+               "4 cm : 300 cm = 1 : 75"),
+    ),
+    (1, 150): dict(
+        one_cm="1,5 m", ten_cm="15 m",
+        use_line="Für große Grundrisse und Hallenpläne.",
+        use_short="Hallenpläne",
+        map_label="HALLENPLAN",
+        meta_on="auf dem Plan",
+        example="Ein Beispiel: Eine Halle ist auf dem Plan 10 cm lang — in echt sind das 15 m (10 × 150 = 1.500 cm).",
+        wofuer="1:150 ist der Zwischenmaßstab zwischen 1:100 und 1:200. Man nimmt ihn, wenn ein Plan in 1:100 nicht mehr aufs Blatt passt und 1:200 zu grob wäre: große Geschossgrundrisse von Mehrfamilienhäusern, Schulen und Bürogebäuden, Hallen- und Gewerbepläne für Produktions-, Lager- und Sporthallen, Bestands- und Inventarpläne im Facility Management und Architektur- und Städtebaumodelle. Auch Flucht- und Rettungspläne können in 1:150 gezeichnet sein — je nach Gebäudegröße liegt der Maßstab dort zwischen 1:100 und 1:350. 1:150 steht nicht in der Norm DIN ISO 5455.",
+        tipp="Tipp: Bei 1:150 sind 2 cm auf dem Plan genau 3 m in echt — Plan-Zentimeter mal 1,5 ergibt echte Meter. Eine Halle, die auf dem Plan 40 cm lang ist, ist in echt 60 m lang. Und denk dran: 1:150 ist ein Praxis-Maßstab, wenn 1:100 zu groß und 1:200 zu grob ist — in der Norm steht er nicht.",
+        step1=("Nimm die Länge auf dem Plan mal die Maßstabszahl. Bei 1:150 werden aus 10 cm auf dem Plan 1.500 cm — also 15 m — in echt.",
+               "10 cm × 150 = 1.500 cm = 15 m"),
+        step2=("Teile die echte Länge durch die Maßstabszahl. Eine Halle, die 60 m lang ist, ist auf einem Plan im Maßstab 1:150 dann 40 cm lang.",
+               "6.000 cm ÷ 150 = 40 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 2 cm zu 3 m — das ist 1:150.",
+               "2 cm : 300 cm = 1 : 150"),
+    ),
+    (1, 300): dict(
+        one_cm="3 m", ten_cm="30 m",
+        use_line="Für Wargaming-Figuren und Gebäudemodelle.",
+        use_short="Wargaming",
+        map_label="WARGAMING",
+        meta_on="auf dem Plan",
+        example="Ein Beispiel: Eine Gebäudekante ist auf dem Plan 7 cm lang — in echt sind das 21 m (7 × 300 = 2.100 cm).",
+        wofuer="1:300 ist der Maßstab des Tabletop-Wargaming: Er gilt als „6 mm Figure Scale\" und ist der beliebteste Micro-Maßstab für große Landschlachten auf dem Spieltisch. Eine Person von 1,80 m ist in 1:300 genau 6 mm hoch — daher der Name. Daneben gibt es 1:300 auf dem Dreikantmaßstab, bei Gebäudemodellen und als Detail- oder Lupenmodell in Stadtmodellen. 1:300 steht nicht in der Norm DIN ISO 5455.",
+        tipp="Tipp: Bei 1:300 ist 1 cm auf dem Plan genau 3 m in echt — Plan-Zentimeter mal 3 ergibt echte Meter. Eine Person von 1,80 m ist in 1:300 nur 6 mm groß — darum heißt der Maßstab im Wargaming „6 mm Figure Scale\". Wenn du Figuren kaufst, achte auf die Angabe „6 mm\" oder „1:300\" — Figuren in anderen Größen passen nicht dazu.",
+        step1=("Nimm die Länge auf dem Plan mal die Maßstabszahl. Bei 1:300 werden aus 7 cm auf dem Plan 2.100 cm — also 21 m — in echt.",
+               "7 cm × 300 = 2.100 cm = 21 m"),
+        step2=("Teile die echte Länge durch die Maßstabszahl. Ein Gebäude, das 90 m lang ist, ist im Maßstab 1:300 dann 30 cm lang.",
+               "9.000 cm ÷ 300 = 30 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 1 cm zu 3 m — das ist 1:300.",
+               "1 cm : 300 cm = 1 : 300"),
+    ),
+    (1, 2000): dict(
+        one_cm="20 m", ten_cm="200 m",
+        use_line="Für Übersichtspläne und Erschließung.",
+        use_short="Übersichtspläne",
+        map_label="ÜBERSICHTSPLAN",
+        meta_on="auf dem Plan",
+        example="Ein Beispiel: Eine Straße ist auf dem Plan 7 cm lang — in echt sind das 140 m (7 × 2.000 = 14.000 cm).",
+        wofuer="1:2000 ist der Übersichtsmaßstab zwischen Bebauungsplan und Grundkarte: Stadt- und Übersichtspläne von Ortsteilen, Quartieren und Innenstädten, Erschließungs- und Entwässerungspläne für Baugebiete, Ver- und Entsorgungsleitungen wie Wasser, Abwasser, Gas, Strom und Fernwärme, Übersichtslagepläne großer Areale wie Werksgelände, Kliniken, Hochschulcampus, Flughäfen und Häfen und Grünordnungs-, Freiflächen- und Parkpläne. 1:2000 ist nach DIN ISO 5455 genormt. Ein gedruckter Stadtplan zum Mitnehmen hat meist 1:10.000 oder 1:25.000 — 1:2000 ist ein Planungsmaßstab, kein Faltplan für die Jackentasche.",
+        tipp="Tipp: Bei 1:2000 ist 1 mm auf dem Plan genau 2 m in echt — und 5 cm sind 100 m. Ein Werksgelände von 400 m Länge ist auf dem Plan 20 cm lang. Wenn du einen Plan in 1:2000 liest, such zuerst die Legende: Leitungen, Wege und Grünflächen haben eigene Farben und Zeichen, die auf jedem Plan gleich sind.",
+        step1=("Nimm die Länge auf dem Plan mal die Maßstabszahl. Bei 1:2000 werden aus 7 cm auf dem Plan 14.000 cm — also 140 m — in echt.",
+               "7 cm × 2.000 = 14.000 cm = 140 m"),
+        step2=("Teile die echte Länge durch die Maßstabszahl. Ein Werksgelände, das 400 m lang ist, ist auf einem Plan im Maßstab 1:2000 dann 20 cm lang.",
+               "40.000 cm ÷ 2.000 = 20 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 1 cm zu 20 m — das ist 1:2000.",
+               "1 cm : 2.000 cm = 1 : 2.000"),
+    ),
+    (1, 2500): dict(
+        one_cm="25 m", ten_cm="250 m",
+        use_line="Für Flurkarten-Daten und Lagepläne.",
+        use_short="Lagepläne",
+        map_label="LAGEPLAN",
+        meta_on="auf dem Plan",
+        example="Ein Beispiel: Eine Strecke ist auf dem Plan 6 cm lang — in echt sind das 150 m (6 × 2.500 = 15.000 cm).",
+        wofuer="1:2500 ist ein Vermessungsmaßstab: Flurkarte und Liegenschaftskarte als Geodaten, Lagepläne in Genehmigungsverfahren wie Planfeststellung und Bauleitplanung, Schulweg- und Gemeindepläne aus dem GIS und Wasserwirtschaft, zum Beispiel Hochwasserberechnungen. Die Bayerische Vermessungsverwaltung bietet die Flurkarte als Geodaten-Download in 1:1000, 1:2500 und 1:5000 an — der gedruckte Flurkartenauszug dagegen nur in 1:250, 1:500, 1:1000 und 1:2000. Wer einen Flurkartenauszug auf Papier braucht, fragt nach 1:1000 oder 1:2000. 1:2500 steht nicht in der Norm DIN ISO 5455.",
+        tipp="Tipp: Bei 1:2500 sind 4 cm auf dem Plan genau 100 m in echt. Ein Feldweg von 500 m Länge ist auf dem Plan 20 cm lang. Wenn du einen Flurkartenauszug brauchst, frag nach 1:1000 oder 1:2000 — den gibt es gedruckt. Die 1:2500 gibt es bei der Vermessung als Geodaten zum Herunterladen, nicht als Blatt zum Ausdrucken.",
+        step1=("Nimm die Länge auf dem Plan mal die Maßstabszahl. Bei 1:2500 werden aus 6 cm auf dem Plan 15.000 cm — also 150 m — in echt.",
+               "6 cm × 2.500 = 15.000 cm = 150 m"),
+        step2=("Teile die echte Länge durch die Maßstabszahl. Ein Feldweg, der 500 m lang ist, ist auf einem Plan im Maßstab 1:2500 dann 20 cm lang.",
+               "50.000 cm ÷ 2.500 = 20 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 4 cm zu 100 m — das ist 1:2500.",
+               "4 cm : 10.000 cm = 1 : 2.500"),
+    ),
+    (1, 10000): dict(
+        one_cm="100 m", ten_cm="1 km",
+        use_line="Für topografische Übersichtskarten (DTK10).",
+        use_short="Übersichtskarte",
+        map_label="ÜBERSICHTSKARTE",
+        meta_on="auf der Karte",
+        example="Ein Beispiel: Ein Wanderweg ist auf der Karte 8 cm lang — in echt sind das 800 m (8 × 10.000 = 80.000 cm).",
+        wofuer="1:10.000 ist der Maßstab der topografischen Übersichtskarten: Die Digitale Topographische Karte 1:10.000 (DTK10) ist das amtliche Kartenwerk in diesem Maßstab. Dazu kommen Regional- und Flächennutzungsplanung über mehrere Gemeinden, Wander- und Radkarten, wenn 1:25.000 zu grob ist und du mehr Details sehen willst, Forst- und Landwirtschaft mit Übersichtskarten großer Wald- und Bewirtschaftungsflächen und Hochwasser- und Gefahrenkarten auf regionaler Ebene. Die DTK10 zeigt einzelne Häuser und Wege genauer als die Wanderkarte 1:25.000 — dafür passt weniger Land auf ein Blatt.",
+        tipp="Tipp: Bei 1:10000 sind 10 cm auf der Karte genau 1 km in echt. Eine Strecke von 2,5 km ist auf der Karte 25 cm lang. Wenn du eine Wanderung planst und 1:25.000 zu grob ist, nimm die DTK10: Sie zeigt jeden Weg und jedes Haus, dafür brauchst du für eine lange Tour mehrere Blätter.",
+        step1=("Nimm die Länge auf der Karte mal die Maßstabszahl. Bei 1:10000 werden aus 8 cm auf der Karte 80.000 cm — also 800 m — in echt.",
+               "8 cm × 10.000 = 80.000 cm = 800 m"),
+        step2=("Teile die echte Länge durch die Maßstabszahl. Eine Strecke, die 2,5 km lang ist, ist auf einer Karte im Maßstab 1:10000 dann 25 cm lang.",
+               "250.000 cm ÷ 10.000 = 25 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf der Karte durch die echte Länge. 10 cm zu 1 km — das ist 1:10000.",
+               "10 cm : 100.000 cm = 1 : 10.000"),
+    ),
+    (1, 200000): dict(
+        one_cm="2 km", ten_cm="20 km",
+        use_line="Für Autokarten und Straßenatlanten (DTK200).",
+        use_short="Autokarten",
+        map_label="AUTOKARTE",
+        meta_on="auf der Karte",
+        example="Ein Beispiel: Zwei Orte liegen auf der Karte 7,5 cm auseinander — in echt sind das 15 km Luftlinie (7,5 × 200.000 = 1.500.000 cm).",
+        wofuer="1:200.000 ist die klassische Autokarte: Generalkarten und Straßenatlanten, auf denen Landstraßen und kleinere Orte noch zu sehen sind. Das Bundesamt für Kartographie und Geodäsie gibt die Digitale Topographische Karte 1:200.000 (DTK200) heraus — früher als gedruckte TÜK200. Dazu kommen Motorrad- und Wohnmobiltouren mit langen Tagesetappen und Regional- und Landesplanung, zum Beispiel Übersichten über ein Bundesland, Verkehrsnetze und Zuständigkeitsgebiete. Zum Wandern und Radfahren ist 1:200.000 nicht geeignet — dafür ist sie zu grob, Feldwege und Pfade fehlen. Nimm dafür 1:25.000 oder 1:50.000.",
+        tipp="Tipp: Bei 1:200000 sind Zentimeter auf der Karte mal 2 gleich Kilometer in echt: 7,5 cm sind 15 km. Eine Tagesetappe von 100 km ist auf der Karte 50 cm lang — darum passt eine lange Tour selten auf ein Blatt. Zum Wandern nimm lieber 1:25.000: Bei 1:200.000 fehlen Feldwege und Pfade ganz.",
+        step1=("Nimm die Länge auf der Karte mal die Maßstabszahl. Bei 1:200000 werden aus 7,5 cm auf der Karte 1.500.000 cm — also 15 km — in echt.",
+               "7,5 cm × 200.000 = 1.500.000 cm = 15 km"),
+        step2=("Teile die echte Länge durch die Maßstabszahl. Eine Tagesetappe von 100 km ist auf einer Karte im Maßstab 1:200000 dann 50 cm lang.",
+               "10.000.000 cm ÷ 200.000 = 50 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf der Karte durch die echte Länge. 1 cm zu 2 km — das ist 1:200000.",
+               "1 cm : 200.000 cm = 1 : 200.000"),
+    ),
 }
 
 # FAQ answers shared by all scale pages (from the template, unchanged).
@@ -268,67 +490,123 @@ DATA = {
 # reines CSS-Rechteck (kein Bild). diag_on: wo der Gegenstand liegt.
 # diag_w: Breite des Rechtecks in % der Diagramm-Fläche; diag_ar: Seitenverhältnis.
 DIAGRAM = {
-    10:    dict(name="Stuhl", real="45 cm × 90 cm", draw="4,5 cm × 9 cm", on="auf dem Plan",
+    (1, 10): dict(name="Stuhl", real="45 cm × 90 cm", draw="4,5 cm × 9 cm", on="auf dem Plan",
                 w=30, ar="1 / 2",
                 intro="Ein Stuhl von 45 cm × 90 cm ist im Maßstab 1:10 nur 4,5 cm × 9 cm groß auf dem Plan."),
-    20:    dict(name="Treppe", real="3 m × 1 m", draw="15 cm × 5 cm", on="auf dem Plan",
+    (1, 20): dict(name="Treppe", real="3 m × 1 m", draw="15 cm × 5 cm", on="auf dem Plan",
                 w=70, ar="3 / 1",
                 intro="Eine Treppe von 3 m × 1 m ist im Maßstab 1:20 nur 15 cm × 5 cm groß auf dem Plan."),
-    24:    dict(name="Auto", real="4,5 m × 1,8 m", draw="18,75 cm × 7,5 cm", on="im Modell",
+    (1, 24): dict(name="Auto", real="4,5 m × 1,8 m", draw="18,75 cm × 7,5 cm", on="im Modell",
                 w=70, ar="5 / 2",
                 intro="Ein Auto von 4,5 m × 1,8 m ist im Maßstab 1:24 nur 18,75 cm × 7,5 cm groß im Modell."),
-    25:    dict(name="Zimmer", real="4 m × 3 m", draw="16 cm × 12 cm", on="auf dem Plan",
+    (1, 25): dict(name="Zimmer", real="4 m × 3 m", draw="16 cm × 12 cm", on="auf dem Plan",
                 w=55, ar="4 / 3",
                 intro="Ein Zimmer von 4 m × 3 m ist im Maßstab 1:25 nur 16 cm × 12 cm groß auf dem Plan."),
-    35:    dict(name="Panzer", real="7 m × 3,5 m", draw="20 cm × 10 cm", on="im Modell",
+    (1, 35): dict(name="Panzer", real="7 m × 3,5 m", draw="20 cm × 10 cm", on="im Modell",
                 w=65, ar="2 / 1",
                 intro="Ein Panzer von 7 m × 3,5 m ist im Maßstab 1:35 nur 20 cm × 10 cm groß im Modell."),
-    50:    dict(name="Wohnzimmer", real="5 m × 4 m", draw="10 cm × 8 cm", on="auf dem Plan",
+    (1, 50): dict(name="Wohnzimmer", real="5 m × 4 m", draw="10 cm × 8 cm", on="auf dem Plan",
                 w=55, ar="5 / 4",
                 intro="Ein Wohnzimmer von 5 m × 4 m ist im Maßstab 1:50 nur 10 cm × 8 cm groß auf dem Plan."),
-    72:    dict(name="Flugzeug", real="36 m × 8 m", draw="50 cm × 11,1 cm", on="im Modell",
+    (1, 72): dict(name="Flugzeug", real="36 m × 8 m", draw="50 cm × 11,1 cm", on="im Modell",
                 w=80, ar="9 / 2",
                 intro="Ein Flugzeug von 36 m × 8 m ist im Maßstab 1:72 nur 50 cm × 11,1 cm groß im Modell."),
-    87:    dict(name="Modellhaus", real="8,7 m × 4,35 m", draw="10 cm × 5 cm", on="im Modell",
+    (1, 87): dict(name="Modellhaus", real="8,7 m × 4,35 m", draw="10 cm × 5 cm", on="im Modell",
                 w=65, ar="2 / 1",
                 intro="Ein Modellhaus von 8,7 m × 4,35 m ist im Maßstab 1:87 nur 10 cm × 5 cm groß im Modell."),
-    100:   dict(name="Haus", real="10 m × 8 m", draw="10 cm × 8 cm", on="auf dem Plan",
+    (1, 100): dict(name="Haus", real="10 m × 8 m", draw="10 cm × 8 cm", on="auf dem Plan",
                 w=55, ar="5 / 4",
                 intro="Ein Haus von 10 m × 8 m ist im Maßstab 1:100 nur 10 cm × 8 cm groß auf dem Plan."),
-    200:   dict(name="Grundstück", real="20 m × 15 m", draw="10 cm × 7,5 cm", on="auf dem Plan",
+    (1, 200): dict(name="Grundstück", real="20 m × 15 m", draw="10 cm × 7,5 cm", on="auf dem Plan",
                 w=55, ar="4 / 3",
                 intro="Ein Grundstück von 20 m × 15 m ist im Maßstab 1:200 nur 10 cm × 7,5 cm groß auf dem Plan."),
-    250:   dict(name="Grundstück", real="25 m × 20 m", draw="10 cm × 8 cm", on="auf dem Plan",
+    (1, 250): dict(name="Grundstück", real="25 m × 20 m", draw="10 cm × 8 cm", on="auf dem Plan",
                 w=55, ar="5 / 4",
                 intro="Ein Grundstück von 25 m × 20 m ist im Maßstab 1:250 nur 10 cm × 8 cm groß auf dem Plan."),
-    500:   dict(name="Haus", real="20 m × 15 m", draw="4 cm × 3 cm", on="auf dem Plan",
+    (1, 500): dict(name="Haus", real="20 m × 15 m", draw="4 cm × 3 cm", on="auf dem Plan",
                 w=55, ar="4 / 3",
                 intro="Ein Haus von 20 m × 15 m ist im Maßstab 1:500 nur 4 cm × 3 cm groß auf dem Plan."),
-    1000:  dict(name="Straße", real="100 m × 20 m", draw="10 cm × 2 cm", on="auf dem Plan",
+    (1, 1000): dict(name="Straße", real="100 m × 20 m", draw="10 cm × 2 cm", on="auf dem Plan",
                 w=80, ar="5 / 1",
                 intro="Eine Straße von 100 m × 20 m ist im Maßstab 1:1000 nur 10 cm × 2 cm groß auf dem Plan."),
-    25000: dict(name="Kartenausschnitt", real="5 km × 4 km", draw="20 cm × 16 cm", on="auf der Karte",
+    (1, 25000): dict(name="Kartenausschnitt", real="5 km × 4 km", draw="20 cm × 16 cm", on="auf der Karte",
                 w=55, ar="5 / 4",
                 intro="Ein Kartenausschnitt von 5 km × 4 km ist im Maßstab 1:25.000 nur 20 cm × 16 cm groß auf der Karte."),
-    50000: dict(name="Region", real="10 km × 8 km", draw="20 cm × 16 cm", on="auf der Karte",
+    (1, 50000): dict(name="Region", real="10 km × 8 km", draw="20 cm × 16 cm", on="auf der Karte",
                 w=55, ar="5 / 4",
                 intro="Eine Region von 10 km × 8 km ist im Maßstab 1:50.000 nur 20 cm × 16 cm groß auf der Karte."),
+    (2, 1): dict(name="Schraube", real="2 cm × 1 cm", draw="4 cm × 2 cm", on="auf der Zeichnung",
+                w=55, ar="2 / 1",
+                intro="Eine Schraube von 2 cm × 1 cm ist im Maßstab 2:1 schon 4 cm × 2 cm groß auf der Zeichnung."),
+    (3, 1): dict(name="Zahnrad", real="3 cm × 3 cm", draw="9 cm × 9 cm", on="auf der Zeichnung",
+                w=55, ar="1 / 1",
+                intro="Ein Zahnrad von 3 cm × 3 cm ist im Maßstab 3:1 schon 9 cm × 9 cm groß auf der Zeichnung."),
+    (5, 1): dict(name="SMD-Widerstand", real="4 mm × 2 mm", draw="2 cm × 1 cm", on="auf der Zeichnung",
+                w=55, ar="2 / 1",
+                intro="Ein SMD-Widerstand von 4 mm × 2 mm ist im Maßstab 5:1 schon 2 cm × 1 cm groß auf der Zeichnung."),
+    (10, 1): dict(name="Gewinde", real="6 mm × 2 mm", draw="6 cm × 2 cm", on="auf der Zeichnung",
+                w=55, ar="3 / 1",
+                intro="Ein Gewinde von 6 mm × 2 mm ist im Maßstab 10:1 schon 6 cm × 2 cm groß auf der Zeichnung."),
+    (1, 12): dict(name="Motorrad", real="2,16 m × 1,2 m", draw="18 cm × 10 cm", on="im Modell",
+                w=70, ar="9 / 5",
+                intro="Ein Motorrad von 2,16 m × 1,2 m ist im Maßstab 1:12 nur 18 cm × 10 cm groß im Modell."),
+    (1, 16): dict(name="Traktor", real="4 m × 2,4 m", draw="25 cm × 15 cm", on="im Modell",
+                w=70, ar="5 / 3",
+                intro="Ein Traktor von 4 m × 2,4 m ist im Maßstab 1:16 nur 25 cm × 15 cm groß im Modell."),
+    (1, 75): dict(name="Zimmer", real="6 m × 4,5 m", draw="8 cm × 6 cm", on="auf dem Plan",
+                w=55, ar="4 / 3",
+                intro="Ein Zimmer von 6 m × 4,5 m ist im Maßstab 1:75 nur 8 cm × 6 cm groß auf dem Plan."),
+    (1, 150): dict(name="Halle", real="60 m × 30 m", draw="40 cm × 20 cm", on="auf dem Plan",
+                w=80, ar="2 / 1",
+                intro="Eine Halle von 60 m × 30 m ist im Maßstab 1:150 nur 40 cm × 20 cm groß auf dem Plan."),
+    (1, 300): dict(name="Gebäude", real="90 m × 30 m", draw="30 cm × 10 cm", on="auf dem Plan",
+                w=80, ar="3 / 1",
+                intro="Ein Gebäude von 90 m × 30 m ist im Maßstab 1:300 nur 30 cm × 10 cm groß auf dem Plan."),
+    (1, 2000): dict(name="Werksgelände", real="400 m × 200 m", draw="20 cm × 10 cm", on="auf dem Plan",
+                w=80, ar="2 / 1",
+                intro="Ein Werksgelände von 400 m × 200 m ist im Maßstab 1:2000 nur 20 cm × 10 cm groß auf dem Plan."),
+    (1, 2500): dict(name="Feldweg", real="500 m × 100 m", draw="20 cm × 4 cm", on="auf dem Plan",
+                w=80, ar="5 / 1",
+                intro="Ein Feldweg von 500 m × 100 m ist im Maßstab 1:2500 nur 20 cm × 4 cm groß auf dem Plan."),
+    (1, 10000): dict(name="Kartenausschnitt", real="2,5 km × 2 km", draw="25 cm × 20 cm", on="auf der Karte",
+                w=55, ar="5 / 4",
+                intro="Ein Kartenausschnitt von 2,5 km × 2 km ist im Maßstab 1:10.000 nur 25 cm × 20 cm groß auf der Karte."),
+    (1, 200000): dict(name="Region", real="100 km × 80 km", draw="50 cm × 40 cm", on="auf der Karte",
+                w=55, ar="5 / 4",
+                intro="Eine Region von 100 km × 80 km ist im Maßstab 1:200.000 nur 50 cm × 40 cm groß auf der Karte."),
 }
 
-# Vergleichstabelle: Nachbar-Maßstäbe je Seite (kleinere Zahl, größere Zahl).
+# Vergleichstabelle: Nachbar-Maßstäbe je Seite (kleinere, größere).
+# Keys and values are (num, den) ratios; EXTRA_SCALES covers neighbours
+# without an own page.
 NEIGHBOURS = {
-    10: (20, 25), 20: (10, 25), 24: (20, 25), 25: (20, 50), 35: (25, 50),
-    50: (25, 100), 72: (50, 100), 87: (72, 100), 100: (50, 200),
-    200: (100, 250), 250: (200, 500), 500: (250, 1000), 1000: (500, 2000),
-    25000: (10000, 50000), 50000: (25000, 100000),
+    (1, 10): ((1, 20), (1, 25)), (1, 12): ((1, 10), (1, 16)),
+    (1, 16): ((1, 12), (1, 20)), (1, 20): ((1, 10), (1, 25)),
+    (1, 24): ((1, 20), (1, 25)), (1, 25): ((1, 20), (1, 50)),
+    (1, 35): ((1, 25), (1, 50)), (1, 50): ((1, 25), (1, 100)),
+    (1, 72): ((1, 50), (1, 100)), (1, 75): ((1, 72), (1, 87)),
+    (1, 87): ((1, 72), (1, 100)), (1, 100): ((1, 50), (1, 200)),
+    (1, 150): ((1, 100), (1, 200)), (1, 200): ((1, 100), (1, 250)),
+    (1, 250): ((1, 200), (1, 500)), (1, 300): ((1, 250), (1, 500)),
+    (1, 500): ((1, 250), (1, 1000)), (1, 1000): ((1, 500), (1, 2000)),
+    (1, 2000): ((1, 1000), (1, 2500)), (1, 2500): ((1, 2000), (1, 5000)),
+    (1, 10000): ((1, 5000), (1, 25000)), (1, 25000): ((1, 10000), (1, 50000)),
+    (1, 50000): ((1, 25000), (1, 100000)),
+    (1, 200000): ((1, 100000), (1, 250000)),
+    (2, 1): ((1, 1), (3, 1)), (3, 1): ((2, 1), (5, 1)),
+    (5, 1): ((3, 1), (10, 1)), (10, 1): ((5, 1), (20, 1)),
 }
 
 # Maßstäbe ohne eigene Seite (nur für die Vergleichstabelle): 1 cm in echt + Wofür.
 # Sie verlinken auf den Hauptrechner, nie auf eine tote Seite.
+# 1:1 ist die Originalgröße; 1:250.000 ist die amtliche Übersichtskarte
+# (DTK250/ÜK250, BKG); 20:1 gehört zur DIN-ISO-5455-Vergrößerungsreihe.
 EXTRA_SCALES = {
-    2000: ("20 m", "Stadtpläne"),
-    10000: ("100 m", "Wanderkarten"),
-    100000: ("1 km", "Autokarten"),
+    (1, 1): ("1 cm", "Originalgröße"),
+    (1, 5000): ("50 m", "Stadtpläne"),
+    (1, 100000): ("1 km", "Autokarten"),
+    (1, 250000): ("2,5 km", "Übersichtskarten"),
+    (20, 1): ("0,5 mm", "Feinmechanik"),
 }
 
 FAQ_KEEP = [
@@ -384,7 +662,10 @@ def fmt_de(n):
 
 
 def fmt_real(real_cm):
-    """Same logic as app.js formatRealLength: >=100000 cm -> km, >=100 cm -> m."""
+    """Same logic as app.js formatRealLength: >=100000 cm -> km, >=100 cm -> m.
+    Below 1 cm -> mm (only reachable on enlargement pages)."""
+    if real_cm < 1:
+        return f"{fmt_de(real_cm * 10)} mm"
     if real_cm >= 100000:
         return f"{fmt_de(real_cm / 100000)} km"
     if real_cm >= 100:
@@ -407,49 +688,97 @@ def esc(s):
     return htmlmod.escape(s, quote=True)
 
 
-def build_page(scale):
-    d = DATA[scale]
-    label = f"1:{scale}"            # scale form, e.g. 1:1000
-    label_de = "1:" + fmt_de(scale)  # de-DE form, e.g. 1:1.000 (what the JS renders)
-    slug = f"1-zu-{scale}"
+def label_of(key):
+    """Plain scale form, e.g. 1:1000 or 2:1 (no dot)."""
+    num, den = key
+    return f"{num}:{den}"
+
+
+def label_de_of(key):
+    """de-DE scale form, e.g. 1:1.000 or 2:1 (what the JS renders)."""
+    num, den = key
+    return f"{fmt_de(num)}:{fmt_de(den)}"
+
+
+def slug_of(key):
+    num, den = key
+    return f"{num}-zu-{den}"
+
+
+def build_page(key):
+    num, den = key
+    d = DATA[key]
+    enlargement = num > 1
+    # Drawing -> real multiplier: 50 for 1:50, 0.5 for 2:1. The calculator's
+    # scale-denominator preset is this same factor.
+    factor = den / num
+    denom_str = str(int(factor)) if float(factor).is_integer() else repr(factor)
+    label = label_of(key)          # scale form, e.g. 1:1000 or 2:1
+    label_de = label_de_of(key)    # de-DE form, e.g. 1:1.000 (what the JS renders)
+    slug = slug_of(key)
     canon = f"https://massklar-rechner.de/massstabsrechner/{slug}/"
 
-    title = f"Maßstabsrechner {label} – 1 zu {scale} berechnen | maßklar"
+    if enlargement:
+        title = f"Maßstabsrechner {label} – Vergrößerung berechnen | maßklar"
+    else:
+        title = f"Maßstabsrechner {label} – 1 zu {den} berechnen | maßklar"
     meta = (f"Maßstab {label} berechnen und umrechnen: 1 cm {d.get('meta_on', 'auf dem Plan')} sind "
             f"{d['one_cm']} in echt. Kostenloser Maßstabsrechner für {d['use_short']} "
             f"— zwei Zahlen eintippen, fertig.")
-    assert len(title) <= 60, f"title length {len(title)} for 1:{scale}: {title!r}"
-    assert 130 <= len(meta) <= 160, f"meta length {len(meta)} for 1:{scale}: {meta!r}"
-    four_real = fmt_real(4 * scale)   # what 4 cm on the plan are in real life
-    bar_real = fmt_real(2 * scale)    # what the 2 cm scale bar stands for
+    assert len(title) <= 60, f"title length {len(title)} for {label}: {title!r}"
+    assert 130 <= len(meta) <= 160, f"meta length {len(meta)} for {label}: {meta!r}"
+    four_real = fmt_real(4 * factor)   # what 4 cm on the plan are in real life
+    bar_real = fmt_real(2 * factor)    # what the 2 cm scale bar stands for
     # GEO: the paragraph under the title gives the direct, fact-checked answer.
     on = d.get("meta_on", "auf dem Plan")
     hero = (f"Bei {label} ist 1 cm {on} {d['one_cm']} in echt. "
             f"4 cm {on} sind {four_real} in echt.")
 
     # Static result defaults — must equal what app.js computes on load
-    # (drawing 4 cm, scale S, real unit km, target "real").
-    value = f"{fmt_de(0.04 * scale / 1000)} km"
-    context = f"4 cm auf der Karte sind bei {label_de} in echt {value} lang."
-    also = (f"Das sind auch: {fmt_de(40 * scale)} mm · {fmt_de(4 * scale)} cm · "
-            f"{fmt_de(0.04 * scale)} m")
-    formula = f"4 cm × {fmt_de(scale)} = {fmt_de(4 * scale)} cm"
+    # (drawing 4 cm, scale factor, target "real"). Real unit is km, except
+    # on enlargement pages: there km would render as a clipped
+    # "0,000004 km" in the input, so the default is mm ("20 mm" for 2:1).
+    if enlargement:
+        value = f"{fmt_de(40 * factor)} mm"
+    else:
+        value = f"{fmt_de(0.04 * factor / 1000)} km"
+    if enlargement:
+        context = f"4 cm {on} sind bei {label_de} in echt {value} lang."
+    else:
+        context = f"4 cm auf der Karte sind bei {label_de} in echt {value} lang."
+    # The "also" line lists the metric units EXCEPT the selected one
+    # (app.js alsoInOtherUnits): mm·cm·m for km pages, cm·m·km for mm pages.
+    if enlargement:
+        also = (f"Das sind auch: {fmt_de(4 * factor)} cm · {fmt_de(0.04 * factor)} m · "
+                f"{fmt_de(0.00004 * factor)} km")
+    else:
+        also = (f"Das sind auch: {fmt_de(40 * factor)} mm · {fmt_de(4 * factor)} cm · "
+                f"{fmt_de(0.04 * factor)} m")
+    formula = f"4 cm × {fmt_de(factor)} = {fmt_de(4 * factor)} cm"
 
     # FAQ 1 & 2 rewritten for this scale.
     faq1_q = f"Was bedeutet ein Maßstab von {label}?"
-    faq1_a = (f"1 cm auf dem Plan sind {fmt_de(scale)} cm in echt"
-              + (f" — also {d['one_cm']}." if scale >= 100 else ".")
-              + f" Stell dir vor: Alles auf dem Papier ist {fmt_de(scale)}-mal kleiner als in echt.")
-    faq2_q = f"Wie rechne ich {label} auf einer Karte um?"
-    if 4 * scale >= 100:
-        verb = "ist" if four_real in ("1 m", "1 km") else "sind"
-        faq2_a = (f"Nimm die Strecke auf der Karte mal {fmt_de(scale)}. "
-                  f"4 cm auf der Karte sind {fmt_de(4 * scale)} cm — das {verb} {four_real} in echt. "
+    if enlargement:
+        faq1_a = (f"1 cm auf der Zeichnung sind {d['one_cm']} in echt. "
+                  f"Stell dir vor: Alles auf dem Papier ist {fmt_de(num)}-mal größer als in echt.")
+        faq2_q = f"Wie rechne ich {label} auf einer Zeichnung um?"
+        faq2_a = (f"Teil die Strecke auf der Zeichnung durch {fmt_de(num)}. "
+                  f"4 cm auf der Zeichnung sind {fmt_real(4 * factor)} in echt. "
                   f"Der Rechner macht das für dich.")
     else:
-        faq2_a = (f"Nimm die Strecke auf der Karte mal {fmt_de(scale)}. "
-                  f"4 cm auf der Karte sind {fmt_de(4 * scale)} cm in echt. "
-                  f"Der Rechner macht das für dich.")
+        faq1_a = (f"1 cm auf dem Plan sind {fmt_de(factor)} cm in echt"
+                  + (f" — also {d['one_cm']}." if factor >= 100 else ".")
+                  + f" Stell dir vor: Alles auf dem Papier ist {fmt_de(factor)}-mal kleiner als in echt.")
+        faq2_q = f"Wie rechne ich {label} auf einer Karte um?"
+        if 4 * factor >= 100:
+            verb = "ist" if four_real in ("1 m", "1 km") else "sind"
+            faq2_a = (f"Nimm die Strecke auf der Karte mal {fmt_de(factor)}. "
+                      f"4 cm auf der Karte sind {fmt_de(4 * factor)} cm — das {verb} {four_real} in echt. "
+                      f"Der Rechner macht das für dich.")
+        else:
+            faq2_a = (f"Nimm die Strecke auf der Karte mal {fmt_de(factor)}. "
+                      f"4 cm auf der Karte sind {fmt_de(4 * factor)} cm in echt. "
+                      f"Der Rechner macht das für dich.")
     faqs = [(faq1_q, faq1_a), (faq2_q, faq2_a)] + FAQ_KEEP
 
     html = TEMPLATE_HTML.read_text(encoding="utf-8")
@@ -486,6 +815,13 @@ def build_page(scale):
     # eine Ebene tiefer — wie der Stylesheet-Link oben.
     html = rep(html, '<script src="../assets/cookie-consent.min.js?v=3" defer></script>',
                '<script src="../../assets/cookie-consent.min.js?v=3" defer></script>')
+    # Maßstab-Figuren (Chart + Tabelle, 2026-11-30): ohne diese Reps zeigen
+    # die Bilder auf massstabsrechner/assets/ — das gibt es nicht (404 auf
+    # allen Skalen-Seiten, gefunden im QA 2026-11-30).
+    html = rep(html, '<img src="../assets/massstab-1-cm-auf-dem-plan.png"',
+               '<img src="../../assets/massstab-1-cm-auf-dem-plan.png"')
+    html = rep(html, '<img src="../assets/massstab-tabelle-1-cm.png"',
+               '<img src="../../assets/massstab-tabelle-1-cm.png"')
     # WebMCP-Tool (2026-11-27): gleiches Muster wie der Cookie-Skript.
     html = rep(html, '<script src="../assets/webmcp.min.js?v=2" defer></script>',
                '<script src="../../assets/webmcp.min.js?v=2" defer></script>')
@@ -552,6 +888,35 @@ def build_page(scale):
     html = rep(html, '<a href="../quadratmeter-rechner/">',
                '<a href="../../quadratmeter-rechner/">')
 
+    # --- enlargement pages: "Plan"/"Karte" -> "Zeichnung" in the calculator
+    # and table wordings (the live JS gets the same treatment in build_js,
+    # so the static defaults still match what app.js computes on load).
+    if enlargement:
+        html = rep(html, '<button type="button" aria-pressed="false" data-target="drawing" id="seg-drawing">Länge auf dem Plan</button>',
+                   '<button type="button" aria-pressed="false" data-target="drawing" id="seg-drawing">Länge auf der Zeichnung</button>')
+        # Default real unit mm, not km (see the static-defaults comment above).
+        html = rep(html, '<option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="km" selected>km</option>',
+                   '<option value="mm" selected>mm</option><option value="cm">cm</option><option value="m">m</option><option value="km">km</option>')
+        html = rep(html, '<label for="drawing-length">Länge auf dem Plan</label>',
+                   '<label for="drawing-length">Länge auf der Zeichnung</label>')
+        html = rep(html, '<select id="drawing-unit" name="drawingUnit" aria-label="Einheit der Länge auf Plan oder Karte">',
+                   '<select id="drawing-unit" name="drawingUnit" aria-label="Einheit der Länge auf der Zeichnung">')
+        html = rep(html, '<tr><th scope="col">Maßstab</th><th scope="col">1 cm auf dem Plan</th><th scope="col">10 cm auf dem Plan</th><th scope="col">Wofür?</th></tr>',
+                   '<tr><th scope="col">Maßstab</th><th scope="col">1 cm auf der Zeichnung</th><th scope="col">10 cm auf der Zeichnung</th><th scope="col">Wofür?</th></tr>')
+        html = rep(html, '<p class="table-intro">Die gängigen Längen auf der Karte — und was sie in echt bedeuten. Die Tabelle rechnet mit, sobald du oben einen anderen Maßstab eintippst. Tipp eine Zeile an, und der Rechner nimmt genau diese Länge.</p>',
+                   '<p class="table-intro">Die gängigen Längen auf der Zeichnung — und was sie in echt bedeuten. Die Tabelle rechnet mit, sobald du oben einen anderen Maßstab eintippst. Tipp eine Zeile an, und der Rechner nimmt genau diese Länge.</p>')
+        html = rep(html, '<p class="table-intro">Eine Fläche auf dem Plan ist viel kleiner als in echt — sie wächst mit dem Quadrat der Maßstabszahl. Tipp die Plan-Fläche und den Maßstab ein.</p>',
+                   '<p class="table-intro">Eine Fläche auf der Zeichnung ist viel größer als in echt — sie wächst mit dem Quadrat der Vergrößerung. Tipp die Zeichnungs-Fläche und den Maßstab ein.</p>')
+        html = rep(html, '<label for="area-plan">Fläche auf dem Plan</label>',
+                   '<label for="area-plan">Fläche auf der Zeichnung</label>')
+        html = rep(html, '<select id="area-plan-unit" aria-label="Einheit der Plan-Fläche">',
+                   '<select id="area-plan-unit" aria-label="Einheit der Zeichnungs-Fläche">')
+        html = rep(html, '<p class="result-context" id="area-result-context">12 cm² auf dem Plan sind bei 1:100 in echt 12 m² groß.</p>',
+                   '<p class="result-context" id="area-result-context">12 cm² auf der Zeichnung sind bei 1:100 in echt 12 m² groß.</p>')
+        # Length-table column headers (3 tables).
+        assert html.count('<th scope="col">Auf der Karte</th>') == 3, "length-table headers"
+        html = html.replace('<th scope="col">Auf der Karte</th>', '<th scope="col">Auf der Zeichnung</th>')
+
     # --- hero ---
     html = rep(html, "<h1>Maßstabsrechner.<br><span>Für Karten, Grundrisse und Modelle.</span></h1>",
                f"<h1>Maßstab {label}.<br><span>{d['use_line']}</span></h1>")
@@ -560,7 +925,7 @@ def build_page(scale):
 
     # --- calculator defaults + static result ---
     html = rep(html, 'id="scale-denominator" name="scale" type="number" min="0" step="any" value="25000"',
-               f'id="scale-denominator" name="scale" type="number" min="0" step="any" value="{scale}"')
+               f'id="scale-denominator" name="scale" type="number" min="0" step="any" value="{denom_str}"')
     html = rep(html, '<div class="result-value" id="result-value">1 km</div>',
                f'<div class="result-value" id="result-value">{value}</div>')
     html = rep(html, '<p class="result-context" id="result-context">4 cm auf der Karte sind bei 1:25.000 in echt 1 km lang.</p>',
@@ -569,8 +934,12 @@ def build_page(scale):
                f'<p class="result-also" id="result-also">{also}</p>')
     html = rep(html, '<span id="result-formula">4 cm × 25.000 = 100.000 cm</span>',
                f'<span id="result-formula">{formula}</span>')
-    html = rep(html, '<noscript><p class="form-error">Diese Seite braucht JavaScript zum Rechnen. Ein Beispiel: 4 cm auf der Karte sind bei 1:25.000 in echt 1 km.</p></noscript>',
-               f'<noscript><p class="form-error">Diese Seite braucht JavaScript zum Rechnen. Ein Beispiel: 4 cm auf der Karte sind bei {label} in echt {four_real}.</p></noscript>')
+    if enlargement:
+        html = rep(html, '<noscript><p class="form-error">Diese Seite braucht JavaScript zum Rechnen. Ein Beispiel: 4 cm auf der Karte sind bei 1:25.000 in echt 1 km.</p></noscript>',
+                   f'<noscript><p class="form-error">Diese Seite braucht JavaScript zum Rechnen. Ein Beispiel: 4 cm auf der Zeichnung sind bei {label} in echt {four_real}.</p></noscript>')
+    else:
+        html = rep(html, '<noscript><p class="form-error">Diese Seite braucht JavaScript zum Rechnen. Ein Beispiel: 4 cm auf der Karte sind bei 1:25.000 in echt 1 km.</p></noscript>',
+                   f'<noscript><p class="form-error">Diese Seite braucht JavaScript zum Rechnen. Ein Beispiel: 4 cm auf der Karte sind bei {label} in echt {four_real}.</p></noscript>')
 
     # --- "Wofür nutzt man" section (new, after the calculator) ---
     wofuer = (f'      <section class="table-section" id="wofuer">\n'
@@ -579,7 +948,7 @@ def build_page(scale):
               f'        <p class="table-intro">{d["tipp"]}</p>\n'
               f'      </section>\n')
     # --- "Beispiel aus der Praxis" — reines CSS-Diagramm (nach dem Rechner) ---
-    dg = DIAGRAM[scale]
+    dg = DIAGRAM[key]
     diagram = (f'      <section class="table-section" id="beispiel">\n'
                f'        <div class="quick-title"><span class="eyebrow">Ein Beispiel aus der Praxis</span><h2>So sieht {label} aus.</h2></div>\n'
                f'        <p class="table-intro">{dg["intro"]}</p>\n'
@@ -596,16 +965,16 @@ def build_page(scale):
     # --- "Alle Maßstäbe" section -> "Andere Maßstäbe" (same list, siblings) ---
     links = []
     for s in SCALES:
-        text = f"Maßstab 1:{fmt_de(s)}"
-        if s == scale:
+        text = f"Maßstab {label_de_of(s)}"
+        if s == key:
             links.append(f'<span aria-current="page">{text}</span>')
         else:
-            links.append(f'<a href="../1-zu-{s}/">{text}</a>')
+            links.append(f'<a href="../{slug_of(s)}/">{text}</a>')
     # Related text-links (no cards): the guides for every scale, plus the
-    # Modellbau tool + guide for the model scales (24, 35, 72, 87).
+    # Modellbau tool + guide for the model scales (12, 16, 24, 35, 72, 87).
     related = ('Weiterlesen: <a href="../../ratgeber/was-ist-ein-massstab/">Was ist ein Maßstab?</a> · '
                '<a href="../../ratgeber/massstab-berechnen/">Maßstab berechnen</a>')
-    if scale in (24, 35, 72, 87):
+    if key in ((1, 12), (1, 16), (1, 24), (1, 35), (1, 72), (1, 87)):
         related += (' · <a href="../modellbau/">Modellbau-Maßstab</a> · '
                     '<a href="../../ratgeber/modellgroesse-berechnen/">Modellgröße berechnen</a>')
     other = (f'      <section class="scale-links-section" id="massstaebe">\n'
@@ -628,7 +997,7 @@ def build_page(scale):
         rows = chunks[counter["i"]]
         counter["i"] += 1
         body = "\n" + "\n".join(
-            f'              <tr class="length-row" data-cm="{cm_raw(cm)}"><th scope="row">{fmt_de(cm)} cm</th><td>{fmt_real(cm * scale)}</td></tr>'
+            f'              <tr class="length-row" data-cm="{cm_raw(cm)}"><th scope="row">{fmt_de(cm)} cm</th><td>{fmt_real(cm * factor)}</td></tr>'
             for cm in rows) + "\n            "
         return m.group(1) + body + m.group(3)
 
@@ -637,15 +1006,23 @@ def build_page(scale):
     assert n == 3, f"expected 3 length-table tbodys, got {n}"
 
     # --- guide: intro (+ worked example), steps 1-3 ---
-    html = rep(html, '<p>Ein Maßstab ist ein Verhältnis: Er sagt dir, wie stark die Wirklichkeit auf dem Papier verkleinert ist — bei 1:25.000 ist 1 cm auf der Karte 250 m in echt.</p>',
-               f"<p>Ein Maßstab ist ein Verhältnis: Er sagt dir, wie stark die Wirklichkeit auf dem Papier verkleinert ist — bei {label} ist 1 cm auf der Karte {d['one_cm']} in echt. {d['example']}</p>")
+    if enlargement:
+        html = rep(html, '<p>Ein Maßstab ist ein Verhältnis: Er sagt dir, wie stark die Wirklichkeit auf dem Papier verkleinert ist — bei 1:25.000 ist 1 cm auf der Karte 250 m in echt.</p>',
+                   f"<p>Ein Maßstab ist ein Verhältnis: Er sagt dir, wie stark die Wirklichkeit auf dem Papier vergrößert ist — bei {label} ist 1 cm auf der Zeichnung {d['one_cm']} in echt. {d['example']}</p>")
+    else:
+        html = rep(html, '<p>Ein Maßstab ist ein Verhältnis: Er sagt dir, wie stark die Wirklichkeit auf dem Papier verkleinert ist — bei 1:25.000 ist 1 cm auf der Karte 250 m in echt.</p>',
+                   f"<p>Ein Maßstab ist ein Verhältnis: Er sagt dir, wie stark die Wirklichkeit auf dem Papier verkleinert ist — bei {label} ist 1 cm auf der Karte {d['one_cm']} in echt. {d['example']}</p>")
+    # (search heading, display heading, step text): step 02's display title
+    # is "auf der Zeichnung" on enlargement pages; the template's search
+    # heading stays "auf dem Plan" for all pages.
     step_articles = [
-        ("01", "Wie lang ist es in echt?", d["step1"]),
-        ("02", "Wie lang wird es auf dem Plan?", d["step2"]),
-        ("03", "Welcher Maßstab ist das?", d["step3"]),
+        ("01", "Wie lang ist es in echt?", "Wie lang ist es in echt?", d["step1"]),
+        ("02", "Wie lang wird es auf dem Plan?",
+         "Wie lang wird es auf der Zeichnung?" if enlargement else "Wie lang wird es auf dem Plan?", d["step2"]),
+        ("03", "Welcher Maßstab ist das?", "Welcher Maßstab ist das?", d["step3"]),
     ]
-    for num, heading, (text, eq) in step_articles:
-        pat = re.compile(rf'<article class="guide-step"><span class="step-number">{num}</span><div><h3>{re.escape(heading)}</h3><p>.*?</p><span class="step-equation">.*?</span></div></article>')
+    for num, search_heading, heading, (text, eq) in step_articles:
+        pat = re.compile(rf'<article class="guide-step"><span class="step-number">{num}</span><div><h3>{re.escape(search_heading)}</h3><p>.*?</p><span class="step-equation">.*?</span></div></article>')
         new = (f'<article class="guide-step"><span class="step-number">{num}</span><div><h3>{heading}</h3>'
                f'<p>{text}</p><span class="step-equation">{eq}</span></div></article>')
         html, n = pat.subn(new.replace("\\", "\\\\"), html, count=1)
@@ -666,14 +1043,17 @@ def build_page(scale):
     # --- "Rechenbeispiele" + "Vergleich" (neu, nach der Anleitung) ---
     on = d.get("meta_on", "auf dem Plan")
     dir_from = {"auf dem Plan": "Vom Plan", "im Modell": "Vom Modell",
-                "auf der Karte": "Von der Karte"}[on]
+                "auf der Karte": "Von der Karte",
+                "auf der Zeichnung": "Von der Zeichnung"}[on]
     dir_from_low = {"auf dem Plan": "vom Plan", "im Modell": "vom Modell",
-                    "auf der Karte": "von der Karte"}[on]
+                    "auf der Karte": "von der Karte",
+                    "auf der Zeichnung": "von der Zeichnung"}[on]
     dir_to = {"auf dem Plan": "auf den Plan", "im Modell": "ins Modell",
-              "auf der Karte": "auf die Karte"}[on]
-    fwd_eq = f"8 cm × {fmt_de(scale)} = {fmt_de(8 * scale)} cm"
-    fwd_res = fmt_real(8 * scale)
-    rev_eq = f"{fmt_de(8 * scale)} cm ÷ {fmt_de(scale)} = 8 cm"
+              "auf der Karte": "auf die Karte",
+              "auf der Zeichnung": "auf die Zeichnung"}[on]
+    fwd_eq = f"8 cm × {fmt_de(factor)} = {fmt_de(8 * factor)} cm"
+    fwd_res = fmt_real(8 * factor)
+    rev_eq = f"{fmt_de(8 * factor)} cm ÷ {fmt_de(factor)} = 8 cm"
     beispiele = (f'      <section class="table-section" id="rechenbeispiele">\n'
                  f'        <div class="quick-title"><span class="eyebrow">Zwei Rechnungen</span><h2>Rechenbeispiele für {label}.</h2></div>\n'
                  f'        <p class="table-intro">Einmal {dir_from_low} in die Wirklichkeit — und einmal zurück. Die Rechnung ist immer die gleiche: mal die Maßstabszahl, oder geteilt durch sie.</p>\n'
@@ -693,18 +1073,24 @@ def build_page(scale):
             one_cm, use = DATA[s]["one_cm"], DATA[s]["use_short"]
         else:
             one_cm, use = EXTRA_SCALES[s]
-        if s == scale:
-            return (f'              <tr><th scope="row">1:{fmt_de(s)}</th><td>{one_cm}</td>'
+        if s == key:
+            return (f'              <tr><th scope="row">{label_de_of(s)}</th><td>{one_cm}</td>'
                     f'<td>{use}</td></tr>')
-        href = f"../1-zu-{s}/" if s in SCALES else "../"
-        return (f'              <tr><th scope="row"><a href="{href}">1:{fmt_de(s)}</a></th><td>{one_cm}</td>'
+        href = f"../{slug_of(s)}/" if s in SCALES else "../"
+        return (f'              <tr><th scope="row"><a href="{href}">{label_de_of(s)}</a></th><td>{one_cm}</td>'
                 f'<td>{use}</td></tr>')
 
-    lo, hi = NEIGHBOURS[scale]
-    cmp_rows = "\n".join(_cmp_row(s) for s in sorted((lo, scale, hi)))
+    lo, hi = NEIGHBOURS[key]
+    cmp_rows = "\n".join(_cmp_row(s) for s in sorted((lo, key, hi)))
+    if enlargement:
+        cmp_intro = (f"Je größer die Zahl vor dem Doppelpunkt ist, desto größer ist die Zeichnung — "
+                     f"und desto kleiner ist das Teil, das du zeichnest. So liegt {label} zwischen seinen Nachbarn.")
+    else:
+        cmp_intro = (f"Je kleiner die Zahl hinter dem Doppelpunkt ist, desto größer ist der Plan — "
+                     f"und desto mehr Details siehst du. So liegt {label} zwischen seinen Nachbarn.")
     vergleich = (f'      <section class="table-section" id="vergleich">\n'
                  f'        <div class="quick-title"><span class="eyebrow">Im Vergleich</span><h2>{label} oder doch ein anderer Maßstab?</h2></div>\n'
-                 f'        <p class="table-intro">Je kleiner die Zahl hinter dem Doppelpunkt ist, desto größer ist der Plan — und desto mehr Details siehst du. So liegt {label} zwischen seinen Nachbarn.</p>\n'
+                 f'        <p class="table-intro">{cmp_intro}</p>\n'
                  f'        <div class="table-wrap">\n'
                  f'          <table class="scale-table scale-table--static">\n'
                  f'            <thead><tr><th scope="col">Maßstab</th><th scope="col">1 cm {on}</th><th scope="col">Wofür?</th></tr></thead>\n'
@@ -719,12 +1105,12 @@ def build_page(scale):
 
     # --- sanity: no grade mention, no leftover template scale in key spots ---
     assert "Klasse" not in html and "klasse 5" not in html.lower(), "grade mention!"
-    if scale != 25000:  # 1:25.000 legitimately has the template's default context
+    if key != (1, 25000):  # 1:25.000 legitimately has the template's default context
         assert "1:25.000 in echt 1 km" not in html, "leftover template text"
     assert "Maßstabsrechner.</h1>" not in html, "leftover template H1"
     # The only "25000" left must be the compare tool's generic example (Karte A);
     # on the 1:25.000 page the main input legitimately reads 25000 too.
-    assert html.count('value="25000"') == (2 if scale == 25000 else 1) and 'id="compare-scale-a"' in html, "unexpected 25000 leftovers"
+    assert html.count('value="25000"') == (2 if key == (1, 25000) else 1) and 'id="compare-scale-a"' in html, "unexpected 25000 leftovers"
     # --- JSON-LD: rebuild fresh per scale page (FAQPage + BreadcrumbList +
     # HowTo), inserted before the app.js script tag. HowTo steps are
     # extracted from the built page, so they match the rewritten
@@ -776,7 +1162,9 @@ def build_page(scale):
         "@context": "https://schema.org",
         "@type": "HowTo",
         "name": f"So rechnest du im Maßstab {label}",
-        "description": f"Maßstab {label} berechnen: echte Länge, Plan-Länge, Maßstab, Fläche und Volumen — Schritt für Schritt.",
+        "description": (f"Maßstab {label} berechnen: echte Länge, "
+                        f"{'Zeichnungs-Länge' if enlargement else 'Plan-Länge'}, "
+                        f"Maßstab, Fläche und Volumen — Schritt für Schritt."),
         "step": howto_steps,
     }
     ld_blocks = ""
@@ -791,24 +1179,55 @@ def build_page(scale):
     return html, len(meta)
 
 
-def build_js(scale):
+def build_js(key, denom_str):
     js = TEMPLATE_JS.read_text(encoding="utf-8")
+    num, den = key
+    # Storage key: keep the old `massklar_v1_<den>` for reductions so saved
+    # inputs survive; enlargements use the slug (no old key exists).
+    suffix = str(den) if num == 1 else slug_of(key)
     js = rep(js, 'const STORAGE_KEY = "massklar_v1";',
-             f'const STORAGE_KEY = "massklar_v1_{scale}";')
+             f'const STORAGE_KEY = "massklar_v1_{suffix}";')
     assert js.count('"25000"') == 2, f"expected 2x \"25000\" in app.js, got {js.count(chr(34)+'25000'+chr(34))}"
-    js = js.replace('"25000"', f'"{scale}"')
+    js = js.replace('"25000"', f'"{denom_str}"')
+    # Enlargement pages: the calculator's "Plan"/"Karte" wordings become
+    # "Zeichnung" (mirrors the HTML reps in build_page).
+    if num > 1:
+        js = rep(js, 'drawing: "Die Länge auf dem Plan",',
+                 'drawing: "Die Länge auf der Zeichnung",')
+        js = rep(js, 'next === "drawing" ? "Länge auf dem Plan"',
+                 'next === "drawing" ? "Länge auf der Zeichnung"')
+        js = rep(js, ' auf der Karte sind bei ',
+                 ' auf der Zeichnung sind bei ')
+        js = rep(js, ' auf dem Plan ${value} lang.',
+                 ' auf der Zeichnung ${value} lang.')
+        js = rep(js, ' auf dem Plan sind in echt ',
+                 ' auf der Zeichnung sind in echt ')
+        js = rep(js, ' auf dem Plan sind bei ',
+                 ' auf der Zeichnung sind bei ')
+        # Length-table heading: "2:1", not "1:0,5" (formatScaleLabel already
+        # knows the N:1 form; renderLengthTable just didn't use it).
+        js = rep(js, '  lengthTableScale.textContent = `1:${format(scale)}`;',
+                 '  lengthTableScale.textContent = formatScaleLabel(scale);')
+        # Length-table values below 1 cm render as mm, matching the static
+        # HTML (generator fmt_real) — otherwise live shows "0,05 cm" where
+        # the page says "0,5 mm".
+        js = rep(js, 'function formatRealLength(realCm) {\n  if (realCm >= 100000) return `${format(realCm / 100000)} km`;',
+                 'function formatRealLength(realCm) {\n  if (realCm < 1) return `${format(realCm * 10)} mm`;\n  if (realCm >= 100000) return `${format(realCm / 100000)} km`;')
     assert "Klasse" not in js
     return js
 
 
 def main():
-    for scale in SCALES:
-        out = BASE / f"1-zu-{scale}"
+    for key in SCALES:
+        out = BASE / slug_of(key)
         out.mkdir(parents=True, exist_ok=True)
-        page, meta_len = build_page(scale)
+        page, meta_len = build_page(key)
         (out / "index.html").write_text(page, encoding="utf-8")
-        (out / "app.js").write_text(build_js(scale), encoding="utf-8")
-        print(f"1:{scale} -> {out.relative_to(BASE.parent)} (meta {meta_len} chars)")
+        num, den = key
+        factor = den / num
+        denom_str = str(int(factor)) if float(factor).is_integer() else repr(factor)
+        (out / "app.js").write_text(build_js(key, denom_str), encoding="utf-8")
+        print(f"{label_of(key)} -> {out.relative_to(BASE.parent)} (meta {meta_len} chars)")
 
 
 if __name__ == "__main__":
