@@ -22,7 +22,7 @@ Kontakt: kontakt@massklar-rechner.de
 - [Schlafzyklus-Rechner](https://massklar-rechner.de/schlafzyklus-rechner/) — Finde deine Schlafenszeit in 90-Minuten-Schritten – 5 oder 6 Zyklen für 7,5 oder 9 Stunden Schlaf.
 - [Quadratmeter-Rechner](https://massklar-rechner.de/quadratmeter-rechner/) — Länge mal Breite für Zimmer und Grundstücke – mit Verschnitt und Kosten je m².
 
-## Ratgeber (7)
+## Ratgeber (12)
 
 - [Maßstab berechnen](https://massklar-rechner.de/ratgeber/massstab-berechnen/) — Die drei Formeln, in Worten erklärt — mit Beispielen zum Nachrechnen und ein paar Aufgaben dazu.
 - [Modellgröße berechnen](https://massklar-rechner.de/ratgeber/modellgroesse-berechnen/) — Echte Länge durch den Maßstab teilen: So rechnest du es aus — mit Beispielen für H0 und 1:72.
@@ -31,6 +31,11 @@ Kontakt: kontakt@massklar-rechner.de
 - [Wie berechnet man Prozent?](https://massklar-rechner.de/ratgeber/prozent-berechnen/) — Die 3 Formeln für Prozentwert, Prozentsatz und Grundwert — mit Rabatt und Dreisatz.
 - [Schlafzyklus verstehen](https://massklar-rechner.de/ratgeber/schlafzyklus-verstehen/) — Die 90-Minuten-Regel: die vier Phasen und wie du die Weckzeit wählst.
 - [Tage bis zur Rente](https://massklar-rechner.de/ratgeber/tage-bis-rente/) — Rentendatum finden und die Tage und Arbeitstage bis dahin zählen.
+- [Idealgewicht berechnen](https://massklar-rechner.de/ratgeber/idealgewicht-berechnen/) — Broca, Devine und der BMI-Bereich — mit Tabelle nach Größe und Beispielen zum Nachrechnen.
+- [BMI Frauen Männer](https://massklar-rechner.de/ratgeber/bmi-frauen-maenner/) — Gleiche Zahl, anderer Körper: Die Formel ist für Frauen und Männer gleich — die Deutung nicht. Mit Tabelle, Alter und Taillenumfang.
+- [Brutto-Netto 2026](https://massklar-rechner.de/ratgeber/brutto-netto-2026/) — Was von 3.000 € brutto netto übrig bleibt — mit Tabelle, Rechenweg und Beispielen für 2026.
+- [Grundsteuer berechnen](https://massklar-rechner.de/ratgeber/grundsteuer-berechnen/) — Grundsteuerwert × Messzahl × Hebesatz: die Formel, Beispiele und die Hebesatz-Tabelle 2026 — plus Aufgaben zum Selberrechnen.
+- [Indexmiete berechnen](https://massklar-rechner.de/ratgeber/indexmiete-berechnen/) — Neue Miete aus altem Index und neuem Index — mit Formel, VPI-Tabelle und Fristen.
 
 ## Über maßklar
 
