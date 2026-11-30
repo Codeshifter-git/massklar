@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">1 cm auf dem Plan — wie viel ist das in echt?</title>
+  <desc id="chart-desc">Balkendiagramm: 1 cm auf dem Plan sind bei Maßstab 1:100 ein Meter, bei 1:200 zwei Meter, bei 1:500 fünf Meter und bei 1:1000 zehn Meter in echt.</desc>
+  <defs>
+    <style>
+      @font-face { font-family: 'Bitter'; src: url('../fonts/bitter-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Mono'; src: url('../fonts/dm-mono-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      .title { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 42px; fill: #1d2925; }
+      .subtitle { font-family: 'DM Sans', Arial, sans-serif; font-size: 20px; fill: #5a6a62; }
+      .scale-label { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 26px; fill: #193f34; }
+      .value-label { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 26px; fill: #193f34; }
+      .use-label { font-family: 'DM Sans', Arial, sans-serif; font-size: 18px; fill: #5a6a62; }
+      .note { font-family: 'DM Sans', Arial, sans-serif; font-size: 20px; fill: #1d2925; }
+      .note b { font-weight: 700; }
+      .footer { font-family: 'DM Mono', monospace; font-size: 16px; fill: #5a6a62; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" fill="#fffefa"/>
+
+  <!-- Title -->
+  <text class="title" x="64" y="82">1 cm auf dem Plan —</text>
+  <text class="title" x="64" y="134">wie viel ist das in echt?</text>
+  <text class="subtitle" x="64" y="172">Je größer die zweite Zahl, desto mehr steckt in 1 cm.</text>
+
+  <!-- Bars: 64 px = 1 m -->
+  <!-- Row 1: 1:100 → 1 m -->
+  <text class="scale-label" x="64" y="268">1:100</text>
+  <rect x="200" y="238" width="64" height="44" rx="6" fill="#e79a62"/>
+  <text class="value-label" x="280" y="268">1 m</text>
+  <text class="use-label" x="352" y="268">Grundriss</text>
+
+  <!-- Row 2: 1:200 → 2 m -->
+  <text class="scale-label" x="64" y="340">1:200</text>
+  <rect x="200" y="310" width="128" height="44" rx="6" fill="#e79a62"/>
+  <text class="value-label" x="344" y="340">2 m</text>
+  <text class="use-label" x="416" y="340">Lageplan</text>
+
+  <!-- Row 3: 1:500 → 5 m -->
+  <text class="scale-label" x="64" y="412">1:500</text>
+  <rect x="200" y="382" width="320" height="44" rx="6" fill="#e79a62"/>
+  <text class="value-label" x="536" y="412">5 m</text>
+  <text class="use-label" x="608" y="412">Lageplan</text>
+
+  <!-- Row 4: 1:1000 → 10 m -->
+  <text class="scale-label" x="64" y="484">1:1.000</text>
+  <rect x="200" y="454" width="640" height="44" rx="6" fill="#e79a62"/>
+  <text class="value-label" x="856" y="484">10 m</text>
+  <text class="use-label" x="944" y="484">Stadtplan</text>
+
+  <!-- Divider + notes -->
+  <line x1="64" y1="560" x2="1136" y2="560" stroke="#e4e6dc" stroke-width="2"/>
+  <text class="note" x="64" y="606">Bei 1:25.000 (Wanderkarte) sind 1 cm schon <tspan font-weight="700">250 m</tspan>.</text>
+  <text class="note" x="64" y="644">Merke: <tspan font-weight="700">echte Länge = Plan-Länge × Maßstabszahl</tspan></text>
+
+  <!-- Footer -->
+  <text class="footer" x="64" y="716">maßklar-rechner.de · Einfach rechnen. Klar verstehen.</text>
+</svg>
