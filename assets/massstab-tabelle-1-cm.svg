@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" role="img" aria-labelledby="table-title table-desc">
+  <title id="table-title">Maßstabstabelle: 1 cm auf dem Plan</title>
+  <desc id="table-desc">Maßstabstabelle: 1 cm auf dem Plan sind bei 1:50 50 cm, bei 1:87 87 cm, bei 1:100 1 m, bei 1:200 2 m, bei 1:500 5 m, bei 1:1000 10 m, bei 1:25.000 250 m und bei 1:50.000 500 m in echt.</desc>
+  <defs>
+    <style>
+      @font-face { font-family: 'Bitter'; src: url('../fonts/bitter-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Mono'; src: url('../fonts/dm-mono-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      .title { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 40px; fill: #1d2925; }
+      .subtitle { font-family: 'DM Sans', Arial, sans-serif; font-size: 20px; fill: #5a6a62; }
+      .th { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 22px; fill: #fffefa; }
+      .scale { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 24px; fill: #193f34; }
+      .val { font-family: 'DM Sans', Arial, sans-serif; font-size: 22px; fill: #1d2925; }
+      .use { font-family: 'DM Sans', Arial, sans-serif; font-size: 20px; fill: #5a6a62; }
+      .footer { font-family: 'DM Mono', monospace; font-size: 16px; fill: #5a6a62; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="880" fill="#fffefa"/>
+
+  <!-- Title -->
+  <text class="title" x="64" y="78">Maßstabstabelle: 1 cm auf dem Plan</text>
+  <text class="subtitle" x="64" y="116">Was 1 cm und 10 cm auf dem Plan in echt bedeuten.</text>
+
+  <!-- Header -->
+  <rect x="64" y="160" width="1072" height="56" fill="#193f34"/>
+  <text class="th" x="88" y="197">Maßstab</text>
+  <text class="th" x="320" y="197">1 cm auf dem Plan</text>
+  <text class="th" x="560" y="197">10 cm auf dem Plan</text>
+  <text class="th" x="800" y="197">Wofür?</text>
+
+  <!-- Row 1: 1:50 -->
+  <rect x="64" y="216" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="256">1:50</text>
+  <text class="val" x="320" y="256">50 cm</text>
+  <text class="val" x="560" y="256">5 m</text>
+  <text class="use" x="800" y="256">Zimmerplan</text>
+
+  <!-- Row 2: 1:87 -->
+  <rect x="64" y="278" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="scale" x="88" y="318">1:87</text>
+  <text class="val" x="320" y="318">87 cm</text>
+  <text class="val" x="560" y="318">8,7 m</text>
+  <text class="use" x="800" y="318">Modellbau H0</text>
+
+  <!-- Row 3: 1:100 -->
+  <rect x="64" y="340" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="380">1:100</text>
+  <text class="val" x="320" y="380">1 m</text>
+  <text class="val" x="560" y="380">10 m</text>
+  <text class="use" x="800" y="380">Grundriss</text>
+
+  <!-- Row 4: 1:200 -->
+  <rect x="64" y="402" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="scale" x="88" y="442">1:200</text>
+  <text class="val" x="320" y="442">2 m</text>
+  <text class="val" x="560" y="442">20 m</text>
+  <text class="use" x="800" y="442">Lageplan</text>
+
+  <!-- Row 5: 1:500 -->
+  <rect x="64" y="464" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="504">1:500</text>
+  <text class="val" x="320" y="504">5 m</text>
+  <text class="val" x="560" y="504">50 m</text>
+  <text class="use" x="800" y="504">Lageplan</text>
+
+  <!-- Row 6: 1:1000 -->
+  <rect x="64" y="526" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="scale" x="88" y="566">1:1.000</text>
+  <text class="val" x="320" y="566">10 m</text>
+  <text class="val" x="560" y="566">100 m</text>
+  <text class="use" x="800" y="566">Stadtplan</text>
+
+  <!-- Row 7: 1:25000 -->
+  <rect x="64" y="588" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="628">1:25.000</text>
+  <text class="val" x="320" y="628">250 m</text>
+  <text class="val" x="560" y="628">2,5 km</text>
+  <text class="use" x="800" y="628">Wanderkarte</text>
+
+  <!-- Row 8: 1:50000 -->
+  <rect x="64" y="650" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="scale" x="88" y="690">1:50.000</text>
+  <text class="val" x="320" y="690">500 m</text>
+  <text class="val" x="560" y="690">5 km</text>
+  <text class="use" x="800" y="690">Radkarte</text>
+
+  <!-- Divider + footer -->
+  <line x1="64" y1="748" x2="1136" y2="748" stroke="#e4e6dc" stroke-width="2"/>
+  <text class="footer" x="64" y="800">maßklar-rechner.de · Einfach rechnen. Klar verstehen.</text>
+</svg>
