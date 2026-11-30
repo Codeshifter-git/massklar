@@ -48,7 +48,7 @@ function formatScale(drawingMeters, realMeters) {
   const ratio = drawingMeters / realMeters;
   return ratio <= 1 ? `1 : ${format(1 / ratio)}` : `${format(ratio)} : 1`;
 }
-// Result in every unit at once (like the big competitor sites do):
+// Result in every unit at once:
 // "Das sind auch: 172,4 mm · 0,17 m".
 function alsoInOtherUnits(meters, shownUnit) {
   return ["mm", "cm", "m", "km"]
@@ -57,7 +57,7 @@ function alsoInOtherUnits(meters, shownUnit) {
     .join(" · ");
 }
 
-// Friendly errors (Lincoln tell #13: no raw error text) + per-field state (#6).
+// Friendly errors (no raw error text) + per-field state.
 const FIELD_LABELS = {
   drawing: "Die Länge im Modell",
   real: "Die Länge in echt",
@@ -240,10 +240,10 @@ function resetCalculator() {
   calculate();
 }
 
-// Live auto-calc (Charles Liu: auto-submit, no verify step). The button stays
+// Live auto-calc. The button stays
 // as an explicit confirmation for keyboard / screen-reader users.
 form.addEventListener("submit", (event) => {
-  // Lincoln tell #9: a double tap must not submit twice.
+  // A double tap must not submit twice.
   const now = Date.now();
   if (now - lastSubmitAt < 250) { event.preventDefault(); return; }
   lastSubmitAt = now;
@@ -253,7 +253,7 @@ for (const el of [drawingInput, drawingUnit, realInput, realUnit, scaleInput]) {
   el.addEventListener("input", () => calculate(null, true));
   el.addEventListener("change", () => calculate(null, true));
 }
-// Lincoln tell #3: keep the focused field visible above the mobile keyboard.
+// Keep the focused field visible above the mobile keyboard.
 for (const el of [drawingInput, realInput, scaleInput]) {
   el.addEventListener("focus", () => el.scrollIntoView({ block: "nearest", behavior: "smooth" }));
 }
@@ -379,7 +379,7 @@ document.querySelector("#reset-button").addEventListener("click", resetCalculato
 copyButton.addEventListener("click", async (event) => {
   try {
     await navigator.clipboard.writeText(`${resultValue.textContent} — ${resultContext.textContent}`);
-    // Fill-then-confirm (ui_motion): button fills green, then restores.
+    // Fill-then-confirm: button fills green, then restores.
     copyButton.classList.add("copied");
     copyButton.textContent = "Kopiert ✓";
     window.setTimeout(() => {

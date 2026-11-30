@@ -16,7 +16,7 @@
  * nichts am Rechner — die Auswahl ist trotzdem gespeichert, damit
  * der Banner nicht bei jedem Besuch wieder auftaucht.
  *
- * Hook für später (Werbung / AdSense):
+ * Hook für später (Werbung):
  *   window.massklarConsent ist "accepted", "rejected" oder null
  *   (null = noch keine Auswahl getroffen).
  *   window.massklarCookieConsent hat get(), accept(), reject() und

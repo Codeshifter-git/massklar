@@ -12,8 +12,8 @@ hand — change the data below (or the template) and re-run.
 Rules the generator enforces:
 - German simple enough for a 5th grader to understand, but the words
   "Klasse 5" / "5. Klasse" / "fifth grader" never appear anywhere.
-- No keyword stuffing, no hidden text, no copied competitor text.
-- Title/H1/meta/guide prose use the keyword form "1:1000" (no dot);
+- No stuffed terms, no hidden text, no copied text.
+- Title/H1/meta/guide prose use the form "1:1000" (no dot);
   values the JS renders (length-table title, result context/formula,
   scale table) use de-DE formatting ("1:1.000"), matching Intl.
 - The compare tool keeps its generic 1:25.000 vs 1:50.000 example.
@@ -408,7 +408,7 @@ def esc(s):
 
 def build_page(scale):
     d = DATA[scale]
-    label = f"1:{scale}"            # keyword form, e.g. 1:1000
+    label = f"1:{scale}"            # scale form, e.g. 1:1000
     label_de = "1:" + fmt_de(scale)  # de-DE form, e.g. 1:1.000 (what the JS renders)
     slug = f"1-zu-{scale}"
     canon = f"https://massklar-rechner.de/massstabsrechner/{slug}/"

@@ -1,4 +1,4 @@
-// maßklar. v2 — same math as v1 (app-2.js), plus the reel lessons:
+// maßklar — Maßstabsrechner.
 // live auto-calc, friendly field states, example autofill, saved inputs.
 // Vanilla JS only. No framework, no tracking.
 const unitInMeters = { mm: 0.001, cm: 0.01, m: 1, km: 1000, in: 0.0254, ft: 0.3048, yd: 0.9144, mi: 1609.344, nmi: 1852 };
@@ -39,7 +39,7 @@ function formatScale(drawingMeters, realMeters) {
 function formatScaleLabel(denominator) {
   return denominator >= 1 ? `1:${format(denominator)}` : `${format(1 / denominator)}:1`;
 }
-// Result in every unit at once (like the big competitor sites do):
+// Result in every unit at once:
 // "Das sind auch: 1.000.000 mm · 100.000 cm · 1.000 m".
 // Same-system units only: metric results list metric units, imperial
 // results list imperial units — otherwise the line gets too long.
@@ -53,7 +53,7 @@ function alsoInOtherUnits(meters, shownUnit) {
     .join(" · ");
 }
 
-// Friendly errors (Lincoln tell #13: no raw error text) + per-field state (#6).
+// Friendly errors (no raw error text) + per-field state.
 const FIELD_LABELS = {
   drawing: "Die Länge auf dem Plan",
   real: "Die Länge in echt",
@@ -247,10 +247,10 @@ function resetCalculator() {
   calculate();
 }
 
-// Live auto-calc (Charles Liu: auto-submit, no verify step). The button stays
+// Live auto-calc. The button stays
 // as an explicit confirmation for keyboard / screen-reader users.
 form.addEventListener("submit", (event) => {
-  // Lincoln tell #9: a double tap must not submit twice.
+  // A double tap must not submit twice.
   const now = Date.now();
   if (now - lastSubmitAt < 250) { event.preventDefault(); return; }
   lastSubmitAt = now;
@@ -260,7 +260,7 @@ for (const el of [drawingInput, drawingUnit, realInput, realUnit, scaleInput]) {
   el.addEventListener("input", () => calculate(null, true));
   el.addEventListener("change", () => calculate(null, true));
 }
-// Lincoln tell #3: keep the focused field visible above the mobile keyboard.
+// Keep the focused field visible above the mobile keyboard.
 for (const el of [drawingInput, realInput, scaleInput]) {
   el.addEventListener("focus", () => el.scrollIntoView({ block: "nearest", behavior: "smooth" }));
 }
@@ -270,8 +270,7 @@ segButtons.forEach((button) => {
     calculate();
   });
 });
-// Example cards autofill the calculator (Charles Liu: autofill, applied to
-// examples instead of SMS) and jump to it.
+// Example cards autofill the calculator and jump to it.
 document.querySelectorAll(".example-card").forEach((card) => {
   card.addEventListener("click", () => {
     setTarget("real", { save: false });
@@ -385,7 +384,7 @@ document.querySelector("#reset-button").addEventListener("click", resetCalculato
 copyButton.addEventListener("click", async (event) => {
   try {
     await navigator.clipboard.writeText(`${resultValue.textContent} — ${resultContext.textContent}`);
-    // Fill-then-confirm (ui_motion): button fills green, then restores.
+    // Fill-then-confirm: button fills green, then restores.
     copyButton.classList.add("copied");
     copyButton.textContent = "Kopiert ✓";
     window.setTimeout(() => {

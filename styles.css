@@ -155,7 +155,7 @@ h1, h2, h3, p { margin-top: 0; }
 .reset-button { min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #5a6a62; font-size: 13px; cursor: pointer; }.reset-button span { margin-left: 4px; font-size: 16px; vertical-align: -1px; }
 #scale-form { padding-top: 20px; }
 .target-label, .field label { display: block; margin-bottom: 10px; color: #4f5f56; font-size: 14px; font-weight: 600; letter-spacing: .2px; }
-/* Segmented target control — travelling indicator (ui_motion pattern), replaces the dropdown */
+/* Segmented target control — travelling indicator, replaces the dropdown */
 .target-segmented { position: relative; display: flex; margin-bottom: 21px; padding: 4px; border-radius: 8px; background: #eef1e6; }
 .target-segmented button { position: relative; z-index: 1; flex: 1; min-height: 44px; padding: 8px 6px; border: 0; background: transparent; color: #5a6a62; font: 600 13px var(--display); cursor: pointer; transition: color .2s; }
 .target-segmented button[aria-pressed="true"] { color: var(--green-dark); }
@@ -209,7 +209,7 @@ h1, h2, h3, p { margin-top: 0; }
 .quick-examples { padding: 64px 11.2% 70px; }
 .quick-title { max-width: 1050px; margin: auto auto 8px; }.quick-title h2 { font-size: 24px; }
 .examples-hint { max-width: 1050px; margin: 0 auto 24px; color: #5a6a62; font-size: 14px; line-height: 1.6; }
-/* No tile borders (Charles Liu) — cards separated by gap + background, staggered entry */
+/* No tile borders — cards separated by gap + background, staggered entry */
 .example-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1050px; margin: auto; }
 .example-card { display: flex; min-height: 104px; align-items: center; gap: 14px; padding: 22px; border: 0; border-radius: 8px; background: #fffefa; color: inherit; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 2px 10px #293e300d; transition: transform .18s, box-shadow .18s; animation: card-in .4s ease both; }
 .example-card:nth-child(2) { animation-delay: .08s; }
@@ -245,7 +245,7 @@ h1, h2, h3, p { margin-top: 0; }
 .scale-table tbody tr:active { background: #e4edcf; }
 .scale-table tbody tr:nth-child(even) { background: #fafaf5; }
 .scale-table tbody tr:nth-child(even):hover { background: #f1f5e9; }
-/* Length table (per-scale lookup, borrowed from the #1 competitor, own design). */
+/* Length table — per-scale lookup. */
 .length-tables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; max-width: 1050px; margin: 0 auto; }
 .length-tables .table-wrap { margin: 0; width: 100%; }
 .length-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
@@ -524,14 +524,12 @@ a.tool-card:active { transform: scale(.98); }
   .calculator { box-shadow: none; }
   main { animation: none; }
 }
-/* Ad slot placeholder (2026-11-24) — reserved space below the tool for
-   future AdSense. Pure CSS: no scripts, no external requests. Fixed
-   heights reserve the space so a real ad loads without layout shift
-   (leaderboard 728x90 on desktop, medium rectangle 300x250 on phones).
-   The label is "Anzeige" on this site; concretecalc. uses "Advertisement"
-   in its own slot markup — the class is shared, the text is per-site. */
+/* Ad slot placeholder — reserved space below the tool. Pure CSS: no
+   scripts, no external requests. Fixed heights reserve the space so
+   content loads without layout shift (leaderboard 728x90 on desktop,
+   medium rectangle 300x250 on phones). */
 .ad-slot { max-width: 728px; margin: 32px auto 0; padding: 20px 20px 16px; border: 1px dashed var(--line); border-radius: 8px; background: var(--white); text-align: center; }
-/* Ad placeholders hidden until real AdSense goes live (2026-11-27) — remove this rule when ads go live. */
+/* Ad placeholders hidden until ads go live — remove this rule then. */
 .ad-slot { display: none; }
 .ad-slot-label { display: block; margin-bottom: 10px; color: var(--muted); font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: 1.5px; }
 .ad-slot-box { display: grid; place-items: center; min-height: 90px; color: var(--muted); font-size: 13px; }
