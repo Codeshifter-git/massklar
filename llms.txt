@@ -34,6 +34,9 @@ Kontakt: kontakt@massklar-rechner.de
 
 ## Maßstabsrechner im Detail
 
+- [Maßstab 1:1](https://massklar-rechner.de/massstabsrechner/1-zu-1/)
+- [Maßstab 1:2](https://massklar-rechner.de/massstabsrechner/1-zu-2/)
+- [Maßstab 1:5](https://massklar-rechner.de/massstabsrechner/1-zu-5/)
 - [Maßstab 1:10](https://massklar-rechner.de/massstabsrechner/1-zu-10/)
 - [Maßstab 1:12](https://massklar-rechner.de/massstabsrechner/1-zu-12/)
 - [Maßstab 1:16](https://massklar-rechner.de/massstabsrechner/1-zu-16/)
@@ -54,9 +57,11 @@ Kontakt: kontakt@massklar-rechner.de
 - [Maßstab 1:1.000](https://massklar-rechner.de/massstabsrechner/1-zu-1000/)
 - [Maßstab 1:2.000](https://massklar-rechner.de/massstabsrechner/1-zu-2000/)
 - [Maßstab 1:2.500](https://massklar-rechner.de/massstabsrechner/1-zu-2500/)
+- [Maßstab 1:5.000](https://massklar-rechner.de/massstabsrechner/1-zu-5000/)
 - [Maßstab 1:10.000](https://massklar-rechner.de/massstabsrechner/1-zu-10000/)
 - [Maßstab 1:25.000](https://massklar-rechner.de/massstabsrechner/1-zu-25000/)
 - [Maßstab 1:50.000](https://massklar-rechner.de/massstabsrechner/1-zu-50000/)
+- [Maßstab 1:100.000](https://massklar-rechner.de/massstabsrechner/1-zu-100000/)
 - [Maßstab 1:200.000](https://massklar-rechner.de/massstabsrechner/1-zu-200000/)
 - [Maßstab 2:1](https://massklar-rechner.de/massstabsrechner/2-zu-1/)
 - [Maßstab 3:1](https://massklar-rechner.de/massstabsrechner/3-zu-1/)

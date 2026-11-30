@@ -40,10 +40,10 @@ TEMPLATE_JS = BASE / "app.js"
 # enlargements by growing num. 13 of these are new (2026-11-30):
 # 2:1, 3:1, 5:1, 10:1, 1:12, 1:16, 1:75, 1:150, 1:300, 1:2000, 1:2500,
 # 1:10000, 1:200000.
-SCALES = [(1, 10), (1, 12), (1, 16), (1, 20), (1, 24), (1, 25), (1, 35),
+SCALES = [(1, 1), (1, 2), (1, 5), (1, 10), (1, 12), (1, 16), (1, 20), (1, 24), (1, 25), (1, 35),
           (1, 50), (1, 72), (1, 75), (1, 87), (1, 100), (1, 150), (1, 200),
-          (1, 250), (1, 300), (1, 500), (1, 1000), (1, 2000), (1, 2500),
-          (1, 10000), (1, 25000), (1, 50000), (1, 200000),
+          (1, 250), (1, 300), (1, 500), (1, 1000), (1, 2000), (1, 2500), (1, 5000),
+          (1, 10000), (1, 25000), (1, 50000), (1, 100000), (1, 200000),
           (2, 1), (3, 1), (5, 1), (10, 1)]
 LENGTH_CM = [0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9,
              10, 12, 14, 15, 16, 18, 20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 100]
@@ -51,6 +51,52 @@ LENGTH_CM = [0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9,
 # Per-scale data. one_cm / ten_cm are the brief's values; everything else is
 # computed from them (or written out in plain German below).
 DATA = {
+    (1, 1): dict(
+        one_cm="1 cm", ten_cm="10 cm",
+        use_line="Für Originalgröße — nichts wird kleiner oder größer.",
+        use_short="Originalgröße",
+        map_label="ORIGINALGRÖSSE",
+        meta_on="auf der Zeichnung",
+        example="Ein Beispiel: Ein Bauteil von 8,5 cm auf der Vorlage ist in echt auch 8,5 cm groß (8,5 × 1 = 8,5 cm).",
+        wofuer="1:1 ist der Originalmaßstab: Die Zeichnung ist genauso groß wie das echte Teil. Er ist der neutrale Punkt zwischen Verkleinerung und Vergrößerung — links davon steht 1:2, rechts davon 2:1. Technische Werkstatt- und Detailzeichnungen zeigen Bauteile in 1:1, wenn sie in Originalgröße auf das Blatt passen. Dazu kommen Schnittmuster in der Schneiderei, die direkt auf den Stoff übertragen werden, Schablonen im Holz- und Modellbau, die 1:1 ausgedruckt und auf das Werkstück gelegt werden, und lebensgroße Mockups und Prototypen — zum Beispiel von Möbeln, Geräten oder Bedienoberflächen. Auch bemaßte Vorlagen für Gravur, Zuschnitt oder Bohrbilder sind oft in 1:1. Die Norm DIN ISO 5455 nennt 1:1 den „Natürlichen Maßstab“.",
+        tipp="Tipp: Bei 1:1 musst du gar nichts rechnen: 1 cm auf der Zeichnung sind genau 1 cm in echt. Lege einfach dein Lineal an die Zeichnung — was du misst, ist die echte Größe. Pass aber auf: Wenn die Zeichnung kopiert oder ausgedruckt wurde, stimmt der Maßstab nur, wenn sie nicht skaliert wurde. Druck sie in Originalgröße (100 %), sonst misst du falsch.",
+        step1=("Bei 1:1 musst du gar nichts rechnen: Die Länge auf der Zeichnung ist schon die echte Länge. Ein Bauteil von 8,5 cm auf der Vorlage ist in echt auch 8,5 cm groß.",
+               "8,5 cm × 1 = 8,5 cm"),
+        step2=("Auch umgekehrt bleibt alles gleich: Ein Werkstück von 1,20 m zeichnest du im Maßstab 1:1 mit 1,20 m — in voller Originalgröße.",
+               "1,20 m ÷ 1 = 1,20 m"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf der Zeichnung durch die echte Länge. 30 cm zu 30 cm — das ist 1:1.",
+               "30 cm : 30 cm = 1 : 1"),
+    ),
+    (1, 2): dict(
+        one_cm="2 cm", ten_cm="20 cm",
+        use_line="Für technische Zeichnungen mittelgroßer Bauteile.",
+        use_short="Technische Zeichnung",
+        map_label="TECHNISCHE ZEICHNUNG",
+        example="Ein Beispiel: Ein Bauteil ist auf der Zeichnung 7,5 cm lang — in echt sind das 15 cm (7,5 × 2 = 15 cm).",
+        wofuer="1:2 ist der Maßstab für technische Zeichnungen mittelgroßer Bauteile, die für die Originalgröße (1:1) zu groß wären: Werkzeuge, Maschinenelemente, Möbelbeschläge und Profile. Auch Konstruktionszeichnungen im Maschinenbau nutzen 1:2, wenn ein Teil zur Hälfte gezeichnet wird, damit es auf das Blatt passt. Dazu kommen sehr große Modelle im Modellbau — zum Beispiel RC-Fahrzeuge, Flugmodelle und Schiffsmodelle in der Größenklasse „halb so groß wie das Original“ — und Anschauungsobjekte in Schule, Museum oder Ausstellung. Für Karten ist 1:2 nicht üblich: Dort wird viel stärker verkleinert. Die Norm DIN ISO 5455 führt 1:2 als Verkleinerungsmaßstab. Nicht verwechseln mit 2:1: Das ist eine Vergrößerung, keine Verkleinerung.",
+        tipp="Tipp: Bei 1:2 sind 5 cm auf dem Plan genau 10 cm in echt — 1 cm auf der Zeichnung sind 2 cm in echt. Wenn du eine Länge auf der Zeichnung verdoppelst, hast du die echte Länge. Achtung: 1:2 und 2:1 sehen fast gleich aus, bedeuten aber das Gegenteil — 1:2 macht kleiner, 2:1 macht größer.",
+        step1=("Nimm die Länge auf der Zeichnung mal 2. Bei 1:2 werden aus 7,5 cm auf der Zeichnung 15 cm in echt.",
+               "7,5 cm × 2 = 15 cm"),
+        step2=("Teile die echte Länge durch 2. Ein Schraubenschlüssel, der 24 cm lang ist, ist im Maßstab 1:2 dann 12 cm lang auf der Zeichnung.",
+               "24 cm ÷ 2 = 12 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf der Zeichnung durch die echte Länge. 5 cm zu 10 cm — das ist 1:2.",
+               "5 cm : 10 cm = 1 : 2"),
+    ),
+    (1, 5): dict(
+        one_cm="5 cm", ten_cm="50 cm",
+        use_line="Für feinste Werkdetails in Architektur und Bau.",
+        use_short="Werkdetails",
+        map_label="WERKDETAIL",
+        example="Ein Beispiel: Ein Profil ist auf dem Plan 2,4 cm breit — in echt sind das 12 cm (2,4 × 5 = 12 cm).",
+        wofuer="1:5 ist der feinste gängige Werkdetailmaßstab in Architektur und Bauwesen: Er zeigt einzelne Bauteile und Verbindungen extrem genau, dort wo ein Werkdetail in 1:10 noch zu grob wäre. Dazu gehören Profile und Querschnitte von Rahmen, Bauteilen und Konstruktionselementen, Knotenpunkte und Anschlussdetails wie Fenster-, Tür- oder Sockelanschlüsse mit allen Schichten und Tischler- und Schlosserarbeiten — zum Beispiel Profile von Türen, Fenstern, Geländern und Einbauten. Auch Möbel- und Innenausbaudetails und größerer Modellbau mit detailgenauen Aufbauten nutzen 1:5. Die Norm DIN ISO 5455 führt 1:5 als Verkleinerungsmaßstab.",
+        tipp="Tipp: Bei 1:5 sind 20 cm auf dem Plan genau 1 m in echt. Eine Tür, die 2,10 m hoch ist, ist auf dem Plan 42 cm hoch. Wenn du ein Detail in 1:10 nicht mehr lesen kannst, ist 1:5 der richtige Maßstab — fünfmal größer auf dem Blatt, aber immer noch ein Fünftel der Wirklichkeit.",
+        step1=("Nimm die Länge auf dem Plan mal 5. Bei 1:5 werden aus 2,4 cm auf dem Plan 12 cm in echt.",
+               "2,4 cm × 5 = 12 cm"),
+        step2=("Teile die echte Länge durch 5. Eine Tür, die 2,10 m hoch ist, ist im Maßstab 1:5 dann 42 cm hoch auf dem Plan.",
+               "210 cm ÷ 5 = 42 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 4 cm zu 20 cm — das ist 1:5.",
+               "4 cm : 20 cm = 1 : 5"),
+    ),
     (1, 10): dict(
         one_cm="10 cm", ten_cm="1 m",
         use_line="Für Detailpläne und Modelle.", use_short="Detailpläne",
@@ -275,6 +321,22 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf der Karte durch die echte Länge. 3 cm zu 1,5 km — das ist 1:50000.",
                "3 cm : 150.000 cm = 1 : 50.000"),
     ),
+    (1, 100000): dict(
+        one_cm="1 km", ten_cm="10 km",
+        use_line="Für Übersichtskarten, Autokarten und die TK100.",
+        use_short="Autokarten",
+        map_label="ÜBERSICHTSKARTE",
+        meta_on="auf der Karte",
+        example="Ein Beispiel: Zwei Städte liegen auf der Karte 6,5 cm auseinander — in echt sind das 6,5 km (6,5 × 100.000 = 650.000 cm).",
+        wofuer="1:100.000 ist der Übersichtsmaßstab der amtlichen Kartografie: Die amtliche topografische Übersichtskarte TK100 — digital als DTK100 — ist das Kartenwerk in diesem Maßstab, in Bayern heißt es ATK100. Dazu kommen Straßen- und Autokarten und Motorradkarten, Radfernwege und Tourenplanung über größere Distanzen mit mehrtägigen Etappen, Regional- und Landesplanung mit Verwaltungs- und Zuständigkeitskarten und Übersichten ganzer Landkreise und thematische Karten — zum Beispiel Geologie, Boden, Klima und Naturschutz. Zum Wandern ist 1:100.000 nicht geeignet: Die Karte ist zu grob, Pfade und Wegmarkierungen fehlen. Dafür nimm 1:25.000 oder 1:50.000.",
+        tipp="Tipp: Bei 1:100000 sind Zentimeter auf der Karte mal 1 gleich Kilometer in echt: 1 cm sind genau 1 km. Eine Tagesetappe von 42 km ist auf der Karte 42 cm lang — darum passt eine lange Tour selten auf ein Blatt. Zum Wandern nimm lieber 1:25.000: Bei 1:100.000 fehlen Feldwege und Pfade ganz.",
+        step1=("Nimm die Länge auf der Karte mal 100.000. Bei 1:100.000 werden aus 6,5 cm auf der Karte 650.000 cm — also 6,5 km — in echt.",
+               "6,5 cm × 100.000 = 650.000 cm = 6,5 km"),
+        step2=("Teile die echte Länge durch 100.000. Eine Tagesetappe von 42 km ist im Maßstab 1:100.000 dann 42 cm lang auf der Karte.",
+               "4.200.000 cm ÷ 100.000 = 42 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf der Karte durch die echte Länge. 1 cm zu 1 km — das ist 1:100.000.",
+               "1 cm : 100.000 cm = 1 : 100.000"),
+    ),
     (2, 1): dict(
         one_cm="5 mm", ten_cm="5 cm",
         use_line="Für kleine Teile in der technischen Zeichnung.",
@@ -451,6 +513,22 @@ DATA = {
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf dem Plan durch die echte Länge. 4 cm zu 100 m — das ist 1:2500.",
                "4 cm : 10.000 cm = 1 : 2.500"),
     ),
+    (1, 5000): dict(
+        one_cm="50 m", ten_cm="500 m",
+        use_line="Für Grundkarten, Liegenschaftskarten und Stadtpläne.",
+        use_short="Grundkarten",
+        map_label="GRUNDKARTE",
+        meta_on="auf der Karte",
+        example="Ein Beispiel: Ein Straßenabschnitt ist auf der Karte 8 cm lang — in echt sind das 400 m (8 × 5000 = 40.000 cm).",
+        wofuer="1:5000 ist der klassische Kartenmaßstab für Grundkarten, Liegenschaftskarten und Stadtpläne. Früher war die Deutsche Grundkarte (DGK5) das amtliche topografische Basiskartenwerk in diesem Maßstab — heute ist es die Amtliche Basiskarte (ABK), ebenfalls 1:5000. Dazu kommen Liegenschafts- und Katasterkarten mit Flurstücken, Gebäuden und Grundstücksgrenzen, Stadtpläne und Übersichtspläne von Ortsteilen, Quartieren und Gewerbegebieten, Flächennutzungspläne der Gemeinden und Forst- und Landwirtschaft mit Übersichtskarten von Wald-, Acker- und Weideflächen. Ein Blatt der alten DGK5 war 40 cm × 40 cm groß — das sind 2 km × 2 km in echt.",
+        tipp="Tipp: Bei 1:5000 sind 1 cm auf der Karte genau 50 m in echt — 2 cm sind 100 m und 20 cm sind 1 km. Eine Straße von 750 m ist auf der Karte 15 cm lang. Wenn du ein Grundstück suchst, hilft die Liegenschaftskarte 1:5000: Sie zeigt jedes Flurstück und jede Gebäudegrenze.",
+        step1=("Nimm die Länge auf der Karte mal 5000. Bei 1:5000 werden aus 8 cm auf der Karte 40.000 cm — also 400 m — in echt.",
+               "8 cm × 5000 = 40.000 cm = 400 m"),
+        step2=("Teile die echte Länge durch 5000. Eine Straße, die 750 m lang ist, ist im Maßstab 1:5000 dann 15 cm lang auf der Karte.",
+               "75.000 cm ÷ 5000 = 15 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge auf der Karte durch die echte Länge. 2 cm zu 100 m — das ist 1:5000.",
+               "2 cm : 10.000 cm = 1 : 5000"),
+    ),
     (1, 10000): dict(
         one_cm="100 m", ten_cm="1 km",
         use_line="Für topografische Übersichtskarten (DTK10).",
@@ -490,6 +568,15 @@ DATA = {
 # reines CSS-Rechteck (kein Bild). diag_on: wo der Gegenstand liegt.
 # diag_w: Breite des Rechtecks in % der Diagramm-Fläche; diag_ar: Seitenverhältnis.
 DIAGRAM = {
+    (1, 1): dict(name="Schablone", real="20 cm × 10 cm", draw="20 cm × 10 cm", on="auf der Zeichnung",
+                w=55, ar="2 / 1",
+                intro="Eine Schablone von 20 cm × 10 cm ist im Maßstab 1:1 genau 20 cm × 10 cm groß auf der Zeichnung."),
+    (1, 2): dict(name="Schraubenschlüssel", real="24 cm × 6 cm", draw="12 cm × 3 cm", on="auf der Zeichnung",
+                w=55, ar="4 / 1",
+                intro="Ein Schraubenschlüssel von 24 cm × 6 cm ist im Maßstab 1:2 nur 12 cm × 3 cm groß auf der Zeichnung."),
+    (1, 5): dict(name="Profil", real="1 m × 20 cm", draw="20 cm × 4 cm", on="auf dem Plan",
+                w=80, ar="5 / 1",
+                intro="Ein Profil von 1 m × 20 cm ist im Maßstab 1:5 nur 20 cm × 4 cm groß auf dem Plan."),
     (1, 10): dict(name="Stuhl", real="45 cm × 90 cm", draw="4,5 cm × 9 cm", on="auf dem Plan",
                 w=30, ar="1 / 2",
                 intro="Ein Stuhl von 45 cm × 90 cm ist im Maßstab 1:10 nur 4,5 cm × 9 cm groß auf dem Plan."),
@@ -535,6 +622,9 @@ DIAGRAM = {
     (1, 50000): dict(name="Region", real="10 km × 8 km", draw="20 cm × 16 cm", on="auf der Karte",
                 w=55, ar="5 / 4",
                 intro="Eine Region von 10 km × 8 km ist im Maßstab 1:50.000 nur 20 cm × 16 cm groß auf der Karte."),
+    (1, 100000): dict(name="Landkreis", real="30 km × 24 km", draw="30 cm × 24 cm", on="auf der Karte",
+                w=55, ar="5 / 4",
+                intro="Ein Landkreis von 30 km × 24 km ist im Maßstab 1:100.000 nur 30 cm × 24 cm groß auf der Karte."),
     (2, 1): dict(name="Schraube", real="2 cm × 1 cm", draw="4 cm × 2 cm", on="auf der Zeichnung",
                 w=55, ar="2 / 1",
                 intro="Eine Schraube von 2 cm × 1 cm ist im Maßstab 2:1 schon 4 cm × 2 cm groß auf der Zeichnung."),
@@ -568,6 +658,9 @@ DIAGRAM = {
     (1, 2500): dict(name="Feldweg", real="500 m × 100 m", draw="20 cm × 4 cm", on="auf dem Plan",
                 w=80, ar="5 / 1",
                 intro="Ein Feldweg von 500 m × 100 m ist im Maßstab 1:2500 nur 20 cm × 4 cm groß auf dem Plan."),
+    (1, 5000): dict(name="Stadtteil", real="2 km × 1,6 km", draw="40 cm × 32 cm", on="auf der Karte",
+                w=55, ar="5 / 4",
+                intro="Ein Stadtteil von 2 km × 1,6 km ist im Maßstab 1:5000 nur 40 cm × 32 cm groß auf der Karte."),
     (1, 10000): dict(name="Kartenausschnitt", real="2,5 km × 2 km", draw="25 cm × 20 cm", on="auf der Karte",
                 w=55, ar="5 / 4",
                 intro="Ein Kartenausschnitt von 2,5 km × 2 km ist im Maßstab 1:10.000 nur 25 cm × 20 cm groß auf der Karte."),
@@ -580,6 +673,8 @@ DIAGRAM = {
 # Keys and values are (num, den) ratios; EXTRA_SCALES covers neighbours
 # without an own page.
 NEIGHBOURS = {
+    (1, 1): ((1, 2), (2, 1)), (1, 2): ((1, 1), (1, 5)),
+    (1, 5): ((1, 2), (1, 10)),
     (1, 10): ((1, 20), (1, 25)), (1, 12): ((1, 10), (1, 16)),
     (1, 16): ((1, 12), (1, 20)), (1, 20): ((1, 10), (1, 25)),
     (1, 24): ((1, 20), (1, 25)), (1, 25): ((1, 20), (1, 50)),
@@ -590,8 +685,10 @@ NEIGHBOURS = {
     (1, 250): ((1, 200), (1, 500)), (1, 300): ((1, 250), (1, 500)),
     (1, 500): ((1, 250), (1, 1000)), (1, 1000): ((1, 500), (1, 2000)),
     (1, 2000): ((1, 1000), (1, 2500)), (1, 2500): ((1, 2000), (1, 5000)),
+    (1, 5000): ((1, 2500), (1, 10000)),
     (1, 10000): ((1, 5000), (1, 25000)), (1, 25000): ((1, 10000), (1, 50000)),
     (1, 50000): ((1, 25000), (1, 100000)),
+    (1, 100000): ((1, 50000), (1, 200000)),
     (1, 200000): ((1, 100000), (1, 250000)),
     (2, 1): ((1, 1), (3, 1)), (3, 1): ((2, 1), (5, 1)),
     (5, 1): ((3, 1), (10, 1)), (10, 1): ((5, 1), (20, 1)),
@@ -599,12 +696,9 @@ NEIGHBOURS = {
 
 # Maßstäbe ohne eigene Seite (nur für die Vergleichstabelle): 1 cm in echt + Wofür.
 # Sie verlinken auf den Hauptrechner, nie auf eine tote Seite.
-# 1:1 ist die Originalgröße; 1:250.000 ist die amtliche Übersichtskarte
-# (DTK250/ÜK250, BKG); 20:1 gehört zur DIN-ISO-5455-Vergrößerungsreihe.
+# 1:250.000 ist die amtliche Übersichtskarte (DTK250/ÜK250, BKG);
+# 20:1 gehört zur DIN-ISO-5455-Vergrößerungsreihe.
 EXTRA_SCALES = {
-    (1, 1): ("1 cm", "Originalgröße"),
-    (1, 5000): ("50 m", "Stadtpläne"),
-    (1, 100000): ("1 km", "Autokarten"),
     (1, 250000): ("2,5 km", "Übersichtskarten"),
     (20, 1): ("0,5 mm", "Feinmechanik"),
 }
@@ -758,7 +852,17 @@ def build_page(key):
 
     # FAQ 1 & 2 rewritten for this scale.
     faq1_q = f"Was bedeutet ein Maßstab von {label}?"
-    if enlargement:
+    if key == (1, 1):
+        # 1:1 ist Originalgröße: weder verkleinert noch vergrößert —
+        # die generische "x-mal kleiner"-Formulierung wäre hier Unsinn.
+        faq1_a = ("1 cm auf der Zeichnung sind 1 cm in echt. "
+                  "Stell dir vor: Die Zeichnung ist genauso groß wie das echte Teil — "
+                  "hier wird nichts verkleinert und nichts vergrößert.")
+        faq2_q = f"Muss ich bei {label} überhaupt umrechnen?"
+        faq2_a = ("Nein. 4 cm auf der Zeichnung sind 4 cm in echt — "
+                  "mal 1 und geteilt durch 1 bleibt jede Zahl gleich. "
+                  "Der Rechner zeigt dir das gleiche Ergebnis, falls du es prüfen willst.")
+    elif enlargement:
         faq1_a = (f"1 cm auf der Zeichnung sind {d['one_cm']} in echt. "
                   f"Stell dir vor: Alles auf dem Papier ist {fmt_de(num)}-mal größer als in echt.")
         faq2_q = f"Wie rechne ich {label} auf einer Zeichnung um?"
@@ -1006,7 +1110,11 @@ def build_page(key):
     assert n == 3, f"expected 3 length-table tbodys, got {n}"
 
     # --- guide: intro (+ worked example), steps 1-3 ---
-    if enlargement:
+    if key == (1, 1):
+        # 1:1 ist Originalgröße: "verkleinert" wäre hier falsch.
+        html = rep(html, '<p>Ein Maßstab ist ein Verhältnis: Er sagt dir, wie stark die Wirklichkeit auf dem Papier verkleinert ist — bei 1:25.000 ist 1 cm auf der Karte 250 m in echt.</p>',
+                   f"<p>Ein Maßstab ist ein Verhältnis: Er sagt dir, wie groß etwas auf dem Papier ist im Vergleich zur Wirklichkeit — bei {label} ist 1 cm auf der Zeichnung {d['one_cm']} in echt. {d['example']}</p>")
+    elif enlargement:
         html = rep(html, '<p>Ein Maßstab ist ein Verhältnis: Er sagt dir, wie stark die Wirklichkeit auf dem Papier verkleinert ist — bei 1:25.000 ist 1 cm auf der Karte 250 m in echt.</p>',
                    f"<p>Ein Maßstab ist ein Verhältnis: Er sagt dir, wie stark die Wirklichkeit auf dem Papier vergrößert ist — bei {label} ist 1 cm auf der Zeichnung {d['one_cm']} in echt. {d['example']}</p>")
     else:
