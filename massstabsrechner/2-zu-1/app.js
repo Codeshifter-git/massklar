@@ -182,7 +182,9 @@ function calculate(event, silent = false) {
       // v1 app-2.js fix: formula result in the drawing unit, not metres.
       formula = `${format(drawingMeters)} ${drawingUnit.value} × ${format(scaleDenominator)} = ${formatLength(real, drawingUnit.value)}`;
       alsoMeters = real; alsoUnit = realUnit.value;
-      realInput.value = String(real / unitInMeters[realUnit.value]);
+      // Auf 8 signifikante Stellen runden: sonst zeigen die Felder
+      // Fließkomma-Artefakte wie 13.333333333333332 (3:1, 4 cm Zeichnung).
+      realInput.value = String(Number((real / unitInMeters[realUnit.value]).toPrecision(8)));
     } else if (target === "drawing") {
       const real = realMeters * unitInMeters[realUnit.value];
       const drawing = real / scaleDenominator;
@@ -191,7 +193,7 @@ function calculate(event, silent = false) {
       context = `${format(realMeters)} ${realUnit.value} in echt sind bei ${formatScaleLabel(scaleDenominator)} auf der Zeichnung ${value} lang.`;
       formula = `${format(realMeters)} ${realUnit.value} ÷ ${format(scaleDenominator)} = ${formatLength(drawing, drawingUnit.value)}`;
       alsoMeters = drawing; alsoUnit = drawingUnit.value;
-      drawingInput.value = String(drawing / unitInMeters[drawingUnit.value]);
+      drawingInput.value = String(Number((drawing / unitInMeters[drawingUnit.value]).toPrecision(8)));
     } else {
       const drawing = drawingMeters * unitInMeters[drawingUnit.value];
       const real = realMeters * unitInMeters[realUnit.value];
@@ -200,7 +202,7 @@ function calculate(event, silent = false) {
       value = ratio;
       context = `${format(drawingMeters)} ${drawingUnit.value} auf der Zeichnung sind in echt ${format(realMeters)} ${realUnit.value} lang.`;
       formula = `${formatLength(drawing, "m")} : ${formatLength(real, "m")} = ${ratio}`;
-      scaleInput.value = String(real / drawing);
+      scaleInput.value = String(Number((real / drawing).toPrecision(8)));
     }
 
     resultValue.textContent = value;
