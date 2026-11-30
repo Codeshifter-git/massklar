@@ -8,7 +8,7 @@ Kontakt: kontakt@massklar-rechner.de
 ## Rechner-Kategorien
 
 - Maßstab und Modellbau
-- Finanzen (Brutto-Netto, Kredit, Grundsteuer, Indexmiete, Bürgergeld)
+- Finanzen (Brutto-Netto, Steuerklassen, Kredit, Grundsteuer, Indexmiete, Bürgergeld)
 - Arbeit und Zeit (Arbeitszeit, Tage, Schlafzyklus)
 - Gesundheit und Körper (BMI)
 - Mathematik (Prozent, Quadratmeter)
@@ -25,6 +25,7 @@ Kontakt: kontakt@massklar-rechner.de
 - [Arbeitszeitrechner](https://massklar-rechner.de/stunden-rechner/)
 - [Indexmiete-Rechner](https://massklar-rechner.de/indexmiete-rechner/)
 - [Brutto-Netto-Rechner](https://massklar-rechner.de/brutto-netto-rechner/)
+- [Steuerklassenrechner](https://massklar-rechner.de/steuerklassenrechner/)
 - [Quadratmeter-Rechner](https://massklar-rechner.de/quadratmeter-rechner/)
 - [Schlafzyklus-Rechner](https://massklar-rechner.de/schlafzyklus-rechner/)
 - [Bürgergeld-Rechner](https://massklar-rechner.de/buergergeld-rechner/)

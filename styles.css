@@ -1084,6 +1084,16 @@ body.has-cookie-banner .back-to-top { display: none; }
      beim Bürgergeld-, Grundsteuer- und Kreditrechner). */
   .bruttonetto-page .example-strip { grid-template-columns: 1fr; }
 }
+@media (max-width: 960px) {
+  /* Steuerklassenrechner: Beispielkarten stapeln sich schon ab Tablet —
+     die langen Rechenwege sprengen sonst die 3 Spalten (gleiche Falle wie
+     beim Brutto-Netto-, Bürgergeld-, Grundsteuer- und Kreditrechner). */
+  .steuerklassen-page .example-strip { grid-template-columns: 1fr; }
+}
+/* Aufschlüsselung im Ergebnis: Label links, Betrag rechts. */
+.steuerklassen-page .result-extra div { display: flex; justify-content: space-between; gap: 12px; }
+.steuerklassen-page .result-extra div span:last-child { white-space: nowrap; }
+.steuerklassen-page .result-extra .bn-total { border-top: 1px solid #e1e9d8; padding-top: 6px; font-weight: 700; color: var(--green-dark); }
 @media (max-width: 680px) {
   /* Brutto-Netto-Rechner: Eingaben untereinander — zwei Spalten sind auf
      dem Handy zu eng. */
