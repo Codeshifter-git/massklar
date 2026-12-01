@@ -1123,3 +1123,17 @@ body.has-cookie-banner .back-to-top { display: none; }
 .answer-details summary::after { content: " +"; font: 20px var(--sans); transition: transform .2s; }
 .answer-details[open ] summary::after { content: " \2212"; }
 .answer-details .practice-answer { margin: 8px 0 0; }
+
+/* Stundenlohn-Rechner (2026-12-01): drei Modi (Monatsgehalt / Stundenlohn /
+   Jahresgehalt) im Modus-Raster — 3 Spalten auf dem Computer, 2 auf dem Handy. */
+.stundenlohn-page .mode-grid { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 680px) {
+  /* Stundenlohn-Rechner: Modus-Raster auf dem Handy 2-spaltig (die 3-spaltige
+     .stundenlohn-page-Regel oben würde sonst wegen der höheren Spezifität gewinnen). */
+  .stundenlohn-page .mode-grid { grid-template-columns: 1fr 1fr; }
+  /* Stundenlohn-Rechner: Beispielkarten brechen auf dem Handy um — die Ergebniszeile
+     geht auf eine eigene Zeile (gleiche Falle wie bei BMI und Tage). */
+  .stundenlohn-page .example-card { flex-wrap: wrap; }
+  .stundenlohn-page .example-card h3 { font-size: 16px; }
+  .stundenlohn-page .example-result { flex-basis: 100%; }
+}
