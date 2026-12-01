@@ -560,6 +560,121 @@
       </section>
 
     <!-- HUB-ONLY-START -->
+      <section class="table-section" id="karten-simulation">
+        <div class="quick-title"><span class="eyebrow">Karte im Maßstab</span><h2>Zwei Orte, ein Abstand.</h2></div>
+        <p class="table-intro">Zwei Orte sind in echt immer 500 m voneinander entfernt. Klicke auf einen Maßstab und sieh, wie weit sie auf der Karte auseinander liegen.</p>
+        <style>
+          #karten-simulation .sim-card { background: #fff; border: 1px solid #dfe5dc; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+          #karten-simulation .sim-caption { font-size: 0.9rem; color: #5a6a62; margin: 0 0 8px; }
+          #karten-simulation svg.sim-map { display: block; width: 100%; height: auto; border-radius: 8px; }
+          #karten-simulation svg.sim-map text { font-family: inherit; }
+          #karten-simulation .sim-town { transition: transform 0.6s ease; }
+          #karten-simulation .sim-segment { transition: transform 0.6s ease; transform-origin: 500px 210px; }
+          #karten-simulation .sim-scales { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 4px 0 16px; }
+          #karten-simulation .sim-scales button { font: inherit; font-size: 1rem; padding: 10px 16px; border-radius: 999px; border: 2px solid #193f34; background: #fff; color: #193f34; cursor: pointer; }
+          #karten-simulation .sim-scales button:hover { background: #eef3ea; }
+          #karten-simulation .sim-scales button[aria-pressed="true"] { background: #193f34; color: #fff; }
+          #karten-simulation .sim-readout { font-size: 1.15rem; text-align: center; margin: 0; min-height: 3.3em; }
+          #karten-simulation .sim-readout strong { color: #193f34; }
+          #karten-simulation .sim-scalebar-row { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+          #karten-simulation .sim-scalebar-label { font-size: 0.95rem; color: #5a6a62; white-space: nowrap; }
+          #karten-simulation .sim-scalebar-track { flex: 1; min-width: 0; height: 28px; position: relative; }
+          #karten-simulation .sim-scalebar { height: 10px; background: #193f34; border-radius: 2px; transition: width 0.6s ease; position: absolute; left: 0; top: 4px; }
+          #karten-simulation .sim-scalebar::before, #karten-simulation .sim-scalebar::after { content: ""; position: absolute; top: -4px; width: 2px; height: 18px; background: #193f34; }
+          #karten-simulation .sim-scalebar::before { left: 0; }
+          #karten-simulation .sim-scalebar::after { right: 0; }
+          #karten-simulation .sim-scalebar-value { font-weight: 700; white-space: nowrap; }
+          @media (max-width: 480px) {
+            #karten-simulation .sim-scales button { padding: 9px 13px; font-size: 0.95rem; }
+          }
+        </style>
+        <div class="sim-card">
+          <p class="sim-caption">Schematische Beispielkarte - die Orte rücken je nach Maßstab zusammen oder auseinander.</p>
+          <svg class="sim-map" viewBox="0 0 1000 420" role="img" aria-label="Schematische Karte mit zwei Orten, deren Abstand sich mit dem Maßstab ändert">
+            <rect x="0" y="0" width="1000" height="420" fill="#eef3ea"/>
+            <rect x="40" y="40" width="260" height="140" fill="#e3edda"/>
+            <rect x="680" y="240" width="280" height="140" fill="#e3edda"/>
+            <rect x="620" y="30" width="200" height="110" fill="#e8efe0"/>
+            <path d="M 0 340 C 200 300, 320 380, 520 340 S 820 290, 1000 330 L 1000 420 L 0 420 Z" fill="#bcd9ea"/>
+            <path d="M 0 60 C 250 90, 450 30, 700 70 S 900 50, 1000 80 L 1000 0 L 0 0 Z" fill="#dfe9d8"/>
+            <circle cx="120" cy="90" r="10" fill="#7a9b6d"/>
+            <circle cx="150" cy="110" r="8" fill="#7a9b6d"/>
+            <circle cx="880" cy="90" r="10" fill="#7a9b6d"/>
+            <circle cx="850" cy="70" r="8" fill="#7a9b6d"/>
+            <line x1="0" y1="210" x2="1000" y2="210" stroke="#d9c9a3" stroke-width="14"/>
+            <line x1="0" y1="210" x2="1000" y2="210" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/>
+            <g class="sim-segment" id="sim-segment">
+              <line x1="70" y1="210" x2="930" y2="210" stroke="#193f34" stroke-width="5"/>
+            </g>
+            <g class="sim-town" id="sim-town-a">
+              <circle cx="0" cy="0" r="13" fill="#193f34" stroke="#fff" stroke-width="3"/>
+              <circle cx="0" cy="0" r="4" fill="#fff"/>
+              <text x="0" y="-26" text-anchor="middle" font-size="20" font-weight="700" fill="#193f34">Ort A</text>
+            </g>
+            <g class="sim-town" id="sim-town-b">
+              <circle cx="0" cy="0" r="13" fill="#c7742c" stroke="#fff" stroke-width="3"/>
+              <circle cx="0" cy="0" r="4" fill="#fff"/>
+              <text x="0" y="44" text-anchor="middle" font-size="20" font-weight="700" fill="#193f34">Ort B</text>
+            </g>
+          </svg>
+        </div>
+        <div class="sim-scales" id="sim-scales" role="group" aria-label="Maßstab wählen">
+          <button type="button" data-scale="5000" aria-pressed="false">1:5000</button>
+          <button type="button" data-scale="10000" aria-pressed="false">1:10000</button>
+          <button type="button" data-scale="25000" aria-pressed="true">1:25000</button>
+          <button type="button" data-scale="50000" aria-pressed="false">1:50000</button>
+          <button type="button" data-scale="100000" aria-pressed="false">1:100000</button>
+        </div>
+        <div class="sim-card">
+          <p class="sim-readout" aria-live="polite" id="sim-readout"></p>
+          <div class="sim-scalebar-row">
+            <span class="sim-scalebar-label">Abstand auf der Karte:</span>
+            <div class="sim-scalebar-track"><div class="sim-scalebar" id="sim-scalebar"></div></div>
+            <span class="sim-scalebar-value">500 m in echt</span>
+          </div>
+        </div>
+        <p class="table-intro"><a href="1-zu-25000/" id="sim-scale-link">Mehr zum Maßstab 1:25.000</a></p>
+        <script>
+        (function () {
+          var REAL_CM = 50000; // 500 m in cm
+          var MAX_CM = 10; // Abstand auf der Karte bei 1:5000
+          var SPAN = 860; // Abstand der Orte in SVG-Einheiten bei 1:5000
+          var CENTER_X = 500, TOWN_Y = 210;
+          var townA = document.getElementById('sim-town-a');
+          var townB = document.getElementById('sim-town-b');
+          var segment = document.getElementById('sim-segment');
+          var readout = document.getElementById('sim-readout');
+          var scalebar = document.getElementById('sim-scalebar');
+          var simLink = document.getElementById('sim-scale-link');
+          var buttons = document.querySelectorAll('#sim-scales button');
+          function fmtCm(cm) {
+            return (cm % 1 === 0 ? String(cm) : cm.toFixed(1).replace('.', ',')) + ' cm';
+          }
+          function fmtScale(f) {
+            return '1:' + String(f).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+          }
+          function setScale(f) {
+            var cm = REAL_CM / f;
+            var sep = cm / MAX_CM * SPAN;
+            var xA = CENTER_X - sep / 2, xB = CENTER_X + sep / 2;
+            townA.style.transform = 'translate(' + xA + 'px, ' + TOWN_Y + 'px)';
+            townB.style.transform = 'translate(' + xB + 'px, ' + TOWN_Y + 'px)';
+            segment.style.transform = 'scaleX(' + (sep / SPAN) + ')';
+            scalebar.style.width = (cm / MAX_CM * 86) + '%';
+            readout.innerHTML = 'Bei <strong>' + fmtScale(f) + '</strong> sind 500 m in echt nur <strong>' + fmtCm(cm) + '</strong> auf der Karte.';
+            simLink.setAttribute('href', '1-zu-' + f + '/');
+            simLink.textContent = 'Mehr zum Maßstab ' + fmtScale(f);
+            buttons.forEach(function (b) {
+              b.setAttribute('aria-pressed', String(Number(b.dataset.scale) === f));
+            });
+          }
+          buttons.forEach(function (b) {
+            b.addEventListener('click', function () { setScale(Number(b.dataset.scale)); });
+          });
+          setScale(25000);
+        })();
+        </script>
+      </section>
       <section class="table-section" id="bauplaene">
         <div class="quick-title"><span class="eyebrow">Baupläne</span><h2>Baupläne: Welcher Maßstab für was?</h2></div>
         <p class="table-intro">Auf dem Bau hat jeder Plan seinen Maßstab. Die Norm DIN 1356 legt fest, welche Maßstäbe es für Bauzeichnungen gibt - und jeder Plan nutzt den Maßstab, der zu seinem Zweck passt.</p>
