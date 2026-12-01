@@ -816,9 +816,9 @@ def build_page(key):
     canon = f"https://massklar-rechner.de/massstabsrechner/{slug}/"
 
     if enlargement:
-        title = f"Maßstabsrechner {label} – Vergrößerung berechnen | maßklar"
+        title = f"Maßstab {label} – Vergrößerung berechnen | maßklar"
     else:
-        title = f"Maßstabsrechner {label} – 1 zu {den} berechnen | maßklar"
+        title = f"Maßstab {label} (1 zu {den}) berechnen | maßklar"
     meta = (f"Maßstab {label} berechnen und umrechnen: 1 cm {d.get('meta_on', 'auf dem Plan')} sind "
             f"{d['one_cm']} in echt. Kostenloser Maßstabsrechner für {d['use_short']} "
             f"— zwei Zahlen eintippen, fertig.")
