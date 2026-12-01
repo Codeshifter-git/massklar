@@ -1,4 +1,4 @@
-// maßklar — Maßstabsrechner.
+// maßklar - Maßstabsrechner.
 // live auto-calc, friendly field states, example autofill, saved inputs.
 // Vanilla JS only. No framework, no tracking.
 const unitInMeters = { mm: 0.001, cm: 0.01, m: 1, km: 1000, in: 0.0254, ft: 0.3048, yd: 0.9144, mi: 1609.344, nmi: 1852 };
@@ -42,7 +42,7 @@ function formatScaleLabel(denominator) {
 // Result in every unit at once:
 // "Das sind auch: 1.000.000 mm · 100.000 cm · 1.000 m".
 // Same-system units only: metric results list metric units, imperial
-// results list imperial units — otherwise the line gets too long.
+// results list imperial units - otherwise the line gets too long.
 const METRIC_UNITS = ["mm", "cm", "m", "km"];
 const IMPERIAL_UNITS = ["in", "ft", "yd", "mi", "nmi"];
 function alsoInOtherUnits(meters, shownUnit) {
@@ -121,7 +121,7 @@ function saveState() {
       real: realInput.value, realUnit: realUnit.value,
       scale: scaleInput.value,
     }));
-  } catch { /* private mode — the calculator still works, it just forgets */ }
+  } catch { /* private mode - the calculator still works, it just forgets */ }
 }
 function updateShareURL() {
   try {
@@ -386,7 +386,7 @@ compareScales();
 document.querySelector("#reset-button").addEventListener("click", resetCalculator);
 copyButton.addEventListener("click", async (event) => {
   try {
-    await navigator.clipboard.writeText(`${resultValue.textContent} — ${resultContext.textContent}`);
+    await navigator.clipboard.writeText(`${resultValue.textContent} - ${resultContext.textContent}`);
     // Fill-then-confirm: button fills green, then restores.
     copyButton.classList.add("copied");
     copyButton.textContent = "Kopiert ✓";

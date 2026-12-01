@@ -1,6 +1,6 @@
-// Schlafzyklus-Rechner — Schlafenszeit und Aufwachzeit aus vollen
+// Schlafzyklus-Rechner - Schlafenszeit und Aufwachzeit aus vollen
 // ~90-Minuten-Zyklen. Ein Zyklus dauert bei den meisten Menschen
-// 70 bis 110 Minuten — 90 ist der Schnitt, oben änderbar.
+// 70 bis 110 Minuten - 90 ist der Schnitt, oben änderbar.
 // Die Einschlafzeit gehört NICHT zum Schlaf: Sie kommt extra dazu.
 // Weckzeit 07:00, 5 Zyklen, 15 Minuten Einschlafen → 23:15 am Vortag.
 // Die Altersgruppe ändert nur die Empfehlung, nie die Rechnung.
@@ -39,7 +39,7 @@ const DEFAULTS = {
 };
 
 /* Empfohlener Schlaf je Altersgruppe, in Stunden (National Sleep
-   Foundation, Hirshkowitz et al. 2015). Nur für die Empfehlung —
+   Foundation, Hirshkowitz et al. 2015). Nur für die Empfehlung -
    die Rechnung bleibt für alle gleich. */
 const ALTER = {
   kind: { label: "Kinder (6–13 Jahre)", min: 9, max: 11 },
@@ -168,19 +168,19 @@ function alterNote() {
   const range = ALTER[alterSelect.value] || ALTER.erwachsene;
   alterHinweis.textContent = "Für " + range.label + " empfiehlt die National Sleep Foundation " +
     fmtDez.format(range.min) + "–" + fmtDez.format(range.max) +
-    " Stunden Schlaf. Die Altersgruppe ändert nur die Empfehlung — die Rechnung bleibt gleich.";
+    " Stunden Schlaf. Die Altersgruppe ändert nur die Empfehlung - die Rechnung bleibt gleich.";
 }
 
 function readSettings(options) {
   const announceError = options && options.announceError;
   const einschlaf = parseMinuten(einschlafInput.value);
   if (einschlaf === null || einschlaf.error || einschlaf < 0 || einschlaf > 120) {
-    if (announceError) markError(einschlafInput, "Gib die Zeit zum Einschlafen bitte in Minuten ein — z. B. 15 oder 0.");
+    if (announceError) markError(einschlafInput, "Gib die Zeit zum Einschlafen bitte in Minuten ein - z. B. 15 oder 0.");
     return null;
   }
   const zyklusLen = parseMinuten(zyklusInput.value);
   if (zyklusLen === null || zyklusLen.error || zyklusLen < 60 || zyklusLen > 120) {
-    if (announceError) markError(zyklusInput, "Gib die Zykluslänge bitte in Minuten ein — zwischen 60 und 120.");
+    if (announceError) markError(zyklusInput, "Gib die Zykluslänge bitte in Minuten ein - zwischen 60 und 120.");
     return null;
   }
   return { einschlaf: einschlaf, zyklusLen: zyklusLen };
@@ -191,7 +191,7 @@ function computeAufwachen(options) {
   if (!settings) return;
   const wake = parseClock(weckInput.value);
   if (wake === null) {
-    if (options && options.announceError) markError(weckInput, "Gib bitte eine Weckzeit ein — z. B. 07:00.");
+    if (options && options.announceError) markError(weckInput, "Gib bitte eine Weckzeit ein - z. B. 07:00.");
     return;
   }
   clearError();
@@ -215,7 +215,7 @@ function computeAufwachen(options) {
     chosen.time,
     "Wecker " + clockShort(wake) + ", " + pick + " Zyklen à " + settings.zyklusLen +
       " Minuten, " + settings.einschlaf + " Minuten zum Einschlafen: Leg dich um " + chosen.time +
-      " hin (" + chosen.dayLabel + ") — das sind " + fmtStunden(pick * settings.zyklusLen) + " Stunden Schlaf.",
+      " hin (" + chosen.dayLabel + ") - das sind " + fmtStunden(pick * settings.zyklusLen) + " Stunden Schlaf.",
     alsoParts.join(" · "),
     [],
     clockShort(wake) + " − " + pick + " × " + settings.zyklusLen + " Min. − " +
@@ -228,7 +228,7 @@ function computeInsbett(options) {
   if (!settings) return;
   const bed = parseClock(bettInput.value);
   if (bed === null) {
-    if (options && options.announceError) markError(bettInput, "Gib bitte eine Schlafenszeit ein — z. B. 23:00.");
+    if (options && options.announceError) markError(bettInput, "Gib bitte eine Schlafenszeit ein - z. B. 23:00.");
     return;
   }
   clearError();
@@ -252,7 +252,7 @@ function computeInsbett(options) {
     chosen.time,
     "Ins Bett um " + clockShort(bed) + ", " + pick + " Zyklen à " + settings.zyklusLen +
       " Minuten, " + settings.einschlaf + " Minuten zum Einschlafen: Stell den Wecker auf " + chosen.time +
-      " (" + chosen.dayLabel + ") — das sind " + fmtStunden(pick * settings.zyklusLen) + " Stunden Schlaf.",
+      " (" + chosen.dayLabel + ") - das sind " + fmtStunden(pick * settings.zyklusLen) + " Stunden Schlaf.",
     alsoParts.join(" · "),
     [],
     clockShort(bed) + " + " + settings.einschlaf + " Min. + " + pick + " × " +
@@ -286,7 +286,7 @@ function computeJetzt(options) {
   showResult(
     chosen.time,
     "Jetzt ist es " + clockShort(nowMins) + " Uhr. Gehst du jetzt ins Bett, weckt dich der Wecker um " +
-      chosen.time + " (" + chosen.dayLabel + ") — " + pick + " Zyklen à " + settings.zyklusLen +
+      chosen.time + " (" + chosen.dayLabel + ") - " + pick + " Zyklen à " + settings.zyklusLen +
       " Minuten, " + settings.einschlaf + " Minuten zum Einschlafen, das sind " +
       fmtStunden(pick * settings.zyklusLen) + " Stunden Schlaf.",
     alsoParts.join(" · "),
@@ -357,7 +357,7 @@ function save() {
       alter: alterSelect.value, pick: pick
     }));
   } catch (e) {
-    // Privater Modus o. ä. — der Rechner läuft auch ohne Speichern.
+    // Privater Modus o. ä. - der Rechner läuft auch ohne Speichern.
   }
 }
 
@@ -383,7 +383,7 @@ function restore() {
       calcButton.textContent = CALC_BUTTON_TEXT[mode];
     }
   } catch (e) {
-    // Kaputte Daten ignorieren — Standardwerte bleiben.
+    // Kaputte Daten ignorieren - Standardwerte bleiben.
   }
 }
 
@@ -482,7 +482,7 @@ function copyText(text, button, doneLabel) {
 }
 
 copyButton.addEventListener("click", function () {
-  const text = resultValue.textContent + " — " + resultContext.textContent + " " +
+  const text = resultValue.textContent + " - " + resultContext.textContent + " " +
     resultAlso.textContent + " " + resultFormula.textContent;
   copyText(text, copyButton, "Kopiert ✓");
 });

@@ -1,6 +1,6 @@
 # maßklar
 
-Kostenlose deutsche Online-Rechner für Alltag, Schule und Arbeit — einfach erklärt, ohne Anmeldung. Alle Rechner funktionieren direkt im Browser.
+Kostenlose deutsche Online-Rechner für Alltag, Schule und Arbeit - einfach erklärt, ohne Anmeldung. Alle Rechner funktionieren direkt im Browser.
 
 Website: https://massklar-rechner.de/
 Kontakt: kontakt@massklar-rechner.de
@@ -15,7 +15,7 @@ Maßstab berechnen, Modellgröße berechnen, Hundealter berechnen, Was ist ein M
 
 ## Technik
 
-Vanilla HTML, CSS und JavaScript — kein Framework, kein Tracking. Die Rechner rechnen lokal im Browser; Eingaben werden an keinen Server geschickt.
+Vanilla HTML, CSS und JavaScript - kein Framework, kein Tracking. Die Rechner rechnen lokal im Browser; Eingaben werden an keinen Server geschickt.
 
 ## Lokal ansehen
 

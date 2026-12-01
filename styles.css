@@ -1,4 +1,4 @@
-/* Self-hosted fonts (fonts/): Bitter + DM Sans are variable fonts — one file
+/* Self-hosted fonts (fonts/): Bitter + DM Sans are variable fonts - one file
    covers all weights (Bitter wght 100-900, DM Sans wght 100-1000). DM Mono is
    static (400 + 500 only; Google Fonts has no 600 for it, so 600 in CSS keeps
    rendering as synthesized bold, as before). No Google Fonts requests. */
@@ -46,7 +46,7 @@
   --line: #e4e6dc;
   --orange: #e79a62;
   --orange-dark: #d9824a;
-  --orange-light: #eda878; /* same accent, lighter — for text on dark green (passes contrast) */
+  --orange-light: #eda878; /* same accent, lighter - for text on dark green (passes contrast) */
   --mono: "DM Mono", monospace;
   --sans: "DM Sans", sans-serif;
   --display: "Bitter", serif;
@@ -55,7 +55,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 85px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-/* Smooth page load — fade + rise, opacity/transform only (GPU-friendly).
+/* Smooth page load - fade + rise, opacity/transform only (GPU-friendly).
    Pure CSS on purpose: if JS fails, the page still appears. */
 main { animation: page-in .5s ease both; }
 @keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -80,7 +80,7 @@ button, a, select { -webkit-tap-highlight-color: transparent; }
 .header-cta { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 17px; border: 1px solid transparent; border-radius: 6px; background: var(--orange); color: var(--green-dark); font-size: 14px; font-weight: 700; transition: background .2s, transform .15s; }
 .header-cta:hover { background: var(--orange-dark); }
 .header-cta:active { transform: scale(.97); }
-/* Hero CTA on the tool pages — same orange pill as the header button. */
+/* Hero CTA on the tool pages - same orange pill as the header button. */
 .button-primary { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 17px; border: 1px solid transparent; border-radius: 6px; background: var(--orange); color: var(--green-dark); font-size: 14px; font-weight: 700; transition: background .2s, transform .15s; }
 .button-primary:hover { background: var(--orange-dark); }
 .button-primary:active { transform: scale(.97); }
@@ -155,7 +155,7 @@ h1, h2, h3, p { margin-top: 0; }
 .reset-button { min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #5a6a62; font-size: 13px; cursor: pointer; }.reset-button span { margin-left: 4px; font-size: 16px; vertical-align: -1px; }
 #scale-form { padding-top: 20px; }
 .target-label, .field label { display: block; margin-bottom: 10px; color: #4f5f56; font-size: 14px; font-weight: 600; letter-spacing: .2px; }
-/* Segmented target control — travelling indicator, replaces the dropdown */
+/* Segmented target control - travelling indicator, replaces the dropdown */
 .target-segmented { position: relative; display: flex; margin-bottom: 21px; padding: 4px; border-radius: 8px; background: #eef1e6; }
 .target-segmented button { position: relative; z-index: 1; flex: 1; min-height: 44px; padding: 8px 6px; border: 0; background: transparent; color: #5a6a62; font: 600 13px var(--display); cursor: pointer; transition: color .2s; }
 .target-segmented button[aria-pressed="true"] { color: var(--green-dark); }
@@ -209,7 +209,7 @@ h1, h2, h3, p { margin-top: 0; }
 .quick-examples { padding: 64px 11.2% 70px; }
 .quick-title { max-width: 1050px; margin: auto auto 8px; }.quick-title h2 { font-size: 24px; }
 .examples-hint { max-width: 1050px; margin: 0 auto 24px; color: #5a6a62; font-size: 14px; line-height: 1.6; }
-/* No tile borders — cards separated by gap + background, staggered entry */
+/* No tile borders - cards separated by gap + background, staggered entry */
 .example-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1050px; margin: auto; }
 .example-card { display: flex; min-height: 104px; align-items: center; gap: 14px; padding: 22px; border: 0; border-radius: 8px; background: #fffefa; color: inherit; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 2px 10px #293e300d; transition: transform .18s, box-shadow .18s; animation: card-in .4s ease both; }
 .example-card:nth-child(2) { animation-delay: .08s; }
@@ -223,7 +223,7 @@ h1, h2, h3, p { margin-top: 0; }
 .example-sub { color: #5a6a62; font-size: 13px; line-height: 1.5; }.example-sub i { padding: 0 3px; color: var(--orange); font-style: normal; }
 .example-arrow { margin-left: auto; color: #5a6a62; font-size: 16px; }
 
-/* Maßstabstabelle — ordered scale table, rows tap to fill the calculator */
+/* Maßstabstabelle - ordered scale table, rows tap to fill the calculator */
 .table-section { padding: 64px 11.2% 70px; }
 .table-section .quick-title { margin-bottom: 10px; }
 .table-intro { max-width: 1050px; margin: 0 auto 24px; color: #4f5f56; font-size: 15px; line-height: 1.75; }
@@ -245,7 +245,7 @@ h1, h2, h3, p { margin-top: 0; }
 .scale-table tbody tr:active { background: #e4edcf; }
 .scale-table tbody tr:nth-child(even) { background: #fafaf5; }
 .scale-table tbody tr:nth-child(even):hover { background: #f1f5e9; }
-/* Length table — per-scale lookup. */
+/* Length table - per-scale lookup. */
 .length-tables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; max-width: 1050px; margin: 0 auto; }
 .length-tables .table-wrap { margin: 0; width: 100%; }
 .length-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
@@ -259,14 +259,14 @@ h1, h2, h3, p { margin-top: 0; }
 .length-table tbody tr:active { background: #e4edcf; }
 .length-table tbody tr:nth-child(even) { background: #fafaf5; }
 .length-table tbody tr:nth-child(even):hover { background: #f1f5e9; }
-/* Praxis-Beispiel (Diagramm auf den Maßstabsseiten) — reines CSS, kein Bild.
+/* Praxis-Beispiel (Diagramm auf den Maßstabsseiten) - reines CSS, kein Bild.
    Die Größe des Rechtecks kommt aus dem HTML (width + aspect-ratio). */
 .diagram { max-width: 560px; margin: 0 auto; text-align: center; }
 .diagram-size { margin: 0 0 12px; color: var(--green-dark); font: 600 14px var(--mono); }
 .diagram-box { display: grid; place-items: center; margin: 0 auto; border: 2px solid var(--green); border-radius: 6px; background: #fffefa; box-shadow: 0 2px 10px #293e300d; }
 .diagram-box span { padding: 12px; color: var(--green-dark); font: 600 16px var(--display); }
 .diagram-real { margin: 12px 0 0; color: #4f5f56; font-size: 15px; }
-/* Statische Tabellen (Rechenbeispiele, Vergleich) — keine Klick-Zeilen. */
+/* Statische Tabellen (Rechenbeispiele, Vergleich) - keine Klick-Zeilen. */
 .scale-table--static tbody tr { cursor: default; }
 /* Leserfreundliche Tabellen (nur Brutto-Netto): Zellen umbrechen statt
    seitlich zu scrollen, Geldbeträge rechtsbündig, Überschrift und Hinweis
@@ -287,7 +287,7 @@ h1, h2, h3, p { margin-top: 0; }
 .practice-section .faq-list { max-width: 1050px; margin: 0 auto; }
 .practice-number { margin-right: 6px; }
 
-/* Two-scale compare — same length on a different map */
+/* Two-scale compare - same length on a different map */
 .compare-section { padding: 24px 11.2% 70px; background: #f5f4ed; }
 .compare-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; max-width: 1050px; margin: 0 auto 12px; }
 .compare-section .form-error { max-width: 1050px; margin: 0 auto 12px; }
@@ -312,7 +312,7 @@ h1, h2, h3, p { margin-top: 0; }
 .faq-list details { border-bottom: 1px solid #e2e5dc; }.faq-list details:first-child { border-top: 1px solid #e2e5dc; }
 .faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 16px 0; color: #34443b; font-size: 15px; font-weight: 600; line-height: 1.5; list-style: none; cursor: pointer; }.faq-list summary::-webkit-details-marker { display: none; }.faq-list summary span { color: var(--green); font: 22px var(--sans); transition: transform .2s; }.faq-list details[open] summary span { transform: rotate(45deg); }
 .faq-list details p { max-width: 570px; margin: -4px 35px 20px 0; color: #4f5f56; font-size: 14px; line-height: 1.8; }
-/* Practice tasks (Übungsaufgaben) — styled like the FAQ rows: bordered rows,
+/* Practice tasks (Übungsaufgaben) - styled like the FAQ rows: bordered rows,
    a + that turns into ×, and a short fade/slide when the answer opens. */
 .practice-task { border-bottom: 1px solid #e2e5dc; }
 .practice-task:first-child { border-top: 1px solid #e2e5dc; }
@@ -321,7 +321,7 @@ h1, h2, h3, p { margin-top: 0; }
 .practice-task summary::after { content: "+"; margin-left: auto; color: var(--green); font: 22px var(--sans); transition: transform .2s; }
 .practice-task[open] summary::after { transform: rotate(45deg); }
 .practice-task > p { max-width: 570px; margin: -4px 35px 20px 0; color: #4f5f56; font-size: 14px; line-height: 1.8; }
-/* FAQ rows: the + icon — no page ships a span in the summary, so it comes from CSS. */
+/* FAQ rows: the + icon - no page ships a span in the summary, so it comes from CSS. */
 .faq-list summary::after { content: "+"; color: var(--green); font: 22px var(--sans); transition: transform .2s; }
 .faq-list details[open] summary::after { transform: rotate(45deg); }
 /* Dropdown open animation (practice + FAQ): answer fades/slides in, arrow rotates. */
@@ -352,14 +352,14 @@ h1, h2, h3, p { margin-top: 0; }
   .hero-index { right: 12px; }
   .target-segmented button { white-space: nowrap; font-size: 12px; }
   /* At tablet width the calculator + aside side-by-side squeezes the 3 inputs
-     (scale value was clipped) — stack the card and give inputs room. */
+     (scale value was clipped) - stack the card and give inputs room. */
   .calculator { grid-template-columns: 1fr; }
   .calc-aside { display: grid; grid-template-columns: 1fr 1.3fr; align-items: center; gap: 4px 18px; padding: 20px 24px; }.aside-number { grid-column: 1 / -1; }.aside-art { grid-row: span 3; height: 105px; margin: 8px 0 0; }.calc-aside .aside-title { margin: 6px 0 0; }.calc-aside p { margin: 0; }.calc-aside a { align-self: start; }
   .input-grid { grid-template-columns: 1fr 1fr; gap: 13px 10px; }.scale-field { grid-column: 1 / -1; }
   .length-tables { grid-template-columns: 1fr; }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 32px; padding: 48px 5% 32px; }
   /* Header nav does not fit next to brand + CTA at tablet width (it pushed
-     the CTA past the right edge) — hide it here like on phones; the footer
+     the CTA past the right edge) - hide it here like on phones; the footer
      carries the full navigation. */
   .top-nav, .site-nav { display: none; }
 }
@@ -383,7 +383,7 @@ h1, h2, h3, p { margin-top: 0; }
   .calc-actions, .copy-actions { flex-direction: column; }
   .calc-actions .calculate-button, .calc-actions .btn-kontakt, .copy-actions .copy-button, .copy-actions .btn-kontakt { width: 100%; height: auto; min-height: 52px; }
 }
-/* Hub — tool grid, categories, why, hub hero visual */
+/* Hub - tool grid, categories, why, hub hero visual */
 .tools-section { padding: 56px 11.2% 64px; background: #eaece3; scroll-margin-top: 70px; }
 .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1050px; margin: auto; }
 .tool-card { display: flex; min-height: 104px; align-items: center; gap: 14px; padding: 22px; border-radius: 8px; background: #fffefa; color: inherit; text-align: left; box-shadow: 0 2px 10px #293e300d; transition: transform .18s, box-shadow .18s; }
@@ -441,7 +441,7 @@ a.tool-card:active { transform: scale(.98); }
 .input-with-unit input[type="date"] { font-family: var(--sans); font-size: 15px; font-weight: 500; }
 .result-value--age { font-size: 26px; line-height: 1.3; }
 
-/* Hub responsive — NOTE: these must sit AFTER the hub base rules above,
+/* Hub responsive - NOTE: these must sit AFTER the hub base rules above,
    or the base 3-col grid wins on source order. */
 @media (max-width: 900px) {
   .tool-grid { grid-template-columns: 1fr 1fr; }
@@ -463,7 +463,7 @@ a.tool-card:active { transform: scale(.98); }
   .example-card { animation: none; }
 }
 
-/* Tool pages: compact hero — the calculator, not the intro, is the star.
+/* Tool pages: compact hero - the calculator, not the intro, is the star.
    Lecture point 3: the tool must sit above the fold. The hero visual
    (map card) is hidden here; the H1 + one-line intro stay. */
 .tool-page .hero { min-height: 0; grid-template-columns: 1fr; padding: 34px 11.2% 30px; }
@@ -477,7 +477,7 @@ a.tool-card:active { transform: scale(.98); }
 .tool-page .calc-main { padding-top: 12px; }
 .tool-page .calc-toolbar { padding-bottom: 8px; }
 @media (max-width: 680px) {
-  /* On phones the intro line costs a full screen of scroll — the H1 says
+  /* On phones the intro line costs a full screen of scroll - the H1 says
      what the tool does. Hide it so the first input sits above the fold. */
   .tool-page .hero-description { display: none; }
   .tool-page .calculator-section { padding-top: 24px; }
@@ -492,7 +492,7 @@ a.tool-card:active { transform: scale(.98); }
 .preset-chip:hover { border-color: var(--green); background: #f1f5e9; }
 .field-hint { display: block; margin-top: 8px; color: #5a6a62; font-size: 13px; line-height: 1.5; }
 .result-actions { display: flex; flex-wrap: wrap; gap: 4px; }
-/* Flächen-Rechner — wie der Vergleichs-Rechner aufgebaut */
+/* Flächen-Rechner - wie der Vergleichs-Rechner aufgebaut */
 .area-section { padding: 24px 11.2% 70px; }
 .area-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; max-width: 1050px; margin: 0 auto 12px; }
 .area-section .form-error { max-width: 1050px; margin: 0 auto 12px; }
@@ -524,12 +524,12 @@ a.tool-card:active { transform: scale(.98); }
   .calculator { box-shadow: none; }
   main { animation: none; }
 }
-/* Ad slot placeholder — reserved space below the tool. Pure CSS: no
+/* Ad slot placeholder - reserved space below the tool. Pure CSS: no
    scripts, no external requests. Fixed heights reserve the space so
    content loads without layout shift (leaderboard 728x90 on desktop,
    medium rectangle 300x250 on phones). */
 .ad-slot { max-width: 728px; margin: 32px auto 0; padding: 20px 20px 16px; border: 1px dashed var(--line); border-radius: 8px; background: var(--white); text-align: center; }
-/* Ad placeholders hidden until ads go live — remove this rule then. */
+/* Ad placeholders hidden until ads go live - remove this rule then. */
 .ad-slot { display: none; }
 .ad-slot-label { display: block; margin-bottom: 10px; color: var(--muted); font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: 1.5px; }
 .ad-slot-box { display: grid; place-items: center; min-height: 90px; color: var(--muted); font-size: 13px; }
@@ -537,9 +537,9 @@ a.tool-card:active { transform: scale(.98); }
   .ad-slot { margin-top: 24px; }
   .ad-slot-box { min-height: 250px; }
 }
-/* Back-to-top button (2026-11-25) — fixed bottom-right, appears after
+/* Back-to-top button (2026-11-25) - fixed bottom-right, appears after
    500 px of scroll (JS toggles .is-visible). Orange button, dark-green
-   arrow — same language as the calculate button. JS lifts it above the
+   arrow - same language as the calculate button. JS lifts it above the
    footer so it never covers footer text. Hidden in print (see print list).
    Tokens are shared with concretecalc.: build_styles.py swaps green->slate
    and orange->amber, so this block flows through unchanged in shape. */
@@ -551,13 +551,13 @@ a.tool-card:active { transform: scale(.98); }
 @media (max-width: 680px) {
   .back-to-top { right: 12px; width: 44px; height: 44px; font-size: 20px; }
 }
-/* Cookie-Banner (2026-11-27) — schmale Leiste unten, keine Wand.
+/* Cookie-Banner (2026-11-27) - schmale Leiste unten, keine Wand.
    Erscheint nur, bis der Besucher sich entscheidet ("Alle akzeptieren"
    oder "Ablehnen"); die Auswahl liegt im localStorage. Solange der
    Banner sichtbar ist, versteckt das Skript den Zurück-nach-oben-Knopf
    (body.has-cookie-banner) und gibt dem Seitenfuß unten Luft, damit
    der Banner nichts verdeckt. "Ablehnen" und "Alle akzeptieren" sind
-   gleich groß und gleich leicht zu tippen — kein dunkles Muster. */
+   gleich groß und gleich leicht zu tippen - kein dunkles Muster. */
 /* Cookie-Banner-Animation (2026-11-27): gleitet von unten herein und
    wieder heraus, statt einfach aufzutauchen. Wer "weniger Bewegung"
    eingestellt hat (prefers-reduced-motion), bekommt keine Animation. */
@@ -584,7 +584,7 @@ body.has-cookie-banner .back-to-top { display: none; }
   .cookie-banner-actions { gap: 8px; }
   .cookie-btn { flex: 1 1 0; padding: 10px 8px; }
 }
-/* Prozentrechner (2026-11-25) — Modus-Auswahl mit 8 Modi. Kein Schiebe-Pill
+/* Prozentrechner (2026-11-25) - Modus-Auswahl mit 8 Modi. Kein Schiebe-Pill
    wie beim Maßstab (3 Modi), sondern ein Raster aus Schaltflächen: 4 Spalten
    auf dem Computer, 2 auf dem Handy. Aktiver Modus ist grün. */
 .mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 21px; padding: 4px; border-radius: 12px; background: #eef1e6; }
@@ -597,9 +597,9 @@ body.has-cookie-banner .back-to-top { display: none; }
 .mode-fields.is-active { display: contents; }
 /* Prozentrechner: zwei Felder nebeneinander (der Maßstab hat drei). */
 .prozent-page .input-grid { grid-template-columns: 1fr 1fr; }
-/* Einheit hinten im Eingabefeld (%, €) — wie .ratio-leading, nur rechts. */
+/* Einheit hinten im Eingabefeld (%, €) - wie .ratio-leading, nur rechts. */
 .unit-suffix { flex-shrink: 0; padding-right: 12px; color: #5a6a62; font: 13px var(--mono); }
-/* Prozentrechner — Hero-Karte (reines CSS, kein Bild): alter Preis
+/* Prozentrechner - Hero-Karte (reines CSS, kein Bild): alter Preis
    durchgestrichen, neuer Preis groß, Ersparnis darunter. */
 .percent-card { width: min(340px, 100%); padding: 26px 26px 22px; border-radius: 10px; background: var(--white); box-shadow: 0 18px 48px #293e3010; }
 .percent-card-top { display: flex; align-items: center; justify-content: space-between; color: #8d9991; font: 9px var(--mono); letter-spacing: .5px; }
@@ -619,9 +619,9 @@ body.has-cookie-banner .back-to-top { display: none; }
 .bmi-page .input-grid { grid-template-columns: 1fr 1fr; }
 /* BMI-Rechner: fehlerhaftes Feld rot umranden (Meldung steht in .form-error). */
 .bmi-page .field.has-error input { border-color: var(--error); }
-/* „(optional)" hinter dem Feldnamen — leise, damit Pflichtfelder zuerst auffallen. */
+/* „(optional)" hinter dem Feldnamen - leise, damit Pflichtfelder zuerst auffallen. */
 .field-optional { color: var(--muted); font: 400 13px var(--sans); }
-/* BMI-Rechner — Hero-Karte (reines CSS, kein Bild): BMI groß, Kategorie darunter. */
+/* BMI-Rechner - Hero-Karte (reines CSS, kein Bild): BMI groß, Kategorie darunter. */
 .bmi-card { width: min(340px, 100%); padding: 26px 26px 22px; border-radius: 10px; background: var(--white); box-shadow: 0 18px 48px #293e3010; }
 .bmi-card-top { display: flex; align-items: center; justify-content: space-between; color: #8d9991; font: 9px var(--mono); letter-spacing: .5px; }
 .bmi-badge { padding: 4px 8px; border-radius: 4px; background: var(--green); color: #fffefa; font: 700 13px var(--sans); }
@@ -665,7 +665,7 @@ body.has-cookie-banner .back-to-top { display: none; }
 .bmi-note h3 { margin: 0 0 8px; color: var(--green-dark); font: 700 18px var(--display); }
 .bmi-note p { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.65; }
 @media (max-width: 680px) {
-  /* BMI-Rechner: Beispielkarten brechen auf dem Handy um — die Ergebniszeile
+  /* BMI-Rechner: Beispielkarten brechen auf dem Handy um - die Ergebniszeile
      geht auf eine eigene Zeile, sonst quetscht sich „175 cm · 70 kg" zu einer
      senkrechten Spalte und das Ergebnis läuft aus dem Bildschirm. */
   .bmi-page .example-card { flex-wrap: wrap; }
@@ -674,7 +674,7 @@ body.has-cookie-banner .back-to-top { display: none; }
 }
 
 /* Tage-Rechner (2026-11-26): drei Modi (zwischen / plus / bis) im
-   Modus-Raster — 3 Spalten auf dem Computer, 2 auf dem Handy.
+   Modus-Raster - 3 Spalten auf dem Computer, 2 auf dem Handy.
    Zwei Felder nebeneinander, wie bei Prozent und BMI. */
 .tage-page .mode-grid { grid-template-columns: repeat(3, 1fr); }
 .tage-page .input-grid { grid-template-columns: 1fr 1fr; }
@@ -697,7 +697,7 @@ body.has-cookie-banner .back-to-top { display: none; }
 .holiday-box textarea:focus { border-color: var(--green); outline: none; }
 .holiday-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 .holiday-box .field-hint { margin: 10px 0 0; }
-/* Tage-Rechner — Hero-Karte (reines CSS, kein Bild): Urlaub, 18 Tage groß. */
+/* Tage-Rechner - Hero-Karte (reines CSS, kein Bild): Urlaub, 18 Tage groß. */
 .tage-card { width: min(340px, 100%); padding: 26px 26px 22px; border-radius: 10px; background: var(--white); box-shadow: 0 18px 48px #293e3010; }
 .tage-card-top { display: flex; align-items: center; justify-content: space-between; color: #8d9991; font: 9px var(--mono); letter-spacing: .5px; }
 .tage-badge { padding: 4px 8px; border-radius: 4px; background: var(--orange); color: var(--green-dark); font: 700 13px var(--sans); }
@@ -713,11 +713,11 @@ body.has-cookie-banner .back-to-top { display: none; }
   /* Tage-Rechner: Modus-Raster auf dem Handy 2-spaltig (die 3-spaltige
      .tage-page-Regel oben würde sonst wegen der höheren Spezifität gewinnen). */
   .tage-page .mode-grid { grid-template-columns: 1fr 1fr; }
-  /* Tage-Rechner: Datumsfelder untereinander — zwei Spalten sind auf dem Handy
+  /* Tage-Rechner: Datumsfelder untereinander - zwei Spalten sind auf dem Handy
      zu eng (natives Datumsfeld + Heute-Knopf brauchen je ~245 px, sonst läuft
      .calc-main aus der Karte und wird rechts abgeschnitten). */
   .tage-page .input-grid { grid-template-columns: 1fr; }
-  /* Tage-Rechner: Beispielkarten brechen auf dem Handy um — die Ergebniszeile
+  /* Tage-Rechner: Beispielkarten brechen auf dem Handy um - die Ergebniszeile
      geht auf eine eigene Zeile (gleiche Falle wie beim BMI am 390px-Bildschirm). */
   .tage-page .example-card { flex-wrap: wrap; }
   .tage-page .example-card h3 { font-size: 16px; }
@@ -725,19 +725,19 @@ body.has-cookie-banner .back-to-top { display: none; }
 }
 
 /* Stunden-Rechner / Arbeitszeitrechner (2026-11-26): drei Modi (Von–bis /
-   Liste / Umrechner) im Modus-Raster — 3 Spalten auf dem Computer, 2 auf
+   Liste / Umrechner) im Modus-Raster - 3 Spalten auf dem Computer, 2 auf
    dem Handy. Zwei Felder nebeneinander, wie bei Prozent, BMI und Tage. */
 .stunden-page .mode-grid { grid-template-columns: repeat(3, 1fr); }
 .stunden-page .input-grid { grid-template-columns: 1fr 1fr; }
 /* Stunden-Rechner: fehlerhaftes Feld rot umranden (Meldung steht in .form-error). */
 .stunden-page .field.has-error input { border-color: var(--error); }
 .stunden-page .time-row.has-error input { border-color: var(--error); }
-/* Uhrzeit-Eingaben (nativ, 24 Stunden) — wie die Datumsfelder beim Tage-Rechner. */
+/* Uhrzeit-Eingaben (nativ, 24 Stunden) - wie die Datumsfelder beim Tage-Rechner. */
 .stunden-page input[type="time"] { width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--white); color: var(--ink); font: 500 15px var(--sans); }
 .stunden-page input[type="time"]:focus { border-color: var(--green); outline: none; }
 /* Pause: eigene Zeile über beide Spalten. */
 .stunden-page .pause-field { grid-column: 1 / -1; }
-/* Stunden-Rechner — Hero-Karte (reines CSS, kein Bild): 8:00 netto groß. */
+/* Stunden-Rechner - Hero-Karte (reines CSS, kein Bild): 8:00 netto groß. */
 .stunden-card { width: min(340px, 100%); padding: 26px 26px 22px; border-radius: 10px; background: var(--white); box-shadow: 0 18px 48px #293e3010; }
 .stunden-card-top { display: flex; align-items: center; justify-content: space-between; color: #8d9991; font: 9px var(--mono); letter-spacing: .5px; }
 .stunden-badge { padding: 4px 8px; border-radius: 4px; background: var(--orange); color: var(--green-dark); font: 700 13px var(--sans); }
@@ -773,7 +773,7 @@ body.has-cookie-banner .back-to-top { display: none; }
 /* Eigene VPI-Werte: Das .input-grid-Display würde sonst das hidden-Attribut
    schlagen (gleiche Falle wie .trap-hint beim Stunden-Rechner). */
 .indexmiete-page #eigen-felder[hidden] { display: none; }
-/* Indexmiete-Rechner — Hero-Karte (reines CSS, kein Bild): neue Miete groß. */
+/* Indexmiete-Rechner - Hero-Karte (reines CSS, kein Bild): neue Miete groß. */
 .indexmiete-card { width: min(340px, 100%); padding: 26px 26px 22px; border-radius: 10px; background: var(--white); box-shadow: 0 18px 48px #293e3010; }
 .indexmiete-card-top { display: flex; align-items: center; justify-content: space-between; color: #8d9991; font: 9px var(--mono); letter-spacing: .5px; }
 .indexmiete-badge { padding: 4px 8px; border-radius: 4px; background: var(--orange); color: var(--green-dark); font: 700 13px var(--sans); }
@@ -793,24 +793,24 @@ body.has-cookie-banner .back-to-top { display: none; }
   /* Stunden-Rechner: Modus-Raster auf dem Handy 2-spaltig (die 3-spaltige
      .stunden-page-Regel oben würde sonst wegen der höheren Spezifität gewinnen). */
   .stunden-page .mode-grid { grid-template-columns: 1fr 1fr; }
-  /* Stunden-Rechner: Eingabefelder untereinander — zwei Spalten sind auf dem
+  /* Stunden-Rechner: Eingabefelder untereinander - zwei Spalten sind auf dem
      Handy zu eng (native Uhrzeit-Felder brauchen je ~130 px, sonst läuft
      .calc-main aus der Karte und wird rechts abgeschnitten). */
   .stunden-page .input-grid { grid-template-columns: 1fr; }
   .stunden-page .converter-grid { grid-template-columns: 1fr; }
-  /* Stunden-Rechner: Beispielkarten brechen auf dem Handy um — die Ergebniszeile
+  /* Stunden-Rechner: Beispielkarten brechen auf dem Handy um - die Ergebniszeile
      geht auf eine eigene Zeile (gleiche Falle wie bei BMI und Tage). */
   .stunden-page .example-card { flex-wrap: wrap; }
   .stunden-page .example-card h3 { font-size: 16px; }
   .stunden-page .example-result { flex-basis: 100%; }
-  /* Indexmiete-Rechner: Eingabefelder untereinander — drei Spalten sind auf
+  /* Indexmiete-Rechner: Eingabefelder untereinander - drei Spalten sind auf
      dem Handy zu eng (gleiche Falle wie bei Tage und Stunden). */
   .indexmiete-page .input-grid { grid-template-columns: 1fr; }
 }
 
 /* Quadratmeter-Rechner: Form-Auswahl als 3er-Raster (6 Formen), zwei
    Eingabefelder nebeneinander. Eigenständige <select>s (Form, Wohnfläche,
-   Verschnitt) bekommen die 48-px-Box — nur direkte .field-Kinder, damit
+   Verschnitt) bekommen die 48-px-Box - nur direkte .field-Kinder, damit
    die Einheiten-Auswahl in .input-with-unit ihre eigene Regel behält. */
 .quadratmeter-page .mode-grid { grid-template-columns: repeat(3, 1fr); }
 .quadratmeter-page .input-grid { grid-template-columns: 1fr 1fr; }
@@ -823,7 +823,7 @@ body.has-cookie-banner .back-to-top { display: none; }
 .quadratmeter-page #boden-felder[hidden],
 .quadratmeter-page #qm-gewicht-feld[hidden],
 .quadratmeter-page #verschnitt-eigen-feld[hidden] { display: none; }
-/* Quadratmeter-Rechner — Hero-Karte (reines CSS, kein Bild): 14,4 m² groß. */
+/* Quadratmeter-Rechner - Hero-Karte (reines CSS, kein Bild): 14,4 m² groß. */
 .quadratmeter-card { width: min(340px, 100%); padding: 26px 26px 22px; border-radius: 10px; background: var(--white); box-shadow: 0 18px 48px #293e3010; }
 .quadratmeter-card-top { display: flex; align-items: center; justify-content: space-between; color: #8d9991; font: 9px var(--mono); letter-spacing: .5px; }
 .quadratmeter-badge { padding: 4px 8px; border-radius: 4px; background: var(--orange); color: var(--green-dark); font: 700 13px var(--sans); }
@@ -862,7 +862,7 @@ body.has-cookie-banner .back-to-top { display: none; }
 .quadratmeter-note p { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.65; }
 @media (max-width: 680px) {
   /* Quadratmeter-Rechner: Modus-Raster auf dem Handy 2-spaltig, Eingaben
-     untereinander — zwei Spalten sind auf dem Handy zu eng (gleiche Falle
+     untereinander - zwei Spalten sind auf dem Handy zu eng (gleiche Falle
      wie bei Tage und Stunden). */
   .quadratmeter-page .mode-grid { grid-template-columns: 1fr 1fr; }
   .quadratmeter-page .input-grid { grid-template-columns: 1fr; }
@@ -870,7 +870,7 @@ body.has-cookie-banner .back-to-top { display: none; }
   /* Raumkopf auf dem Handy: Name + Löschen oben, Form darunter. */
   .quadratmeter-page .room-row-top { grid-template-columns: minmax(0, 1fr) 44px; }
   .quadratmeter-page .room-shape-field { grid-column: 1 / -1; }
-  /* Quadratmeter-Rechner: Beispielkarten brechen auf dem Handy um — die
+  /* Quadratmeter-Rechner: Beispielkarten brechen auf dem Handy um - die
      Ergebniszeile geht auf eine eigene Zeile (gleiche Falle wie bei BMI,
      Tage und Stunden). */
   .quadratmeter-page .example-card { flex-wrap: wrap; }
@@ -879,7 +879,7 @@ body.has-cookie-banner .back-to-top { display: none; }
 }
 
 /* Schlafzyklus-Rechner (2026-11-26): drei Modi (Aufwachen / Ins Bett /
-   Jetzt) im Modus-Raster — 3 Spalten auf dem Computer, 2 auf dem Handy.
+   Jetzt) im Modus-Raster - 3 Spalten auf dem Computer, 2 auf dem Handy.
    Uhrzeit-Eingaben nativ, 24 Stunden, wie beim Stunden-Rechner. */
 .schlafzyklus-page .mode-grid { grid-template-columns: repeat(3, 1fr); }
 .schlafzyklus-page .input-grid { grid-template-columns: 1fr 1fr; }
@@ -890,7 +890,7 @@ body.has-cookie-banner .back-to-top { display: none; }
 .schlafzyklus-page .field > select:focus { border-color: var(--green); outline: none; }
 .schlafzyklus-page .field.has-error select,
 .schlafzyklus-page .field.has-error input { border-color: var(--error); }
-/* Schlafzyklus-Rechner — Hero-Karte (reines CSS, kein Bild): 23:15 groß. */
+/* Schlafzyklus-Rechner - Hero-Karte (reines CSS, kein Bild): 23:15 groß. */
 .schlafzyklus-card { width: min(340px, 100%); padding: 26px 26px 22px; border-radius: 10px; background: var(--white); box-shadow: 0 18px 48px #293e3010; }
 .schlafzyklus-card-top { display: flex; align-items: center; justify-content: space-between; color: #8d9991; font: 9px var(--mono); letter-spacing: .5px; }
 .schlafzyklus-badge { padding: 4px 8px; border-radius: 4px; background: var(--orange); color: var(--green-dark); font: 700 13px var(--sans); }
@@ -912,11 +912,11 @@ body.has-cookie-banner .back-to-top { display: none; }
 .schlafzyklus-medizin { margin: 16px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 @media (max-width: 680px) {
   /* Schlafzyklus-Rechner: Modus-Raster auf dem Handy 2-spaltig, Eingaben
-     untereinander — zwei Spalten sind auf dem Handy zu eng (gleiche Falle
+     untereinander - zwei Spalten sind auf dem Handy zu eng (gleiche Falle
      wie bei Tage und Stunden). */
   .schlafzyklus-page .mode-grid { grid-template-columns: 1fr 1fr; }
   .schlafzyklus-page .input-grid { grid-template-columns: 1fr; }
-  /* Schlafzyklus-Rechner: Beispielkarten brechen auf dem Handy um — die
+  /* Schlafzyklus-Rechner: Beispielkarten brechen auf dem Handy um - die
      Ergebniszeile geht auf eine eigene Zeile (gleiche Falle wie bei BMI,
      Tage und Stunden). */
   .schlafzyklus-page .example-card { flex-wrap: wrap; }
@@ -948,7 +948,7 @@ body.has-cookie-banner .back-to-top { display: none; }
 .bg-step-btn:hover { border-color: var(--green); }
 .bg-step-btn:disabled { opacity: .35; cursor: not-allowed; }
 .bg-step-count { min-width: 28px; text-align: center; font: 700 17px var(--mono); }
-/* Alleinerziehend ist nur ohne Partner wählbar — ausgegraut, nicht weg. */
+/* Alleinerziehend ist nur ohne Partner wählbar - ausgegraut, nicht weg. */
 .check-row.is-disabled { opacity: .5; cursor: not-allowed; }
 /* Aufschlüsselung im Ergebnis: Label links, Betrag rechts. */
 .buergergeld-page .result-extra div { display: flex; justify-content: space-between; gap: 12px; }
@@ -960,14 +960,14 @@ body.has-cookie-banner .back-to-top { display: none; }
 .buergergeld-note p { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.65; }
 .buergergeld-note a { color: var(--green); }
 @media (max-width: 960px) {
-  /* Bürgergeld-Rechner: Beispielkarten stapeln sich schon ab Tablet —
+  /* Bürgergeld-Rechner: Beispielkarten stapeln sich schon ab Tablet -
      die langen Beträge (1.508,68 €) sprengen sonst die 3 Spalten: Die
      Karten sind mindestens 260–300 px breit, der Streifen nur ~675 px. */
   .buergergeld-page .example-strip { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
   /* Bürgergeld-Rechner: Haushalt-Raster 2-spaltig lassen (nur 2 Knöpfe),
-     Eingaben untereinander — drei Spalten sind auf dem Handy zu eng. */
+     Eingaben untereinander - drei Spalten sind auf dem Handy zu eng. */
   .buergergeld-page .input-grid { grid-template-columns: 1fr; }
   .buergergeld-page .example-card { flex-wrap: wrap; }
   .buergergeld-page .example-card h3 { font-size: 16px; }
@@ -997,14 +997,14 @@ body.has-cookie-banner .back-to-top { display: none; }
 .grundsteuer-note p { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.65; }
 .grundsteuer-note a { color: var(--green); }
 @media (max-width: 960px) {
-  /* Grundsteuer-Rechner: Beispielkarten stapeln sich schon ab Tablet —
+  /* Grundsteuer-Rechner: Beispielkarten stapeln sich schon ab Tablet -
      die langen Rechenwege sprengen sonst die 3 Spalten (gleiche Falle wie
      beim Bürgergeld-Rechner). */
   .grundsteuer-page .example-strip { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
   /* Grundsteuer-Rechner: Modus-Raster auf dem Handy 2-spaltig, Eingaben
-     untereinander — drei Spalten sind auf dem Handy zu eng. */
+     untereinander - drei Spalten sind auf dem Handy zu eng. */
   .grundsteuer-page .mode-grid { grid-template-columns: 1fr 1fr; }
   .grundsteuer-page .input-grid { grid-template-columns: 1fr; }
   .grundsteuer-page .example-card { flex-wrap: wrap; }
@@ -1041,13 +1041,13 @@ body.has-cookie-banner .back-to-top { display: none; }
 .kredit-page .raten-row { cursor: pointer; }
 .kredit-page .raten-row:hover td, .kredit-page .raten-row:hover th { background: #f0f1e8; }
 @media (max-width: 960px) {
-  /* Kreditrechner: Beispielkarten stapeln sich schon ab Tablet —
+  /* Kreditrechner: Beispielkarten stapeln sich schon ab Tablet -
      die langen Rechenwege sprengen sonst die 3 Spalten (gleiche Falle wie
      beim Bürgergeld- und Grundsteuer-Rechner). */
   .kredit-page .example-strip { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
-  /* Kreditrechner: Eingaben untereinander — zwei Spalten sind auf dem
+  /* Kreditrechner: Eingaben untereinander - zwei Spalten sind auf dem
      Handy zu eng. */
   .kredit-page .example-card { flex-wrap: wrap; }
   .kredit-page .example-card h3 { font-size: 16px; }
@@ -1069,7 +1069,7 @@ body.has-cookie-banner .back-to-top { display: none; }
 /* Minijob-/Midijob-Hinweis unter dem Ergebnis. */
 .bn-jobnote { margin: 12px 0 0; padding: 12px; border-radius: 5px; background: #fffefa; color: var(--ink); font-size: 14px; line-height: 1.65; }
 .bn-jobnote[hidden] { display: none; }
-/* Ehrliche Kästen: „Was der Rechner braucht — und was nicht" (im Rechner)
+/* Ehrliche Kästen: „Was der Rechner braucht - und was nicht" (im Rechner)
    und „Was der Rechner nicht rechnet" (unter der Anleitung). */
 .bruttonetto-note { margin: 24px auto 0; max-width: 1050px; padding: 18px 20px; border-radius: 8px; background: #fffefa; box-shadow: 0 2px 10px #293e300d; }
 .bruttonetto-note h3 { margin: 0 0 8px; color: var(--green-dark); font: 700 18px var(--display); }
@@ -1079,13 +1079,13 @@ body.has-cookie-banner .back-to-top { display: none; }
 .bruttonetto-page .bn-row { cursor: pointer; }
 .bruttonetto-page .bn-row:hover td, .bruttonetto-page .bn-row:hover th { background: #f0f1e8; }
 @media (max-width: 960px) {
-  /* Brutto-Netto-Rechner: Beispielkarten stapeln sich schon ab Tablet —
+  /* Brutto-Netto-Rechner: Beispielkarten stapeln sich schon ab Tablet -
      die langen Rechenwege sprengen sonst die 3 Spalten (gleiche Falle wie
      beim Bürgergeld-, Grundsteuer- und Kreditrechner). */
   .bruttonetto-page .example-strip { grid-template-columns: 1fr; }
 }
 @media (max-width: 960px) {
-  /* Steuerklassenrechner: Beispielkarten stapeln sich schon ab Tablet —
+  /* Steuerklassenrechner: Beispielkarten stapeln sich schon ab Tablet -
      die langen Rechenwege sprengen sonst die 3 Spalten (gleiche Falle wie
      beim Brutto-Netto-, Bürgergeld-, Grundsteuer- und Kreditrechner). */
   .steuerklassen-page .example-strip { grid-template-columns: 1fr; }
@@ -1095,7 +1095,7 @@ body.has-cookie-banner .back-to-top { display: none; }
 .steuerklassen-page .result-extra div span:last-child { white-space: nowrap; }
 .steuerklassen-page .result-extra .bn-total { border-top: 1px solid #e1e9d8; padding-top: 6px; font-weight: 700; color: var(--green-dark); }
 @media (max-width: 680px) {
-  /* Brutto-Netto-Rechner: Eingaben untereinander — zwei Spalten sind auf
+  /* Brutto-Netto-Rechner: Eingaben untereinander - zwei Spalten sind auf
      dem Handy zu eng. */
   .bruttonetto-page .input-grid { grid-template-columns: 1fr; }
   .bruttonetto-page .example-card { flex-wrap: wrap; }
@@ -1125,13 +1125,13 @@ body.has-cookie-banner .back-to-top { display: none; }
 .answer-details .practice-answer { margin: 8px 0 0; }
 
 /* Stundenlohn-Rechner (2026-12-01): drei Modi (Monatsgehalt / Stundenlohn /
-   Jahresgehalt) im Modus-Raster — 3 Spalten auf dem Computer, 2 auf dem Handy. */
+   Jahresgehalt) im Modus-Raster - 3 Spalten auf dem Computer, 2 auf dem Handy. */
 .stundenlohn-page .mode-grid { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 680px) {
   /* Stundenlohn-Rechner: Modus-Raster auf dem Handy 2-spaltig (die 3-spaltige
      .stundenlohn-page-Regel oben würde sonst wegen der höheren Spezifität gewinnen). */
   .stundenlohn-page .mode-grid { grid-template-columns: 1fr 1fr; }
-  /* Stundenlohn-Rechner: Beispielkarten brechen auf dem Handy um — die Ergebniszeile
+  /* Stundenlohn-Rechner: Beispielkarten brechen auf dem Handy um - die Ergebniszeile
      geht auf eine eigene Zeile (gleiche Falle wie bei BMI und Tage). */
   .stundenlohn-page .example-card { flex-wrap: wrap; }
   .stundenlohn-page .example-card h3 { font-size: 16px; }

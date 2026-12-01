@@ -1,11 +1,11 @@
-// Kreditrechner — Monatsrate, Zinsen und Gesamtkosten für einen Ratenkredit.
+// Kreditrechner - Monatsrate, Zinsen und Gesamtkosten für einen Ratenkredit.
 // Der Rechner nimmt den EFFEKTIVEN Jahreszins und rechnet ihn in den
 // Monatszins um: Monatszins = (1 + Jahreszins)^(1/12) - 1 (PAngV-konform).
-// Den Jahreszins einfach durch 12 zu teilen, rechnet zu viel — bei
+// Den Jahreszins einfach durch 12 zu teilen, rechnet zu viel - bei
 // 10.000 €, 5,99 %, 48 Monate wären das 234,80 € statt 234,08 €.
 // Geprüft gegen talerbox.com (5 Fälle, alle Raten auf den Cent) und
 // verivox.de (10.000 €, 5 %, 48 Monate: 1.029,93 € Zinsen ≈ 1.030 €).
-// Das Ergebnis ist nur ein Richtwert — der Zins im Angebot zählt.
+// Das Ergebnis ist nur ein Richtwert - der Zins im Angebot zählt.
 
 const STORAGE_KEY = "massklar_kredit_v1";
 
@@ -194,16 +194,16 @@ tilgungToggle.addEventListener("click", function () {
 function compute(options) {
   const zins = parseDeutsch(zinsInput.value);
   if (zins === null || zins <= 0) {
-    if (options && options.announceError) markError(zinsInput, "Gib bitte den effektiven Jahreszins ein — z. B. 5,99. Er steht im Angebot der Bank.");
+    if (options && options.announceError) markError(zinsInput, "Gib bitte den effektiven Jahreszins ein - z. B. 5,99. Er steht im Angebot der Bank.");
     return;
   }
   if (zins > 30) {
-    if (options && options.announceError) markError(zinsInput, "Der Zins ist zu hoch für einen Ratenkredit — prüfe bitte deine Eingabe.");
+    if (options && options.announceError) markError(zinsInput, "Der Zins ist zu hoch für einen Ratenkredit - prüfe bitte deine Eingabe.");
     return;
   }
   const laufzeitRaw = parseDeutsch(laufzeitInput.value);
   if (laufzeitRaw === null || laufzeitRaw < 6 || laufzeitRaw > 120 || Math.floor(laufzeitRaw) !== laufzeitRaw) {
-    if (options && options.announceError) markError(laufzeitInput, "Gib bitte die Laufzeit in Monaten ein — zwischen 6 und 120 Monaten.");
+    if (options && options.announceError) markError(laufzeitInput, "Gib bitte die Laufzeit in Monaten ein - zwischen 6 und 120 Monaten.");
     return;
   }
   const laufzeit = laufzeitRaw;
@@ -213,20 +213,20 @@ function compute(options) {
   if (modus === "rate") {
     const betrag = parseDeutsch(betragInput.value);
     if (betrag === null || betrag <= 0) {
-      if (options && options.announceError) markError(betragInput, "Gib bitte deinen Kreditbetrag ein — z. B. 10.000.");
+      if (options && options.announceError) markError(betragInput, "Gib bitte deinen Kreditbetrag ein - z. B. 10.000.");
       return;
     }
     if (betrag > 10000000) {
-      if (options && options.announceError) markError(betragInput, "Der Betrag ist zu groß — prüfe bitte deine Eingabe.");
+      if (options && options.announceError) markError(betragInput, "Der Betrag ist zu groß - prüfe bitte deine Eingabe.");
       return;
     }
     const sonder = parseDeutsch(sonderInput.value);
     if (sonder === null || sonder < 0) {
-      if (options && options.announceError) markError(sonderInput, "Gib bitte die Sondertilgung im Jahr ein — oder 0 für keine.");
+      if (options && options.announceError) markError(sonderInput, "Gib bitte die Sondertilgung im Jahr ein - oder 0 für keine.");
       return;
     }
     if (sonder > betrag) {
-      if (options && options.announceError) markError(sonderInput, "Die Sondertilgung ist größer als der Kreditbetrag — prüfe bitte deine Eingabe.");
+      if (options && options.announceError) markError(sonderInput, "Die Sondertilgung ist größer als der Kreditbetrag - prüfe bitte deine Eingabe.");
       return;
     }
     clearError();
@@ -243,9 +243,9 @@ function compute(options) {
     ];
     let context = fmtInt.format(betrag) + " € Kredit, " + fmtPct2.format(zins) +
       " % effektiver Jahreszins, " + laufzeit + " Monate: " + euro(plan.rate, true) +
-      " im Monat — insgesamt " + euro(plan.gesamt, true) + ", davon " +
+      " im Monat - insgesamt " + euro(plan.gesamt, true) + ", davon " +
       euro(plan.gesamtZinsen, true) + " Zinsen.";
-    let also = "Das sind " + euro(plan.gesamtZinsen, true) + " Zinsen — " +
+    let also = "Das sind " + euro(plan.gesamtZinsen, true) + " Zinsen - " +
       fmtGeld.format(zinsAnteil) + " % vom Kreditbetrag.";
     if (sonder > 0 && plan.monate < laufzeit) {
       const gespart = ohne.gesamtZinsen - plan.gesamtZinsen;
@@ -253,7 +253,7 @@ function compute(options) {
         " % effektiver Jahreszins, " + laufzeit + " Monate: " + euro(plan.rate, true) +
         " im Monat. Mit " + euro(sonder, false) + " Sondertilgung im Jahr bist du nach " +
         plan.monate + " Monaten fertig und zahlst insgesamt " + euro(plan.gesamt, true) +
-        " — davon " + euro(plan.gesamtZinsen, true) + " Zinsen. Ohne Sondertilgung wären es " +
+        " - davon " + euro(plan.gesamtZinsen, true) + " Zinsen. Ohne Sondertilgung wären es " +
         euro(ohne.gesamt, true) + ", davon " + euro(ohne.gesamtZinsen, true) + " Zinsen.";
       also = "Mit Sondertilgung: " + plan.monate + " statt " + laufzeit + " Monate, " +
         euro(gespart, true) + " Zinsen gespart.";
@@ -273,16 +273,16 @@ function compute(options) {
   } else {
     const netto = parseDeutsch(nettoInput.value);
     if (netto === null || netto <= 0) {
-      if (options && options.announceError) markError(nettoInput, "Gib bitte dein Nettoeinkommen im Monat ein — z. B. 2.500.");
+      if (options && options.announceError) markError(nettoInput, "Gib bitte dein Nettoeinkommen im Monat ein - z. B. 2.500.");
       return;
     }
     const ausgaben = parseDeutsch(ausgabenInput.value);
     if (ausgaben === null || ausgaben < 0) {
-      if (options && options.announceError) markError(ausgabenInput, "Gib bitte deine festen Ausgaben im Monat ein — oder 0.");
+      if (options && options.announceError) markError(ausgabenInput, "Gib bitte deine festen Ausgaben im Monat ein - oder 0.");
       return;
     }
     if (ausgaben >= netto) {
-      if (options && options.announceError) markError(ausgabenInput, "Deine Ausgaben sind so hoch wie dein Netto oder höher — da bleibt nichts für eine Rate. Prüfe bitte deine Zahlen.");
+      if (options && options.announceError) markError(ausgabenInput, "Deine Ausgaben sind so hoch wie dein Netto oder höher - da bleibt nichts für eine Rate. Prüfe bitte deine Zahlen.");
       return;
     }
     clearError();
@@ -298,7 +298,7 @@ function compute(options) {
         " € Ausgaben = " + euro(frei, false) + " frei im Monat. Bei " +
         fmtPct2.format(zins) + " % und " + laufzeit + " Monaten sind das höchstens " +
         euro(max, true) + " Kredit.",
-      "Die Rate wären " + euro(frei, false) + " im Monat — lass dir einen Puffer: Nimm nicht dein ganzes freies Geld für die Rate.",
+      "Die Rate wären " + euro(frei, false) + " im Monat - lass dir einen Puffer: Nimm nicht dein ganzes freies Geld für die Rate.",
       [
         ["Frei im Monat", euro(frei, false)],
         ["Rate", euro(frei, false)],
@@ -341,7 +341,7 @@ function save() {
       sonder: sonderInput.value
     }));
   } catch (e) {
-    // Privater Modus o. ä. — der Rechner läuft auch ohne Speichern.
+    // Privater Modus o. ä. - der Rechner läuft auch ohne Speichern.
   }
 }
 
@@ -367,7 +367,7 @@ function restore() {
       fieldSonder.hidden = !isRate;
     }
   } catch (e) {
-    // Kaputte Daten ignorieren — Standardwerte bleiben.
+    // Kaputte Daten ignorieren - Standardwerte bleiben.
   }
 }
 
@@ -465,7 +465,7 @@ function copyText(text, button, doneLabel) {
 }
 
 copyButton.addEventListener("click", function () {
-  const text = resultValue.textContent + " — " + resultContext.textContent + " " +
+  const text = resultValue.textContent + " - " + resultContext.textContent + " " +
     resultAlso.textContent + " " + resultFormula.textContent;
   copyText(text, copyButton, "Kopiert ✓");
 });

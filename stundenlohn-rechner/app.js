@@ -1,8 +1,8 @@
-// Stundenlohn-Rechner — Stundenlohn aus Monats- oder Jahresgehalt,
+// Stundenlohn-Rechner - Stundenlohn aus Monats- oder Jahresgehalt,
 // Monatsgehalt aus dem Stundenlohn. Netto pro Stunde nach dem amtlichen
 // Programmablaufplan 2026 des Bundesfinanzministeriums (BMF PAP 2026).
 // Die Engine unten ist wortgleich mit brutto-netto-rechner/app.js
-// (PAP 2026, Stand: November 2026). PAP 2027 ist noch nicht veröffentlicht —
+// (PAP 2026, Stand: November 2026). PAP 2027 ist noch nicht veröffentlicht -
 // das Netto gilt deshalb nur für 2026. Der Mindestlohn 2027 (14,60 €) ist
 // dagegen schon beschlossen (Fünfte Mindestlohnanpassungsverordnung).
 
@@ -25,7 +25,7 @@ const P = {
   MIDI_G: 603, MIDI_MAX: 2000, MIDI_F: 0.6619
 };
 
-/* §32a EStG 2026 — Tarif, auf ganze Euro abgerundet. */
+/* §32a EStG 2026 - Tarif, auf ganze Euro abgerundet. */
 function tarif(x) {
   x = Math.floor(x);
   if (x <= P.GFB) return 0;
@@ -54,7 +54,7 @@ const UP56_W2 = up56(P.W2); // 10.448
 
 /* MST5-6: Lohnsteuer für Steuerklassen V und VI (§ 39b Abs. 2 Satz 7).
    Ohne die Kappung bei W1/W2 wäre die Steuer zu hoch (so rechnet
-   rechnerprofis.de — falsch). */
+   rechnerprofis.de - falsch). */
 function mst56(z) {
   if (z <= P.W1) return up56(z);
   if (z <= P.W2) return Math.min(up56(z), UP56_W1 + 0.42 * (z - P.W1));
@@ -110,7 +110,7 @@ function lohnsteuerJahr(jahresbrutto, stkl, kinder, kvz, sachsen, rvPflichtig) {
   return lohnsteuerVonZve(zve(jahresbrutto, stkl, kinder, kvz, sachsen, rvPflichtig), stkl);
 }
 
-/* Fiktive Lohnsteuer (mit Kinderfreibetrag) — nur die Grundlage für
+/* Fiktive Lohnsteuer (mit Kinderfreibetrag) - nur die Grundlage für
    Soli und Kirchensteuer. Die Lohnsteuer selbst senkt der
    Kinderfreibetrag nicht. */
 function lohnsteuerFiktivJahr(jahresbrutto, stkl, kinder, kvz, sachsen, rvPflichtig) {
@@ -177,7 +177,7 @@ function berechnen(state) {
   const fiktiv = lohnsteuerFiktivJahr(jahresbrutto, state.stkl, state.kinder, kvz, sachsen, state.rvPflichtig);
   const soli = round2(soliJahr(fiktiv, state.stkl) / 12);
   const ki = state.kirche ? round2(kirchensteuerJahr(fiktiv, state.bundesland) / 12) : 0;
-  const isMidijob = monat < P.MIDI_MAX; // Gleitzone bis 2.000 € — bei
+  const isMidijob = monat < P.MIDI_MAX; // Gleitzone bis 2.000 € - bei
   // genau 2.000 € gilt schon der normale Beitrag (so rechnen die
   // Vergleichsrechner: 2.000 € StKl I = 1.476,83 € netto, nicht 1.482,83 €).
   const sv = isMidijob
@@ -290,9 +290,9 @@ const EXAMPLES = {
 };
 
 const MODUS_LABELS = {
-  monat: { label: "Monatsgehalt brutto", hint: "Dein Brutto im Monat — so wie es auf deinem Arbeitsvertrag oder deiner Lohnabrechnung steht." },
-  stunde: { label: "Stundenlohn brutto", hint: "Dein Brutto pro Stunde — so wie es im Arbeitsvertrag oder in der Stellenanzeige steht." },
-  jahr: { label: "Jahresgehalt brutto", hint: "Dein Brutto im Jahr — ohne Weihnachts- und Urlaubsgeld. Der Rechner teilt es durch 12." }
+  monat: { label: "Monatsgehalt brutto", hint: "Dein Brutto im Monat - so wie es auf deinem Arbeitsvertrag oder deiner Lohnabrechnung steht." },
+  stunde: { label: "Stundenlohn brutto", hint: "Dein Brutto pro Stunde - so wie es im Arbeitsvertrag oder in der Stellenanzeige steht." },
+  jahr: { label: "Jahresgehalt brutto", hint: "Dein Brutto im Jahr - ohne Weihnachts- und Urlaubsgeld. Der Rechner teilt es durch 12." }
 };
 
 const fmtGeld = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 });
@@ -318,7 +318,7 @@ function parseDeutsch(text) {
 
 function readState() {
   // find() kann undefined liefern, wenn (z. B. nach einem alten Fehler)
-  // kein Button gedrückt ist — dann auf die Standards fallen, statt zu
+  // kein Button gedrückt ist - dann auf die Standards fallen, statt zu
   // werfen und den ganzen Rechner lahmzulegen.
   const modusBtn = modusButtons.find(b => b.getAttribute("aria-pressed") === "true");
   const modus = modusBtn ? modusBtn.dataset.modus : "monat";
@@ -393,27 +393,27 @@ function render() {
   }
   let mlText;
   if (r.ml2026 === "drunter") {
-    mlText = "Das liegt unter dem Mindestlohn 2026 von 13,90 € pro Stunde — und damit auch unter den 14,60 € ab 2027.";
+    mlText = "Das liegt unter dem Mindestlohn 2026 von 13,90 € pro Stunde - und damit auch unter den 14,60 € ab 2027.";
   } else if (r.ml2026 === "genau") {
-    mlText = "Das ist genau der Mindestlohn 2026 von 13,90 € pro Stunde — ab 1. Januar 2027 sind es 14,60 €.";
+    mlText = "Das ist genau der Mindestlohn 2026 von 13,90 € pro Stunde - ab 1. Januar 2027 sind es 14,60 €.";
   } else if (r.ml2027 === "drunter") {
     mlText = "Das liegt über dem Mindestlohn 2026 von 13,90 €, aber unter dem Mindestlohn ab 2027 von 14,60 € pro Stunde.";
   } else if (r.ml2027 === "genau") {
     mlText = "Das ist genau der Mindestlohn ab 2027 von 14,60 € pro Stunde.";
   } else {
-    mlText = "Das liegt über dem Mindestlohn — 13,90 € im Jahr 2026 und 14,60 € ab 2027.";
+    mlText = "Das liegt über dem Mindestlohn - 13,90 € im Jahr 2026 und 14,60 € ab 2027.";
   }
   if (r.isMinijob) {
-    resultContext.textContent = euro(r.monatsbrutto) + " brutto im Monat: Minijob — keine Abgaben für dich, dein Brutto ist dein Netto. " + mlText;
+    resultContext.textContent = euro(r.monatsbrutto) + " brutto im Monat: Minijob - keine Abgaben für dich, dein Brutto ist dein Netto. " + mlText;
   } else if (r.isMidijob) {
-    resultContext.textContent = euro(r.monatsbrutto) + " brutto, Steuerklasse " + s.stkl + ", " + kinderText + ", " + kircheText + ": Midijob — weniger Sozialabgaben. " + mlText;
+    resultContext.textContent = euro(r.monatsbrutto) + " brutto, Steuerklasse " + s.stkl + ", " + kinderText + ", " + kircheText + ": Midijob - weniger Sozialabgaben. " + mlText;
   } else {
     resultContext.textContent = euro(r.monatsbrutto) + " brutto, Steuerklasse " + s.stkl + ", " + kinderText + ", " + kircheText + ": " + euro(r.nettoStunde, true) + " netto pro Stunde. " + mlText;
   }
   if (s.modus === "stunde") {
-    resultAlso.textContent = "Das sind " + euro(r.stundenlohnBrutto, true) + " brutto pro Stunde und " + euro(r.jahresbrutto) + " im Jahr — bei " + fmtStunden(r.monatsstunden) + " Arbeitsstunden im Monat.";
+    resultAlso.textContent = "Das sind " + euro(r.stundenlohnBrutto, true) + " brutto pro Stunde und " + euro(r.jahresbrutto) + " im Jahr - bei " + fmtStunden(r.monatsstunden) + " Arbeitsstunden im Monat.";
   } else {
-    resultAlso.textContent = "Das sind " + euro(r.monatsbrutto) + " brutto im Monat und " + euro(r.jahresbrutto) + " im Jahr — bei " + fmtStunden(r.monatsstunden) + " Arbeitsstunden im Monat.";
+    resultAlso.textContent = "Das sind " + euro(r.monatsbrutto) + " brutto im Monat und " + euro(r.jahresbrutto) + " im Jahr - bei " + fmtStunden(r.monatsstunden) + " Arbeitsstunden im Monat.";
   }
   let extra = "";
   extra += extraRow("Stundenlohn brutto", euro(r.stundenlohnBrutto, true));
@@ -448,7 +448,7 @@ function save() {
       stkl: s.stkl, bundesland: s.bundesland, kinder: String(s.kinder),
       kvz: kvzInput.value, kirche: s.kirche ? "ja" : "nein", rv: s.rvPflichtig ? "ja" : "nein"
     }));
-  } catch (e) { /* Speicher voll oder blockiert — der Rechner läuft trotzdem. */ }
+  } catch (e) { /* Speicher voll oder blockiert - der Rechner läuft trotzdem. */ }
 }
 
 function load() {
@@ -500,7 +500,7 @@ function setModus(neu) {
   render();
 }
 
-/* Stundenlohn-Tabelle: Monatsbrutto × Wochenstunden — die Zellen rechnet
+/* Stundenlohn-Tabelle: Monatsbrutto × Wochenstunden - die Zellen rechnet
    der Rechner selbst, damit Tabelle und Rechner immer übereinstimmen. */
 function buildStundenlohnTabelle() {
   const bruttoRows = [2000, 2500, 3000, 3500, 4000, 5000];
@@ -516,7 +516,7 @@ function buildStundenlohnTabelle() {
   tabelleTbody.querySelectorAll(".sl-cell").forEach(td => {
     td.addEventListener("click", () => {
       // readState() liefert kirche/rv als booleans, applyState() will
-      // "ja"/"nein" — hier sauber umwandeln, sonst geht kein RV-Button
+      // "ja"/"nein" - hier sauber umwandeln, sonst geht kein RV-Button
       // mehr auf "gedrückt" und readState() wirft danach.
       const s = readState();
       applyState({
@@ -534,7 +534,7 @@ function buildStundenlohnTabelle() {
 }
 
 /* Mindestlohn-Tabelle: Was bei den üblichen Wochenstunden mindestens im
-   Monat ankommen muss — 2026 und 2027. Auch diese Werte rechnet der
+   Monat ankommen muss - 2026 und 2027. Auch diese Werte rechnet der
    Rechner selbst (Stundenlohn × Wochenstunden × 13 ÷ 3). */
 function buildMindestlohnTabelle() {
   const rows = [10, 15, 20, 25, 30, 35, 38.5, 40];
@@ -605,7 +605,7 @@ function fallbackCopy(text, done) {
 
 resetButton.addEventListener("click", () => {
   applyState(DEFAULTS);
-  render(); // speichert die Standardwerte — erst danach löschen
+  render(); // speichert die Standardwerte - erst danach löschen
   try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* egal */ }
 });
 

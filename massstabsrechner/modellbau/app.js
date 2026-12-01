@@ -1,4 +1,4 @@
-// maßklar. Modellbau-Maßstabsrechner — same patterns as the main scale
+// maßklar. Modellbau-Maßstabsrechner - same patterns as the main scale
 // calculator (app.js): live auto-calc, friendly field states, example
 // autofill, saved inputs. Vanilla JS only. No framework, no tracking.
 const unitInMeters = { mm: 0.001, cm: 0.01, m: 1, km: 1000 };
@@ -32,7 +32,7 @@ function format(value) { return formatNumber.format(value); }
 function formatLength(meters, preferredUnit) {
   return `${format(meters / unitInMeters[preferredUnit])} ${preferredUnit}`;
 }
-// Model lengths are measured to a tenth of a millimetre at most —
+// Model lengths are measured to a tenth of a millimetre at most -
 // "17,241379 cm" helps nobody. Round the display: 1 decimal for mm/cm,
 // 2 for m, 3 for km. The math underneath stays exact.
 const formatModelNumber = {
@@ -132,7 +132,7 @@ function saveState() {
       real: realInput.value, realUnit: realUnit.value,
       scale: scaleInput.value,
     }));
-  } catch { /* private mode — the calculator still works, it just forgets */ }
+  } catch { /* private mode - the calculator still works, it just forgets */ }
 }
 function loadState() {
   try {
@@ -297,7 +297,7 @@ document.querySelectorAll(".scale-row").forEach((row) => {
     document.querySelector("#rechner").scrollIntoView({ behavior: "smooth" });
   });
 });
-// Ship speed: Froude's law — model speed = real speed ÷ √scale.
+// Ship speed: Froude's law - model speed = real speed ÷ √scale.
 const shipSpeed = document.querySelector("#ship-speed");
 const shipScale = document.querySelector("#ship-scale");
 const shipError = document.querySelector("#ship-error");
@@ -380,7 +380,7 @@ compareScales();
 document.querySelector("#reset-button").addEventListener("click", resetCalculator);
 copyButton.addEventListener("click", async (event) => {
   try {
-    await navigator.clipboard.writeText(`${resultValue.textContent} — ${resultContext.textContent}`);
+    await navigator.clipboard.writeText(`${resultValue.textContent} - ${resultContext.textContent}`);
     // Fill-then-confirm: button fills green, then restores.
     copyButton.classList.add("copied");
     copyButton.textContent = "Kopiert ✓";

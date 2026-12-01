@@ -1,6 +1,6 @@
-// Indexmiete-Rechner — neue Nettokaltmiete aus dem Verbraucherpreisindex.
+// Indexmiete-Rechner - neue Nettokaltmiete aus dem Verbraucherpreisindex.
 // Neue Miete = alte Miete × neuer Index ÷ alter Index. Die Miete wird auf
-// den Cent gerundet — die Erhöhung im Jahr ist 12 × die gerundete
+// den Cent gerundet - die Erhöhung im Jahr ist 12 × die gerundete
 // Monatserhöhung, so wie sie wirklich gezahlt wird.
 
 const STORAGE_KEY = "massklar_indexmiete_v1";
@@ -91,7 +91,7 @@ function parseDateInput(value) {
   return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0);
 }
 
-/* Monate dazu — klemmt auf den letzten Tag des Zielmonats (29.02. + 12
+/* Monate dazu - klemmt auf den letzten Tag des Zielmonats (29.02. + 12
    Monate wird der 28.02., nicht der 01.03.). */
 function addMonths(date, n) {
   var d = new Date(date.getTime());
@@ -176,17 +176,17 @@ function compute(options) {
   var announceError = options && options.announceError;
   var miete = parseGerman(mieteInput.value);
   if (!miete || miete.error || miete <= 0) {
-    if (announceError) markError(mieteInput, "Gib bitte die Nettokaltmiete als Zahl ein — z. B. 800 oder 1.200,50.");
+    if (announceError) markError(mieteInput, "Gib bitte die Nettokaltmiete als Zahl ein - z. B. 800 oder 1.200,50.");
     return;
   }
   var alt = indexWert(altSelect, altWertInput);
   if (alt.error) {
-    if (announceError) markError(alt.input, "Gib bitte einen Index über 0 ein — z. B. 122,6.");
+    if (announceError) markError(alt.input, "Gib bitte einen Index über 0 ein - z. B. 122,6.");
     return;
   }
   var neu = indexWert(neuSelect, neuWertInput);
   if (neu.error) {
-    if (announceError) markError(neu.input, "Gib bitte einen Index über 0 ein — z. B. 126,5.");
+    if (announceError) markError(neu.input, "Gib bitte einen Index über 0 ein - z. B. 126,5.");
     return;
   }
   var altIdx = alt.value;
@@ -202,14 +202,14 @@ function compute(options) {
   var context;
   if (deltaM > 0) {
     context = "Von " + fmtMoney.format(miete) + " € auf " + fmtMoney.format(neuMiete) +
-      " €: Die Miete steigt um " + fmtMoney.format(deltaM) + " € im Monat — das sind " +
+      " €: Die Miete steigt um " + fmtMoney.format(deltaM) + " € im Monat - das sind " +
       fmtMoney.format(deltaY) + " € im Jahr.";
   } else if (deltaM < 0) {
     context = "Von " + fmtMoney.format(miete) + " € auf " + fmtMoney.format(neuMiete) +
-      " €: Die Miete sinkt um " + fmtMoney.format(-deltaM) + " € im Monat — das sind " +
+      " €: Die Miete sinkt um " + fmtMoney.format(-deltaM) + " € im Monat - das sind " +
       fmtMoney.format(-deltaY) + " € im Jahr. Als Mieter kannst du die Senkung verlangen.";
   } else {
-    context = "Die Miete bleibt gleich: Der Index ist unverändert — " +
+    context = "Die Miete bleibt gleich: Der Index ist unverändert - " +
       fmtMoney.format(miete) + " € bleiben " + fmtMoney.format(miete) + " €.";
   }
 
@@ -227,7 +227,7 @@ function compute(options) {
     if (zugang) {
       if (zugang < sperrEnde) {
         extra.push("Achtung: Die Erklärung kam am " + fmtDate.format(zugang) +
-          " an — aber die Miete muss bis zum " + fmtDate.format(sperrEnde) +
+          " an - aber die Miete muss bis zum " + fmtDate.format(sperrEnde) +
           " unverändert bleiben. Schick die Erklärung erst danach neu.");
       } else {
         extra.push("Sperrjahr eingehalten: Die Miete gilt seit " + fmtDate.format(seit) +
@@ -237,16 +237,16 @@ function compute(options) {
       }
     } else if (sperrEnde > heute) {
       extra.push("Sperrjahr: Die Miete darf erst ab " + fmtDate.format(sperrEnde) +
-        " erhöht werden — sie gilt erst seit " + fmtDate.format(seit) + ".");
+        " erhöht werden - sie gilt erst seit " + fmtDate.format(seit) + ".");
     } else {
       extra.push("Das Sperrjahr ist um (Miete gilt seit " + fmtDate.format(seit) +
-        ") — die Erhöhung kann erklärt werden.");
+        ") - die Erhöhung kann erklärt werden.");
     }
   } else if (zugang) {
     extra.push("Wirksam ab " + fmtDate.format(wirksamAb(zugang)) +
       ": Beginn des übernächsten Monats nach Zugang (" + fmtDate.format(zugang) + ").");
   } else {
-    extra.push("Trag oben ein, seit wann die Miete gilt und wann die Erklärung ankam — dann prüft der Rechner Frist und Wirksamkeit.");
+    extra.push("Trag oben ein, seit wann die Miete gilt und wann die Erklärung ankam - dann prüft der Rechner Frist und Wirksamkeit.");
   }
 
   clearError();
@@ -269,7 +269,7 @@ function save() {
       neuWert: neuWertInput.value, seit: seitInput.value, zugang: zugangInput.value
     }));
   } catch (e) {
-    // Privater Modus o. ä. — der Rechner läuft auch ohne Speichern.
+    // Privater Modus o. ä. - der Rechner läuft auch ohne Speichern.
   }
 }
 
@@ -290,7 +290,7 @@ function restore() {
     if (typeof saved.seit === "string") seitInput.value = saved.seit;
     if (typeof saved.zugang === "string") zugangInput.value = saved.zugang;
   } catch (e) {
-    // Kaputte Daten ignorieren — Standardwerte bleiben.
+    // Kaputte Daten ignorieren - Standardwerte bleiben.
   }
 }
 
@@ -418,7 +418,7 @@ function copyText(text, button, doneLabel) {
 }
 
 copyButton.addEventListener("click", function () {
-  var text = resultValue.textContent + " — " + resultContext.textContent + " " +
+  var text = resultValue.textContent + " - " + resultContext.textContent + " " +
     resultAlso.textContent + " " + resultFormula.textContent;
   copyText(text, copyButton, "Kopiert ✓");
 });

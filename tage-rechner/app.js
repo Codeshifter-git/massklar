@@ -1,4 +1,4 @@
-// Tage-Rechner — Tage zwischen zwei Daten, Datum plus Tage, Tage bis ...
+// Tage-Rechner - Tage zwischen zwei Daten, Datum plus Tage, Tage bis ...
 // Zählregel: "Tage dazwischen" = Enddatum minus Startdatum (Enddatum zählt
 // nicht mit). "Mit beiden Tagen" = ein Tag mehr. Arbeitstage = Mo–Fr,
 // Feiertage nur, wenn der Nutzer sie einträgt (oder per Knopfdruck die
@@ -41,7 +41,7 @@ const DEFAULTS = {
   target: "2026-12-24"
 };
 
-// Die 9 Feiertage, die es in ganz Deutschland gibt — 2026 und 2027.
+// Die 9 Feiertage, die es in ganz Deutschland gibt - 2026 und 2027.
 // Regionale Feiertage je nach Bundesland kommen dazu (Nutzer trägt sie ein).
 const HOLIDAYS = {
   "2026-01-01": "Neujahr", "2026-04-03": "Karfreitag", "2026-04-06": "Ostermontag",
@@ -98,7 +98,7 @@ function addMonthsClamped(d, m) {
   return new Date(y, mo, Math.min(d.getDate(), last));
 }
 
-/* Ganze Jahre, Monate und Tage zwischen zwei Daten — so, dass
+/* Ganze Jahre, Monate und Tage zwischen zwei Daten - so, dass
    Start + Jahre + Monate + Tage wieder genau das Enddatum ergibt.
    (31.01. → 01.03. ist 0 Jahre, 1 Monat, 1 Tag.) */
 function calendarDiff(a, b) {
@@ -150,8 +150,8 @@ function parseHolidays(text) {
   return { set: set, count: count };
 }
 
-/* Arbeitstage (Mo–Fr) im Zeitraum — Feiertage aus dem Set abgezogen.
-   Von "von" (inklusive) bis "bis" — exklusiv, außer "inclusive" ist gesetzt. */
+/* Arbeitstage (Mo–Fr) im Zeitraum - Feiertage aus dem Set abgezogen.
+   Von "von" (inklusive) bis "bis" - exklusiv, außer "inclusive" ist gesetzt. */
 function countWorkdays(from, to, inclusive, holidaySet) {
   const end = inclusive ? addDays(to, 1) : to;
   let n = 0;
@@ -202,11 +202,11 @@ function computeZwischen(options) {
   const start = parseDate(startInput.value);
   const end = parseDate(endInput.value);
   if (!start) {
-    if (announceError) markError(startInput, "Gib bitte ein Startdatum ein — tippe es ein oder nimm den Kalender.");
+    if (announceError) markError(startInput, "Gib bitte ein Startdatum ein - tippe es ein oder nimm den Kalender.");
     return;
   }
   if (!end) {
-    if (announceError) markError(endInput, "Gib bitte ein Enddatum ein — tippe es ein oder nimm den Kalender.");
+    if (announceError) markError(endInput, "Gib bitte ein Enddatum ein - tippe es ein oder nimm den Kalender.");
     return;
   }
   clearError();
@@ -236,11 +236,11 @@ function computeZwischen(options) {
     let context;
     if (reversed) {
       context = "Das Enddatum (" + fmtShort(end) + ") liegt vor dem Startdatum (" + fmtShort(start) +
-        ") — vom " + fmtShort(a) + " bis zum " + fmtShort(b) + " sind es " +
+        ") - vom " + fmtShort(a) + " bis zum " + fmtShort(b) + " sind es " +
         wd.workdays + " Arbeitstage (Mo–Fr).";
     } else {
       context = "Vom " + fmtShort(a) + " bis zum " + fmtShort(b) + " sind es " +
-        wd.workdays + " Arbeitstage (Mo–Fr)" + (inclusive ? " — das Enddatum ist mitgezählt." : ".");
+        wd.workdays + " Arbeitstage (Mo–Fr)" + (inclusive ? " - das Enddatum ist mitgezählt." : ".");
     }
     showResult(
       value,
@@ -266,13 +266,13 @@ function computeZwischen(options) {
     context = "Das Enddatum (" + fmtShort(end) + ") liegt " + plural(days, "Tag", "Tage") +
       " vor dem Startdatum (" + fmtShort(start) + ").";
   } else if (days === 0) {
-    context = "Start und Ende sind derselbe Tag — 0 Tage dazwischen, 1 Tag mit beiden Tagen.";
+    context = "Start und Ende sind derselbe Tag - 0 Tage dazwischen, 1 Tag mit beiden Tagen.";
   } else if (inclusive) {
     context = "Vom " + fmtShort(a) + " bis zum " + fmtShort(b) + " sind es " + total +
-      " Tage — das Enddatum ist mitgezählt (" + days + " Tage dazwischen).";
+      " Tage - das Enddatum ist mitgezählt (" + days + " Tage dazwischen).";
   } else {
     context = "Vom " + fmtShort(a) + " bis zum " + fmtShort(b) + " sind es " + days +
-      " Tage — " + (days + 1) + " Tage, wenn du beide Tage mitzählst.";
+      " Tage - " + (days + 1) + " Tage, wenn du beide Tage mitzählst.";
   }
   showResult(
     sign + plural(total, "Tag", "Tage"),
@@ -291,17 +291,17 @@ function computePlus(options) {
   const announceError = options && options.announceError;
   const start = parseDate(plusStartInput.value);
   if (!start) {
-    if (announceError) markError(plusStartInput, "Gib bitte ein Startdatum ein — tippe es ein oder nimm den Kalender.");
+    if (announceError) markError(plusStartInput, "Gib bitte ein Startdatum ein - tippe es ein oder nimm den Kalender.");
     return;
   }
   const raw = plusDaysInput.value.trim().replace(/\s/g, "").replace(",", ".");
   const days = Number(raw);
   if (raw === "" || Number.isNaN(days) || !Number.isInteger(days)) {
-    if (announceError) markError(plusDaysInput, "Gib bitte ganze Tage ein — z. B. 90 oder −14.");
+    if (announceError) markError(plusDaysInput, "Gib bitte ganze Tage ein - z. B. 90 oder −14.");
     return;
   }
   if (Math.abs(days) > 36500) {
-    if (announceError) markError(plusDaysInput, "Bis zu 100 Jahre sind möglich — bitte weniger Tage eingeben.");
+    if (announceError) markError(plusDaysInput, "Bis zu 100 Jahre sind möglich - bitte weniger Tage eingeben.");
     return;
   }
   clearError();
@@ -332,7 +332,7 @@ function computeBis(options) {
   const announceError = options && options.announceError;
   const target = parseDate(targetInput.value);
   if (!target) {
-    if (announceError) markError(targetInput, "Gib bitte ein Zieldatum ein — tippe es ein oder nimm den Kalender.");
+    if (announceError) markError(targetInput, "Gib bitte ein Zieldatum ein - tippe es ein oder nimm den Kalender.");
     return;
   }
   clearError();
@@ -352,7 +352,7 @@ function computeBis(options) {
   if (diff === 0) {
     showResult(
       "Heute!",
-      "Das Zieldatum ist heute — 0 Tage bis zum " + fmtShort(target) + ".",
+      "Das Zieldatum ist heute - 0 Tage bis zum " + fmtShort(target) + ".",
       weekdayCap + ", " + fmtLong.format(target),
       extra,
       fmtShort(target) + " − heute = 0 Tage"
@@ -418,7 +418,7 @@ function save() {
       target: targetInput.value
     }));
   } catch (e) {
-    // Privater Modus o. ä. — der Rechner läuft auch ohne Speichern.
+    // Privater Modus o. ä. - der Rechner läuft auch ohne Speichern.
   }
 }
 
@@ -446,7 +446,7 @@ function restore() {
       calcButton.textContent = CALC_BUTTON_TEXT[mode];
     }
   } catch (e) {
-    // Kaputte Daten ignorieren — Standardwerte bleiben.
+    // Kaputte Daten ignorieren - Standardwerte bleiben.
   }
 }
 
@@ -455,7 +455,7 @@ function updateHolidayBox() {
   if (workdaysInput.checked) {
     const parsed = parseHolidays(holidaysInput.value);
     holidayCount.textContent = parsed.count > 0
-      ? parsed.count + " Feiertage eingetragen — sie werden bei den Arbeitstagen abgezogen."
+      ? parsed.count + " Feiertage eingetragen - sie werden bei den Arbeitstagen abgezogen."
       : "Feiertage werden nur bei „Nur Arbeitstage“ abgezogen.";
   }
 }
@@ -587,7 +587,7 @@ document.querySelectorAll(".span-row").forEach(function (row) {
 });
 
 copyButton.addEventListener("click", function () {
-  const text = resultValue.textContent + " — " + resultContext.textContent + " " +
+  const text = resultValue.textContent + " - " + resultContext.textContent + " " +
     resultAlso.textContent + " " + resultFormula.textContent;
   function done() {
     copyButton.textContent = "Kopiert ✓";

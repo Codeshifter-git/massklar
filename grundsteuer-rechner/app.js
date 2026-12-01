@@ -1,10 +1,10 @@
-// Grundsteuer-Rechner — Jahressteuer im Bundesmodell:
+// Grundsteuer-Rechner - Jahressteuer im Bundesmodell:
 // Grundsteuer = Grundsteuerwert × Messzahl × Hebesatz.
 // Messzahlen nach §§ 14, 15 GrStG (seit 1. Januar 2025):
 // Wohngrundstücke 0,31 Promille, unbebaute und andere bebaute
 // Grundstücke 0,34 Promille, Betriebe der Land- und Forstwirtschaft
 // (Grundsteuer A) 0,55 Promille. Der Hebesatz kommt von der Gemeinde.
-// Das Ergebnis ist nur ein Richtwert — der Bescheid zählt.
+// Das Ergebnis ist nur ein Richtwert - der Bescheid zählt.
 
 const STORAGE_KEY = "massklar_grund_v1";
 
@@ -118,20 +118,20 @@ function renderHebesatzTabelle(messbetrag, hebesatz) {
 function compute(options) {
   const wert = parseDeutsch(wertInput.value);
   if (wert === null || wert <= 0) {
-    if (options && options.announceError) markError(wertInput, "Gib bitte deinen Grundsteuerwert ein — z. B. 250.000. Er steht auf dem Bescheid über den Grundsteuerwert.");
+    if (options && options.announceError) markError(wertInput, "Gib bitte deinen Grundsteuerwert ein - z. B. 250.000. Er steht auf dem Bescheid über den Grundsteuerwert.");
     return;
   }
   if (wert > 100000000) {
-    if (options && options.announceError) markError(wertInput, "Der Wert ist zu groß — prüfe bitte deine Eingabe.");
+    if (options && options.announceError) markError(wertInput, "Der Wert ist zu groß - prüfe bitte deine Eingabe.");
     return;
   }
   const hebesatz = parseDeutsch(hebesatzInput.value);
   if (hebesatz === null || hebesatz <= 0) {
-    if (options && options.announceError) markError(hebesatzInput, "Gib bitte den Hebesatz deiner Gemeinde ein — z. B. 400.");
+    if (options && options.announceError) markError(hebesatzInput, "Gib bitte den Hebesatz deiner Gemeinde ein - z. B. 400.");
     return;
   }
   if (hebesatz > 2000) {
-    if (options && options.announceError) markError(hebesatzInput, "Der Hebesatz ist zu groß — prüfe bitte deine Eingabe.");
+    if (options && options.announceError) markError(hebesatzInput, "Der Hebesatz ist zu groß - prüfe bitte deine Eingabe.");
     return;
   }
   clearError();
@@ -145,7 +145,7 @@ function compute(options) {
     ART[art].label + ", " + fmtInt.format(wert) + " € Grundsteuerwert, " +
       fmtGeld.format(hebesatz) + " % Hebesatz: " + euro(messbetrag, true) +
       " Messbetrag mal " + fmtGeld.format(hebesatz) +
-      " % — das sind " + euro(jahr, false) + " Grundsteuer im Jahr.",
+      " % - das sind " + euro(jahr, false) + " Grundsteuer im Jahr.",
     "Das sind " + euro(monat, true) + " im Monat.",
     [
       "<span>Messbetrag</span><span>" + euro(messbetrag, true) + "</span>",
@@ -177,7 +177,7 @@ function save() {
       hebesatz: hebesatzInput.value
     }));
   } catch (e) {
-    // Privater Modus o. ä. — der Rechner läuft auch ohne Speichern.
+    // Privater Modus o. ä. - der Rechner läuft auch ohne Speichern.
   }
 }
 
@@ -195,7 +195,7 @@ function restore() {
       });
     }
   } catch (e) {
-    // Kaputte Daten ignorieren — Standardwerte bleiben.
+    // Kaputte Daten ignorieren - Standardwerte bleiben.
   }
 }
 
@@ -279,7 +279,7 @@ function copyText(text, button, doneLabel) {
 }
 
 copyButton.addEventListener("click", function () {
-  const text = resultValue.textContent + " — " + resultContext.textContent + " " +
+  const text = resultValue.textContent + " - " + resultContext.textContent + " " +
     resultAlso.textContent + " " + resultFormula.textContent;
   copyText(text, copyButton, "Kopiert ✓");
 });

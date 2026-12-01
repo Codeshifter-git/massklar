@@ -122,16 +122,16 @@
     var p, b, t, g, w, a, n, r, v, diff, pct, factor, pp, rel;
     if (mode === 'wert') {
       p = read('wert', 'pct'); b = read('wert', 'base');
-      if (isNaN(p)) return markError('wert-pct', 'Bitte gib den Prozentsatz als Zahl ein — zum Beispiel 20.');
-      if (isNaN(b)) return markError('wert-base', 'Bitte gib den Grundwert als Zahl ein — zum Beispiel 250.');
+      if (isNaN(p)) return markError('wert-pct', 'Bitte gib den Prozentsatz als Zahl ein - zum Beispiel 20.');
+      if (isNaN(b)) return markError('wert-base', 'Bitte gib den Grundwert als Zahl ein - zum Beispiel 250.');
       v = b * p / 100;
       return show(fmt(v), fmt(p) + ' % von ' + fmt(b) + ' sind ' + fmt(v) + '.',
         fmt(b) + ' × ' + fmt(p) + ' ÷ 100 = ' + fmt(v));
     }
     if (mode === 'satz') {
       t = read('satz', 'teil'); g = read('satz', 'ganz');
-      if (isNaN(t)) return markError('satz-teil', 'Bitte gib den Teilwert als Zahl ein — zum Beispiel 34.');
-      if (isNaN(g)) return markError('satz-ganz', 'Bitte gib den Grundwert als Zahl ein — zum Beispiel 40.');
+      if (isNaN(t)) return markError('satz-teil', 'Bitte gib den Teilwert als Zahl ein - zum Beispiel 34.');
+      if (isNaN(g)) return markError('satz-ganz', 'Bitte gib den Grundwert als Zahl ein - zum Beispiel 40.');
       if (g === 0) return markError('satz-ganz', 'Der Grundwert darf nicht 0 sein.');
       pct = t / g * 100;
       return show(fmt(pct) + ' %', fmt(t) + ' von ' + fmt(g) + ' sind ' + fmt(pct) + ' %.',
@@ -139,8 +139,8 @@
     }
     if (mode === 'grund') {
       w = read('grund', 'wert'); p = read('grund', 'satz');
-      if (isNaN(w)) return markError('grund-wert', 'Bitte gib den Prozentwert als Zahl ein — zum Beispiel 30.');
-      if (isNaN(p)) return markError('grund-satz', 'Bitte gib den Prozentsatz als Zahl ein — zum Beispiel 15.');
+      if (isNaN(w)) return markError('grund-wert', 'Bitte gib den Prozentwert als Zahl ein - zum Beispiel 30.');
+      if (isNaN(p)) return markError('grund-satz', 'Bitte gib den Prozentsatz als Zahl ein - zum Beispiel 15.');
       if (p === 0) return markError('grund-satz', 'Der Prozentsatz darf nicht 0 sein.');
       v = w / p * 100;
       return show(fmt(v), fmt(w) + ' sind ' + fmt(p) + ' % von ' + fmt(v) + '.',
@@ -148,8 +148,8 @@
     }
     if (mode === 'aenderung') {
       a = read('aenderung', 'alt'); p = read('aenderung', 'pct');
-      if (isNaN(a)) return markError('aend-alt', 'Bitte gib den alten Wert als Zahl ein — zum Beispiel 3.200.');
-      if (isNaN(p)) return markError('aend-pct', 'Bitte gib die Veränderung als Zahl ein — zum Beispiel 5.');
+      if (isNaN(a)) return markError('aend-alt', 'Bitte gib den alten Wert als Zahl ein - zum Beispiel 3.200.');
+      if (isNaN(p)) return markError('aend-pct', 'Bitte gib die Veränderung als Zahl ein - zum Beispiel 5.');
       var dir = $('aend-dir').value;
       factor = dir === 'minus' ? 1 - p / 100 : 1 + p / 100;
       v = a * factor;
@@ -159,8 +159,8 @@
     }
     if (mode === 'vergleich') {
       a = read('vergleich', 'alt'); n = read('vergleich', 'neu');
-      if (isNaN(a)) return markError('vergl-alt', 'Bitte gib den alten Wert als Zahl ein — zum Beispiel 3.200.');
-      if (isNaN(n)) return markError('vergl-neu', 'Bitte gib den neuen Wert als Zahl ein — zum Beispiel 3.360.');
+      if (isNaN(a)) return markError('vergl-alt', 'Bitte gib den alten Wert als Zahl ein - zum Beispiel 3.200.');
+      if (isNaN(n)) return markError('vergl-neu', 'Bitte gib den neuen Wert als Zahl ein - zum Beispiel 3.360.');
       if (a === 0) return markError('vergl-alt', 'Der alte Wert darf nicht 0 sein.');
       diff = n - a;
       pct = diff / a * 100;
@@ -173,8 +173,8 @@
     }
     if (mode === 'rabatt') {
       p = read('rabatt', 'preis'); r = read('rabatt', 'pct');
-      if (isNaN(p)) return markError('rabatt-preis', 'Bitte gib den alten Preis als Zahl ein — zum Beispiel 79,99.');
-      if (isNaN(r)) return markError('rabatt-pct', 'Bitte gib den Rabatt als Zahl ein — zum Beispiel 20.');
+      if (isNaN(p)) return markError('rabatt-preis', 'Bitte gib den alten Preis als Zahl ein - zum Beispiel 79,99.');
+      if (isNaN(r)) return markError('rabatt-pct', 'Bitte gib den Rabatt als Zahl ein - zum Beispiel 20.');
       if (r < 0 || r > 100) return markError('rabatt-pct', 'Der Rabatt liegt zwischen 0 % und 100 %.');
       v = p * (1 - r / 100);
       return show(fmtMoney(v), fmtMoney(p) + ' minus ' + fmt(r) + ' % = ' + fmtMoney(v) + '.',
@@ -183,25 +183,25 @@
     }
     if (mode === 'vorrabatt') {
       n = read('vorrabatt', 'nach'); p = read('vorrabatt', 'pct');
-      if (isNaN(n)) return markError('vor-nach', 'Bitte gib den Preis nachher als Zahl ein — zum Beispiel 80.');
-      if (isNaN(p)) return markError('vor-pct', 'Bitte gib den Rabatt oder Aufschlag als Zahl ein — zum Beispiel 20.');
+      if (isNaN(n)) return markError('vor-nach', 'Bitte gib den Preis nachher als Zahl ein - zum Beispiel 80.');
+      if (isNaN(p)) return markError('vor-pct', 'Bitte gib den Rabatt oder Aufschlag als Zahl ein - zum Beispiel 20.');
       var dir2 = $('vor-dir').value;
       if (dir2 === 'rabatt') {
         if (p >= 100) return markError('vor-pct', 'Der Rabatt muss unter 100 % liegen.');
         v = n / (1 - p / 100);
-        return show(fmtMoney(v), fmtMoney(n) + ' nach ' + fmt(p) + ' % Rabatt — vorher waren es ' + fmtMoney(v) + '.',
+        return show(fmtMoney(v), fmtMoney(n) + ' nach ' + fmt(p) + ' % Rabatt - vorher waren es ' + fmtMoney(v) + '.',
           fmtMoney(n) + ' ÷ ' + fmt(1 - p / 100) + ' = ' + fmtMoney(v),
           'Der Rabatt sind ' + fmtMoney(v - n) + '.');
       }
       v = n / (1 + p / 100);
-      return show(fmtMoney(v), fmtMoney(n) + ' nach ' + fmt(p) + ' % Aufschlag — vorher waren es ' + fmtMoney(v) + '.',
+      return show(fmtMoney(v), fmtMoney(n) + ' nach ' + fmt(p) + ' % Aufschlag - vorher waren es ' + fmtMoney(v) + '.',
         fmtMoney(n) + ' ÷ ' + fmt(1 + p / 100) + ' = ' + fmtMoney(v),
         'Der Aufschlag sind ' + fmtMoney(n - v) + '.');
     }
     if (mode === 'punkte') {
       a = read('punkte', 'alt'); n = read('punkte', 'neu');
-      if (isNaN(a)) return markError('punkte-alt', 'Bitte gib den alten Prozentsatz als Zahl ein — zum Beispiel 2,5.');
-      if (isNaN(n)) return markError('punkte-neu', 'Bitte gib den neuen Prozentsatz als Zahl ein — zum Beispiel 2,9.');
+      if (isNaN(a)) return markError('punkte-alt', 'Bitte gib den alten Prozentsatz als Zahl ein - zum Beispiel 2,5.');
+      if (isNaN(n)) return markError('punkte-neu', 'Bitte gib den neuen Prozentsatz als Zahl ein - zum Beispiel 2,9.');
       if (a === 0) return markError('punkte-alt', 'Der alte Prozentsatz darf nicht 0 sein.');
       pp = n - a;
       rel = pp / a * 100;
@@ -241,7 +241,7 @@
         });
       });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) { /* privater Modus o. ä. — rechnen geht trotzdem */ }
+    } catch (e) { /* privater Modus o. ä. - rechnen geht trotzdem */ }
   }
   function restore() {
     try {

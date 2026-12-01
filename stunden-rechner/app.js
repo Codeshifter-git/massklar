@@ -1,6 +1,6 @@
-// Arbeitszeitrechner — Stunden zwischen zwei Uhrzeiten, Zeiten addieren,
+// Arbeitszeitrechner - Stunden zwischen zwei Uhrzeiten, Zeiten addieren,
 // Stunden ↔ Dezimal. Eine Stunde hat 60 Minuten, nicht 100:
-// "7,45" als Dezimalzahl sind 7:27 — wer 7:45 meint, muss 7,75 schreiben.
+// "7,45" als Dezimalzahl sind 7:27 - wer 7:45 meint, muss 7,75 schreiben.
 // Der Rechner zeigt den Unterschied an, sobald er ihn sieht.
 
 const STORAGE_KEY = "massklar_stunden_v1";
@@ -47,7 +47,7 @@ const fmtInt = new Intl.NumberFormat("de-DE");
 const fmtDez2 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fmtMoney = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-/* Minuten als "8:00" / "40:30" / "-2:00" — Stunden ohne führende Null. */
+/* Minuten als "8:00" / "40:30" / "-2:00" - Stunden ohne führende Null. */
 function fmtHM(mins) {
   const sign = mins < 0 ? "−" : "";
   const abs = Math.abs(Math.round(mins));
@@ -84,7 +84,7 @@ function clockShort(mins) {
    "7:45" → 465 Min. (Doppelpunkt)
    "7,75" / "7.75" → 465 Min. (Dezimalzahl)
    "8" → 480 Min. (glatte Stunden)
-   Gibt { minutes, trap } zurück — trap ist die sanfte Korrektur, wenn
+   Gibt { minutes, trap } zurück - trap ist die sanfte Korrektur, wenn
    "7,45" wahrscheinlicher 7:45 meint (Dezimal- und Doppelpunkt-Lesart
    liegen 10 Minuten oder mehr auseinander). */
 function parseDuration(text) {
@@ -170,11 +170,11 @@ function computeVonbis(options) {
   const start = parseClock(startInput.value);
   const end = parseClock(endInput.value);
   if (start === null) {
-    if (announceError) markError(startInput, "Gib bitte eine Startzeit ein — z. B. 08:30.");
+    if (announceError) markError(startInput, "Gib bitte eine Startzeit ein - z. B. 08:30.");
     return;
   }
   if (end === null) {
-    if (announceError) markError(endInput, "Gib bitte eine Endzeit ein — z. B. 17:15.");
+    if (announceError) markError(endInput, "Gib bitte eine Endzeit ein - z. B. 17:15.");
     return;
   }
   const pauseRaw = (pauseInput.value || "").trim().replace(/\s/g, "").replace(",", ".");
@@ -182,7 +182,7 @@ function computeVonbis(options) {
   if (pauseRaw !== "") {
     const p = Number(pauseRaw);
     if (!Number.isFinite(p) || p < 0 || !Number.isInteger(p)) {
-      if (announceError) markError(pauseInput, "Gib die Pause bitte in ganzen Minuten ein — z. B. 45 oder 0.");
+      if (announceError) markError(pauseInput, "Gib die Pause bitte in ganzen Minuten ein - z. B. 45 oder 0.");
       return;
     }
     if (p > 600) {
@@ -206,7 +206,7 @@ function computeVonbis(options) {
   const brutto = diff;
   const netto = brutto - pause;
   if (netto < 0) {
-    if (announceError) markError(pauseInput, "Die Pause ist länger als die Arbeitszeit — bitte weniger Pause eingeben.");
+    if (announceError) markError(pauseInput, "Die Pause ist länger als die Arbeitszeit - bitte weniger Pause eingeben.");
     return;
   }
   if (netto === 0) {
@@ -255,7 +255,7 @@ function computeListe(options) {
     if (!parsed) return;
     if (parsed.error) {
       if (announceError) {
-        markError(input, "„" + input.value + "“ verstehe ich nicht — schreib z. B. 7:45 oder 7,75.");
+        markError(input, "„" + input.value + "“ verstehe ich nicht - schreib z. B. 7:45 oder 7,75.");
       }
       return;
     }
@@ -264,7 +264,7 @@ function computeListe(options) {
     parts.push(fmtHM(parsed.minutes));
   });
   if (!any) {
-    if (announceError) markError(listInputs[0], "Trag bitte mindestens eine Zeit ein — z. B. 7:45.");
+    if (announceError) markError(listInputs[0], "Trag bitte mindestens eine Zeit ein - z. B. 7:45.");
     return;
   }
   const sollRaw = sollInput.value;
@@ -272,7 +272,7 @@ function computeListe(options) {
   if (sollRaw.trim() !== "") {
     const s = parseDecimal(sollRaw);
     if (!s || s.error || s < 0 || s > 168) {
-      if (announceError) markError(sollInput, "Gib das Soll bitte in Stunden ein — z. B. 40 oder 38,5.");
+      if (announceError) markError(sollInput, "Gib das Soll bitte in Stunden ein - z. B. 40 oder 38,5.");
       return;
     }
     soll = Math.round(s * 60);
@@ -282,21 +282,21 @@ function computeListe(options) {
   if (satzRaw.trim() !== "") {
     const s = parseDecimal(satzRaw);
     if (!s || s.error || s < 0 || s > 1000) {
-      if (announceError) markError(satzInput, "Gib den Stundensatz bitte als Zahl ein — z. B. 25 oder 18,50.");
+      if (announceError) markError(satzInput, "Gib den Stundensatz bitte als Zahl ein - z. B. 25 oder 18,50.");
       return;
     }
     satz = s;
   }
   clearError();
   const extra = [];
-  let context = "Zusammen sind das " + fmtHM(sum) + " Stunden — das sind " + fmtDez(sum) + " Dezimalstunden.";
+  let context = "Zusammen sind das " + fmtHM(sum) + " Stunden - das sind " + fmtDez(sum) + " Dezimalstunden.";
   if (soll !== null) {
     const diff = sum - soll;
     if (diff > 0) {
       context += " Bei " + fmtHM(soll) + " Stunden Soll sind das +" + fmtHM(diff) + " Überstunden.";
       extra.push("+" + fmtHM(diff) + " Überstunden bei " + fmtHM(soll) + " Stunden Soll.");
     } else if (diff < 0) {
-      context += " Bei " + fmtHM(soll) + " Stunden Soll fehlen " + fmtHM(-diff) + " — du bist " + fmtHM(-diff) + " unter Soll.";
+      context += " Bei " + fmtHM(soll) + " Stunden Soll fehlen " + fmtHM(-diff) + " - du bist " + fmtHM(-diff) + " unter Soll.";
       extra.push(fmtHM(-diff) + " unter Soll (" + fmtHM(soll) + " Stunden Soll).");
     } else {
       context += " Das Soll von " + fmtHM(soll) + " Stunden ist genau erreicht.";
@@ -306,7 +306,7 @@ function computeListe(options) {
   if (satz !== null) {
     const betrag = sum / 60 * satz;
     extra.push("Betrag: " + fmtMoney.format(betrag) + " € bei " + fmtMoney.format(satz) +
-      " € pro Stunde — aus den genauen Minuten gerechnet.");
+      " € pro Stunde - aus den genauen Minuten gerechnet.");
   }
   showResult(
     fmtHM(sum) + " Std.",
@@ -323,7 +323,7 @@ function computeUmrechnen(options) {
   const mins = umMinutes;
   showResult(
     fmtDez(mins) + " Stunden",
-    fmtHM(mins) + " sind " + fmtDez(mins) + " Stunden — das sind " + fmtInt.format(mins) + " Minuten.",
+    fmtHM(mins) + " sind " + fmtDez(mins) + " Stunden - das sind " + fmtInt.format(mins) + " Minuten.",
     fmtInd(mins) + " Industrieminuten · " + fmtHM(mins) + " = " + fmtDez(mins) + " Dezimalstunden",
     [],
     fmtHM(mins) + " = " + fmtDez(mins) + " Stunden = " + fmtInt.format(mins) + " Minuten"
@@ -373,7 +373,7 @@ function save() {
       umMinutes: umMinutes
     }));
   } catch (e) {
-    // Privater Modus o. ä. — der Rechner läuft auch ohne Speichern.
+    // Privater Modus o. ä. - der Rechner läuft auch ohne Speichern.
   }
 }
 
@@ -408,7 +408,7 @@ function restore() {
       calcButton.textContent = CALC_BUTTON_TEXT[mode];
     }
   } catch (e) {
-    // Kaputte Daten ignorieren — Standardwerte bleiben.
+    // Kaputte Daten ignorieren - Standardwerte bleiben.
   }
 }
 
@@ -482,7 +482,7 @@ addRowButton.addEventListener("click", function () {
   }
 });
 
-/* Umrechner: drei Felder, ein Wert — wer eins ändert, sieht die anderen
+/* Umrechner: drei Felder, ein Wert - wer eins ändert, sieht die anderen
    beiden sofort. Dezimal- und Minuten-Felder zeigen die 60er-Falle an. */
 function syncUmFromMinutes() {
   umHmInput.value = fmtHM(umMinutes);
@@ -497,7 +497,7 @@ umHmInput.addEventListener("input", function () {
   if (raw === "") return;
   let parsed = parseDuration(raw);
   if (!parsed || parsed.error) {
-    // Im Uhren-Feld heißt "7,45" auch 7:45 — Komma wie Doppelpunkt lesen.
+    // Im Uhren-Feld heißt "7,45" auch 7:45 - Komma wie Doppelpunkt lesen.
     const clocky = raw.match(/^(\d{1,3})[,.](\d{2})$/);
     if (clocky && Number(clocky[2]) <= 59) {
       parsed = { minutes: Number(clocky[1]) * 60 + Number(clocky[2]), trap: null };
@@ -654,7 +654,7 @@ function copyText(text, button, doneLabel) {
 }
 
 copyButton.addEventListener("click", function () {
-  const text = resultValue.textContent + " — " + resultContext.textContent + " " +
+  const text = resultValue.textContent + " - " + resultContext.textContent + " " +
     resultAlso.textContent + " " + resultFormula.textContent;
   copyText(text, copyButton, "Kopiert ✓");
 });

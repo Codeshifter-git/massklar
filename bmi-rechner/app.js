@@ -1,4 +1,4 @@
-// BMI-Rechner — berechnet den Body-Mass-Index aus Größe und Gewicht.
+// BMI-Rechner - berechnet den Body-Mass-Index aus Größe und Gewicht.
 // Grenzen: WHO-Tabelle für Erwachsene ab 20 Jahren (18,5 / 25,0 / 30,0 / 35,0 / 40,0).
 // Die Kategorie wird erst NACH dem Runden auf eine Nachkommastelle bestimmt,
 // damit ein angezeigter Wert von 25,0 nie als Normalgewicht dasteht.
@@ -81,19 +81,19 @@ function compute(options) {
   const waist = parseDE(waistInput.value);
 
   if (Number.isNaN(height)) {
-    if (announceError) markError(heightInput, "Gib bitte deine Größe ein — in Zentimetern, z. B. 175.");
+    if (announceError) markError(heightInput, "Gib bitte deine Größe ein - in Zentimetern, z. B. 175.");
     return;
   }
   if (height < 100 || height > 250) {
-    if (announceError) markError(heightInput, "Die Größe liegt zwischen 100 und 250 cm — hast du Zentimeter eingegeben? (z. B. 175, nicht 1,75)");
+    if (announceError) markError(heightInput, "Die Größe liegt zwischen 100 und 250 cm - hast du Zentimeter eingegeben? (z. B. 175, nicht 1,75)");
     return;
   }
   if (Number.isNaN(weight)) {
-    if (announceError) markError(weightInput, "Gib bitte dein Gewicht ein — in Kilo, z. B. 70.");
+    if (announceError) markError(weightInput, "Gib bitte dein Gewicht ein - in Kilo, z. B. 70.");
     return;
   }
   if (weight < 20 || weight > 500) {
-    if (announceError) markError(weightInput, "Das Gewicht liegt zwischen 20 und 500 kg — hast du Kilo eingegeben?");
+    if (announceError) markError(weightInput, "Das Gewicht liegt zwischen 20 und 500 kg - hast du Kilo eingegeben?");
     return;
   }
   if (!Number.isNaN(age) && (age < 1 || age > 120)) {
@@ -116,7 +116,7 @@ function compute(options) {
 
   resultValue.textContent = fmt1(bmi);
   resultContext.textContent =
-    "Bei " + fmtNum(height) + " cm und " + fmtNum(weight) + " kg ist dein BMI " + fmt1(bmi) + " — " + cat.name + ".";
+    "Bei " + fmtNum(height) + " cm und " + fmtNum(weight) + " kg ist dein BMI " + fmt1(bmi) + " - " + cat.name + ".";
   resultAlso.textContent =
     "Normalgewicht: " + fmt1(lo) + " – " + fmt1(hi) + " kg · Idealgewicht: " + fmt1(ideal) + " kg";
 
@@ -130,12 +130,12 @@ function compute(options) {
   }
   if (!Number.isNaN(waist)) {
     const whtr = waist / height;
-    const whtrText = "Taille ÷ Größe = " + fmt2(whtr) + " — " +
+    const whtrText = "Taille ÷ Größe = " + fmt2(whtr) + " - " +
       (whtr < 0.5 ? "kleiner als die halbe Größe." : "größer als die halbe Größe.");
     extraLines.push(whtrText);
   }
   if (!Number.isNaN(age) && age < 18) {
-    extraLines.push("Achtung: Unter 18 Jahren gilt diese Tabelle nicht — Kinder und Jugendliche brauchen Perzentilkurven.");
+    extraLines.push("Achtung: Unter 18 Jahren gilt diese Tabelle nicht - Kinder und Jugendliche brauchen Perzentilkurven.");
   }
   if (!Number.isNaN(age) && age >= 65) {
     extraLines.push("Hinweis ab 65: Ein BMI von etwa 25 bis 30 gilt in diesem Alter oft als günstig (Stiftung Gesundheitswissen).");
@@ -164,7 +164,7 @@ function save() {
       waist: waistInput.value
     }));
   } catch (e) {
-    // Privater Modus o. ä. — der Rechner läuft auch ohne Speichern.
+    // Privater Modus o. ä. - der Rechner läuft auch ohne Speichern.
   }
 }
 
@@ -178,7 +178,7 @@ function restore() {
     if (typeof saved.age === "string") ageInput.value = saved.age;
     if (typeof saved.waist === "string") waistInput.value = saved.waist;
   } catch (e) {
-    // Kaputte Daten ignorieren — Standardwerte bleiben.
+    // Kaputte Daten ignorieren - Standardwerte bleiben.
   }
 }
 

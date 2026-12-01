@@ -1,4 +1,4 @@
-// Grundsicherungsgeld-Rechner — Anspruch aus Regelbedarf, Miete und Einkommen.
+// Grundsicherungsgeld-Rechner - Anspruch aus Regelbedarf, Miete und Einkommen.
 // Regelsätze 2026 (BMAS): allein 563 €, Partner je 506 €, Kinder 357 / 390 /
 // 471 €, 18–24: 451 €. Kindergeld 259 € je Kind bis 17, Sofortzuschlag 25 €.
 // Freibetrag § 11b SGB II: 100 € frei, dann 20 % bis 520 €, 30 % bis 1.000 €,
@@ -8,7 +8,7 @@
 // Alleinstehend, 520 € warm, kein Einkommen → Bedarf 1.083 €, Anspruch 1.083 €.
 // Paar + Kind (8), 850 € warm, kein Einkommen → Bedarf 2.277 €, Anspruch 2.018 €.
 // Alleinerziehend + Kind (4), 620 € warm → Bedarf 1.767,68 €, Anspruch 1.508,68 €.
-// Das Ergebnis ist nur ein Richtwert — der Bescheid kommt vom Jobcenter.
+// Das Ergebnis ist nur ein Richtwert - der Bescheid kommt vom Jobcenter.
 
 const STORAGE_KEY = "massklar_buerger_v1";
 
@@ -126,7 +126,7 @@ function kidsUnder18() {
 function readMoney(input, label, max) {
   const v = parseEuro(input.value);
   if (v === null || v.error || v < 0 || v > max) {
-    return { error: input, message: "Gib " + label + " bitte als Zahl ein — z. B. 400 oder 0." };
+    return { error: input, message: "Gib " + label + " bitte als Zahl ein - z. B. 400 oder 0." };
   }
   return { value: v };
 }
@@ -143,7 +143,7 @@ function readInputs(options) {
   if (brutto.error) { if (announceError) markError(brutto.error, brutto.message); return null; }
   const nettoRaw = parseEuro(nettoInput.value);
   if (nettoRaw === null || nettoRaw.error || nettoRaw < 0 || nettoRaw > 20000) {
-    if (announceError) markError(nettoInput, "Gib das Netto bitte als Zahl ein — oder lass das Feld leer.");
+    if (announceError) markError(nettoInput, "Gib das Netto bitte als Zahl ein - oder lass das Feld leer.");
     return null;
   }
   const netto = nettoInput.value.trim() === "" ? brutto.value : nettoRaw;
@@ -192,7 +192,7 @@ function compute(options) {
     resultAlso.textContent = "Zum Leben bleiben: " + euro(verfuegbar) +
       " im Monat (Anspruch + Einkommen + Kindergeld).";
   } else {
-    resultAlso.textContent = "Kein Anspruch nach dieser Rechnung — dein Einkommen deckt den Bedarf. Zum Leben bleiben: " +
+    resultAlso.textContent = "Kein Anspruch nach dieser Rechnung - dein Einkommen deckt den Bedarf. Zum Leben bleiben: " +
       euro(verfuegbar) + " im Monat.";
   }
   const lines = [];
@@ -306,7 +306,7 @@ function save() {
       kindergeldManual: kindergeldManual
     }));
   } catch (e) {
-    // Privater Modus o. ä. — der Rechner läuft auch ohne Speichern.
+    // Privater Modus o. ä. - der Rechner läuft auch ohne Speichern.
   }
 }
 
@@ -330,7 +330,7 @@ function restore() {
     if (typeof saved.kindergeld === "string" && saved.kindergeld !== "") kindergeldInput.value = saved.kindergeld;
     if (typeof saved.kindergeldManual === "boolean") kindergeldManual = saved.kindergeldManual;
   } catch (e) {
-    // Kaputte Daten ignorieren — Standardwerte bleiben.
+    // Kaputte Daten ignorieren - Standardwerte bleiben.
   }
   householdButtons.forEach(function (btn) {
     btn.setAttribute("aria-pressed", btn.getAttribute("data-household") === household ? "true" : "false");
@@ -435,7 +435,7 @@ function copyText(text, button, doneLabel) {
 }
 
 copyButton.addEventListener("click", function () {
-  const text = resultValue.textContent + " — " + resultContext.textContent + " " +
+  const text = resultValue.textContent + " - " + resultContext.textContent + " " +
     resultAlso.textContent + " " + resultFormula.textContent;
   copyText(text, copyButton, "Kopiert ✓");
 });

@@ -1,6 +1,6 @@
 "use strict";
 
-/* Altersrechner — Alter in Jahren, Monaten und Tagen.
+/* Altersrechner - Alter in Jahren, Monaten und Tagen.
    Alles wird im Browser gerechnet; nichts geht an einen Server.
    Eingaben bleiben auf dem Gerät (localStorage), wie beim Maßstabsrechner. */
 
@@ -137,7 +137,7 @@ function calculate(event, silent = false) {
     resultContext.textContent = `Du bist am ${fmtDate.format(birth)} geboren und bist am ${fmtDate.format(ref)} ${age.years} ${age.years === 1 ? "Jahr" : "Jahre"} alt.`;
     resultAlso.textContent = `Insgesamt: ${fmtInt.format(totalDays)} Tage · ${fmtInt.format(totalWeeks)} Wochen`;
     const birthdayText = daysTo === 0
-      ? `Heute ist dein Geburtstag — alles Gute!`
+      ? `Heute ist dein Geburtstag - alles Gute!`
       : `Nächster Geburtstag in ${daysTo} ${daysTo === 1 ? "Tag" : "Tagen"}, am ${fmtDate.format(next)}`;
     resultExtra.textContent = `${birthdayText} · Sternzeichen: ${sign}`;
     resultPanel.hidden = false;
@@ -172,7 +172,7 @@ resetButton.addEventListener("click", () => {
 });
 
 copyButton.addEventListener("click", async () => {
-  const text = `${resultValue.textContent} — ${resultContext.textContent} ${resultAlso.textContent}. ${resultExtra.textContent}`;
+  const text = `${resultValue.textContent} - ${resultContext.textContent} ${resultAlso.textContent}. ${resultExtra.textContent}`;
   try {
     await navigator.clipboard.writeText(text);
   } catch {

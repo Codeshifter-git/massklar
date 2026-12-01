@@ -21,7 +21,7 @@
 
   <!-- Title -->
   <text class="title" x="64" y="78">Modellbahn: Spuren und Maßstäbe</text>
-  <text class="subtitle" x="64" y="116">Von Spur Z bis Spur G — nach der Norm NEM 010.</text>
+  <text class="subtitle" x="64" y="116">Von Spur Z bis Spur G - nach der Norm NEM 010.</text>
 
   <!-- Header -->
   <rect x="64" y="160" width="1072" height="56" fill="#193f34"/>

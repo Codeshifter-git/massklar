@@ -10,21 +10,21 @@
  *
  * Ehrlich ist das so: Die Seite setzt im Moment KEINE Cookies für
  * Werbung oder Statistik und lädt KEINE Tracker. Was sie nutzt, ist
- * lokaler Speicher, damit die Rechner Eingaben merken — und diese
+ * lokaler Speicher, damit die Rechner Eingaben merken - und diese
  * Auswahl hier. "Ablehnen" heißt: keine optionalen Cookies. Es gibt
  * im Moment keine optionalen Cookies, also ändert "Ablehnen" heute
- * nichts am Rechner — die Auswahl ist trotzdem gespeichert, damit
+ * nichts am Rechner - die Auswahl ist trotzdem gespeichert, damit
  * der Banner nicht bei jedem Besuch wieder auftaucht.
  *
  * Hook für später (Werbung):
  *   window.massklarConsent ist "accepted", "rejected" oder null
  *   (null = noch keine Auswahl getroffen).
  *   window.massklarCookieConsent hat get(), accept(), reject() und
- *   reset() — reset() löscht die Auswahl und zeigt den Banner wieder.
+ *   reset() - reset() löscht die Auswahl und zeigt den Banner wieder.
  *   Bei jeder Änderung feuert ein "massklar:consent"-Event auf dem
  *   document (detail.consent = "accepted" | "rejected" | null).
  *   Wenn Werbung live geht, ist der richtige Weg Googles kostenloses
- *   CMP (Funding Choices) — das ersetzt diesen Banner, liest aber
+ *   CMP (Funding Choices) - das ersetzt diesen Banner, liest aber
  *   dieselbe Frage ("akzeptieren oder ablehnen"). Dann muss auch die
  *   Datenschutzerklärung für Google/Cookies neu geschrieben werden.
  *   Bis dahin wird hier KEIN Werbe- oder Analyse-Code geladen.
@@ -34,7 +34,7 @@
 
   var KEY = 'massklar-cookie-consent';
   var banner = document.getElementById('cookie-banner');
-  if (!banner) return; // Seite ohne Banner — nichts zu tun.
+  if (!banner) return; // Seite ohne Banner - nichts zu tun.
 
   var memory = null; // Falls localStorage nicht geht (z. B. Privatmodus).
 
@@ -60,12 +60,12 @@
       document.dispatchEvent(new CustomEvent('massklar:consent', {
         detail: { consent: value }
       }));
-    } catch (e) { /* alte Browser ohne CustomEvent — die Auswahl gilt trotzdem */ }
+    } catch (e) { /* alte Browser ohne CustomEvent - die Auswahl gilt trotzdem */ }
   }
 
   function syncPadding() {
     // Solange der Banner sichtbar ist, bekommt der Seitenfuß unten
-    // so viel Luft, wie der Banner hoch ist — damit er nichts verdeckt.
+    // so viel Luft, wie der Banner hoch ist - damit er nichts verdeckt.
     if (!banner.hidden) {
       document.body.style.paddingBottom = banner.offsetHeight + 'px';
     }
@@ -77,7 +77,7 @@
     syncPadding();
     // Den Browser zwingen, den Banner erst in seiner Startposition
     // (unter dem Bildschirm) zu malen, bevor wir ihn hochgleiten
-    // lassen — sonst wird die Animation übersprungen.
+    // lassen - sonst wird die Animation übersprungen.
     void banner.offsetHeight;
     banner.classList.add('cookie-banner--visible');
   }
@@ -134,7 +134,7 @@
   window.addEventListener('resize', syncPadding);
 
   // Start: Auswahl schon getroffen? Dann bleibt der Banner versteckt.
-  // Sonst zeigen wir ihn — einmal, bis der Besucher sich entscheidet.
+  // Sonst zeigen wir ihn - einmal, bis der Besucher sich entscheidet.
   window.massklarConsent = read();
   window.massklarCookieConsent = {
     get: read,

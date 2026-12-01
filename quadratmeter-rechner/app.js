@@ -1,4 +1,4 @@
-// Quadratmeter-Rechner — Fläche aus Länge × Breite, für Zimmer, L-Räume
+// Quadratmeter-Rechner - Fläche aus Länge × Breite, für Zimmer, L-Räume
 // und Grundstücke. Mit mehreren Räumen, Verschnitt + Kosten für den
 // Bodenbelag und einer groben Wohnfläche nach WoFlV.
 
@@ -140,7 +140,7 @@ function escAttr(s) {
   return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
 
-/* Fläche in m² — alle Maße kommen schon in Metern an (cm ÷ 100). */
+/* Fläche in m² - alle Maße kommen schon in Metern an (cm ÷ 100). */
 function shapeArea(shape, v) {
   if (shape === "rechteck") return v.laenge * v.breite;
   if (shape === "quadrat") return v.seite * v.seite;
@@ -273,14 +273,14 @@ function roomCount() {
 function syncAddButton() {
   var full = roomCount() >= MAX_ROOMS;
   addRoomButton.disabled = full;
-  addRoomButton.textContent = full ? "8 Räume — mehr geht nicht" : "+ Weiterer Raum (bis zu 8 Räume)";
+  addRoomButton.textContent = full ? "8 Räume - mehr geht nicht" : "+ Weiterer Raum (bis zu 8 Räume)";
 }
 
 function compute(options) {
   var announceError = options && options.announceError;
   var main = readShape(currentShape, mainInput, mainUnit, mainArt);
   if (main.error) {
-    if (announceError) markError(main.input, "Gib bitte die " + main.label + " als Zahl ein — z. B. 4,5.");
+    if (announceError) markError(main.input, "Gib bitte die " + main.label + " als Zahl ein - z. B. 4,5.");
     return;
   }
   var rooms = [{
@@ -294,7 +294,7 @@ function compute(options) {
   for (var i = 0; i < rowEls.length; i++) {
     var row = readRow(rowEls[i]);
     if (row.error) {
-      if (announceError) markError(row.input, "Gib bitte die " + row.label + " als Zahl ein — z. B. 4,5.");
+      if (announceError) markError(row.input, "Gib bitte die " + row.label + " als Zahl ein - z. B. 4,5.");
       return;
     }
     row.area = shapeArea(row.shape, row.values);
@@ -317,14 +317,14 @@ function compute(options) {
     var wohn = 0;
     rooms.forEach(function (r) { wohn += r.area * r.weight; });
     extra.push("Wohnfläche (grob): " + fmtArea.format(wohn) +
-      " m² — Balkon und Dachschräge nur zum Teil gerechnet. Für Mietvertrag oder Kauf bitte eine Fachstelle fragen.");
+      " m² - Balkon und Dachschräge nur zum Teil gerechnet. Für Mietvertrag oder Kauf bitte eine Fachstelle fragen.");
   }
   if (bodenBox.checked) {
     var verschnitt;
     if (verschnittSelect.value === "eigene") {
       var eigen = parseGerman(verschnittEigenInput.value);
       if (!eigen || eigen.error || eigen < 0 || eigen > 100) {
-        if (announceError) markError(verschnittEigenInput, "Gib bitte den Verschnitt als Zahl ein — z. B. 12.");
+        if (announceError) markError(verschnittEigenInput, "Gib bitte den Verschnitt als Zahl ein - z. B. 12.");
         return;
       }
       verschnitt = eigen;
@@ -338,7 +338,7 @@ function compute(options) {
     if (preisRaw !== "") {
       var preis = parseGerman(preisRaw);
       if (!preis || preis.error || preis <= 0) {
-        if (announceError) markError(preisInput, "Gib bitte den Preis je m² als Zahl ein — z. B. 39,90.");
+        if (announceError) markError(preisInput, "Gib bitte den Preis je m² als Zahl ein - z. B. 39,90.");
         return;
       }
       bodenLine += " Kosten: " + fmtMoney.format(round2(kauf * preis)) + " €.";
@@ -347,7 +347,7 @@ function compute(options) {
     if (paketRaw !== "") {
       var paket = parseGerman(paketRaw);
       if (!paket || paket.error || paket <= 0) {
-        if (announceError) markError(paketInput, "Gib bitte den Paketinhalt als Zahl ein — z. B. 2.");
+        if (announceError) markError(paketInput, "Gib bitte den Paketinhalt als Zahl ein - z. B. 2.");
         return;
       }
       bodenLine += " Pakete: " + Math.ceil(kauf / paket) + " (à " + fmtArea.format(paket) + " m²).";
@@ -385,7 +385,7 @@ function compute(options) {
   });
 }
 
-/* Kreis: Beschriftung wechselt mit Radius/Durchmesser — Hauptformular + Zeilen. */
+/* Kreis: Beschriftung wechselt mit Radius/Durchmesser - Hauptformular + Zeilen. */
 function syncArtLabel(scope) {
   var artSel = scope.querySelector ? scope.querySelector("[data-art-select]") : null;
   if (!artSel) return;
@@ -619,7 +619,7 @@ function save() {
       paket: paketInput.value
     }));
   } catch (e) {
-    // Privater Modus o. ä. — der Rechner läuft auch ohne Speichern.
+    // Privater Modus o. ä. - der Rechner läuft auch ohne Speichern.
   }
 }
 
@@ -645,7 +645,7 @@ function restore() {
     if (typeof saved.preis === "string") preisInput.value = saved.preis;
     if (typeof saved.paket === "string") paketInput.value = saved.paket;
   } catch (e) {
-    // Kaputte Daten ignorieren — Standardwerte bleiben.
+    // Kaputte Daten ignorieren - Standardwerte bleiben.
   }
 }
 
@@ -744,7 +744,7 @@ function copyText(text, button, doneLabel) {
 }
 
 copyButton.addEventListener("click", function () {
-  var text = resultValue.textContent + " — " + resultContext.textContent + " " +
+  var text = resultValue.textContent + " - " + resultContext.textContent + " " +
     resultAlso.textContent + " " + resultFormula.textContent;
   copyText(text, copyButton, "Kopiert ✓");
 });

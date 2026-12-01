@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="chart-title chart-desc">
-  <title id="chart-title">1 cm auf dem Plan — wie viel ist das in echt?</title>
+  <title id="chart-title">1 cm auf dem Plan - wie viel ist das in echt?</title>
   <desc id="chart-desc">Balkendiagramm: 1 cm auf dem Plan sind bei Maßstab 1:100 ein Meter, bei 1:200 zwei Meter, bei 1:500 fünf Meter und bei 1:1000 zehn Meter in echt.</desc>
   <defs>
     <style>
@@ -21,7 +21,7 @@
   <rect width="1200" height="760" fill="#fffefa"/>
 
   <!-- Title -->
-  <text class="title" x="64" y="82">1 cm auf dem Plan —</text>
+  <text class="title" x="64" y="82">1 cm auf dem Plan -</text>
   <text class="title" x="64" y="134">wie viel ist das in echt?</text>
   <text class="subtitle" x="64" y="172">Je größer die zweite Zahl, desto mehr steckt in 1 cm.</text>
 

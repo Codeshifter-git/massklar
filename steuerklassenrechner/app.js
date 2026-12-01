@@ -1,9 +1,9 @@
-// Steuerklassenrechner — III/V, IV/IV oder IV/IV mit Faktor für Ehepaare
+// Steuerklassenrechner - III/V, IV/IV oder IV/IV mit Faktor für Ehepaare
 // und eingetragene Lebenspartner. Vergleicht das gemeinsame Netto im Monat,
 // den Faktor nach § 39f EStG und die geschätzte Nachzahlung oder Erstattung
 // mit der Steuererklärung.
 // Rechnet nach dem amtlichen Programmablaufplan 2026 des
-// Bundesfinanzministeriums (BMF PAP 2026) — die Engine unten ist wortgleich
+// Bundesfinanzministeriums (BMF PAP 2026) - die Engine unten ist wortgleich
 // aus brutto-netto-rechner/app.js übernommen, damit ein Netto hier EXAKT
 // dem Brutto-Netto-Rechner entspricht. Geprüft: test-math.mjs (43 Checks).
 // Steuerjahr 2026, Stand: November 2026.
@@ -37,7 +37,7 @@ const P = {
   MIDI_G: 603, MIDI_MAX: 2000, MIDI_F: 0.6619
 };
 
-/* §32a EStG 2026 — Tarif, auf ganze Euro abgerundet. */
+/* §32a EStG 2026 - Tarif, auf ganze Euro abgerundet. */
 function tarif(x) {
   x = Math.floor(x);
   if (x <= P.GFB) return 0;
@@ -66,7 +66,7 @@ const UP56_W2 = up56(P.W2); // 10.448
 
 /* MST5-6: Lohnsteuer für Steuerklassen V und VI (§ 39b Abs. 2 Satz 7).
    Ohne die Kappung bei W1/W2 wäre die Steuer zu hoch (so rechnet
-   rechnerprofis.de — falsch). */
+   rechnerprofis.de - falsch). */
 function mst56(z) {
   if (z <= P.W1) return up56(z);
   if (z <= P.W2) return Math.min(up56(z), UP56_W1 + 0.42 * (z - P.W1));
@@ -122,7 +122,7 @@ function lohnsteuerJahr(jahresbrutto, stkl, kinder, kvz, sachsen, rvPflichtig) {
   return lohnsteuerVonZve(zve(jahresbrutto, stkl, kinder, kvz, sachsen, rvPflichtig), stkl);
 }
 
-/* Fiktive Lohnsteuer (mit Kinderfreibetrag) — nur die Grundlage für
+/* Fiktive Lohnsteuer (mit Kinderfreibetrag) - nur die Grundlage für
    Soli und Kirchensteuer. Die Lohnsteuer selbst senkt der
    Kinderfreibetrag nicht. */
 function lohnsteuerFiktivJahr(jahresbrutto, stkl, kinder, kvz, sachsen, rvPflichtig) {
@@ -190,7 +190,7 @@ function berechnen(state) {
   const fiktiv = lohnsteuerFiktivJahr(jahresbrutto, state.stkl, state.kinder, kvz, sachsen, state.rvPflichtig);
   const soli = round2(soliJahr(fiktiv, state.stkl) / 12);
   const ki = state.kirche ? round2(kirchensteuerJahr(fiktiv, state.bundesland) / 12) : 0;
-  const isMidijob = monat < P.MIDI_MAX; // Gleitzone bis 2.000 € — bei
+  const isMidijob = monat < P.MIDI_MAX; // Gleitzone bis 2.000 € - bei
   // genau 2.000 € gilt schon der normale Beitrag (so rechnen die
   // Vergleichsrechner: 2.000 € StKl I = 1.476,83 € netto, nicht 1.482,83 €).
   const sv = isMidijob
@@ -206,7 +206,7 @@ function berechnen(state) {
 
 /* ---- Steuerklassenvergleich (neu) ----
    Gleiche PAP-2026-Engine wie der Brutto-Netto-Rechner (oben, wortgleich
-   kopiert): Jede Kombination rechnet jeden Partner mit berechnen() — dem
+   kopiert): Jede Kombination rechnet jeden Partner mit berechnen() - dem
    gleichen Code-Pfad wie der Brutto-Netto-Rechner. Für eine Steuerklasse
    muss das Netto hier EXAKT dem Brutto-Netto-Rechner entsprechen.
    Geprüft: test-math.mjs (43 Checks, alle gegen Konkurrenz-Seiten und
@@ -225,10 +225,10 @@ function faktorText(f) {
 
 /* Jahressteuer nach Splittingtarif (§ 32a Abs. 5 EStG): 2 × Tarif auf das
    halbe gemeinsame zu versteuernde Einkommen. Mit Kindern prüft das
-   Finanzamt, was besser ist — Kinderfreibetrag oder Kindergeld
+   Finanzamt, was besser ist - Kinderfreibetrag oder Kindergeld
    (Günstigerprüfung, § 31 EStG): Ist die Steuerersparnis durch den
    Freibetrag größer als das Kindergeld (259 € je Kind und Monat), gilt der
-   Freibetrag — und das schon erhaltene Kindergeld wird der Steuer
+   Freibetrag - und das schon erhaltene Kindergeld wird der Steuer
    hinzugerechnet. Sonst bleibt es beim Kindergeld. */
 function jahressteuer(zveA, zveB, kinder) {
   const sum = zveA + zveB;
@@ -244,7 +244,7 @@ function jahressteuer(zveA, zveB, kinder) {
 /* Faktor nach § 39f EStG: Y : X, mit drei Nachkommastellen OHNE Rundung
    (abgeschnitten). Y = voraussichtliche Einkommensteuer (Splitting),
    X = Summe der Lohnsteuer in IV/IV. Nur wenn der Faktor kleiner als 1
-   ist — sonst bleibt es bei IV/IV. Und nur, wenn beide arbeiten: Das
+   ist - sonst bleibt es bei IV/IV. Und nur, wenn beide arbeiten: Das
    Faktorverfahren gibt es nur bei zwei Gehältern (Alleinverdiener-Ehen
    sind erst Teil der geplanten Reform). */
 function faktorBerechnen(y, x, beideVerdienen) {
@@ -288,7 +288,7 @@ function berechnenFaktor(state, faktor) {
 /* Beide Partner durch alle Kombinationen rechnen. Die Steuererklärung ist
    die Differenz aus Jahressteuer und einbehaltener Lohnsteuer: + heißt
    Nachzahlung, − heißt Erstattung. Das ist eine Schätzung: Sie rechnet nur
-   mit Arbeitslohn und Pauschbeträgen — Werbungskosten über 1.230 €,
+   mit Arbeitslohn und Pauschbeträgen - Werbungskosten über 1.230 €,
    Sonderausgaben oder andere Einkünfte ändern sie. Soli und Kirchensteuer
    sind in der Schätzung nicht drin. */
 function vergleich(aBrutto, bBrutto, kinder, kircheA, kircheB, bundesland, kvz, rvPflichtig) {
@@ -419,7 +419,7 @@ function diffText(diff) {
 
 function render() {
   const s = readState();
-  if (s.a === null || s.b === null || s.a < 0 || s.b < 0) { showError("Bitte beide Bruttogehälter eingeben (0 € geht auch — dann verdient der Partner nichts)."); return; }
+  if (s.a === null || s.b === null || s.a < 0 || s.b < 0) { showError("Bitte beide Bruttogehälter eingeben (0 € geht auch - dann verdient der Partner nichts)."); return; }
   if (s.a === 0 && s.b === 0) { showError("Bitte mindestens ein Bruttogehalt über 0 € eingeben."); return; }
   if (s.a > 100000 || s.b > 100000) { showError("Bitte ein Brutto bis 100.000 € im Monat eingeben."); return; }
   if (s.kvz === null || s.kvz < 0 || s.kvz > 5) { showError("Der Zusatzbeitrag liegt zwischen 0 % und 5 %."); return; }
@@ -432,15 +432,15 @@ function render() {
   const diffFaktor = round2(k.faktor.sum - k.iviv.sum);
   const kinderText = s.kinder === 0 ? "keine Kinder" : (s.kinder === 1 ? "1 Kind" : s.kinder + " Kinder");
 
-  resultLabel.textContent = "GEMEINSAMES NETTO IM MONAT — " + bestName.toUpperCase() + " (RICHTWERT)";
+  resultLabel.textContent = "GEMEINSAMES NETTO IM MONAT - " + bestName.toUpperCase() + " (RICHTWERT)";
   resultValue.textContent = euro(k[v.best].sum, true);
   let empfehlung;
   if (!v.beideVerdienen) {
-    empfehlung = "Mit nur einem Gehalt ist III/V die richtige Wahl: " + euro(k.iiiv.sum, true) + " gemeinsam statt " + euro(k.iviv.sum, true) + " mit IV/IV — und mit der Steuererklärung kommt nichts nach, die einbehaltene Steuer entspricht schon der Jahressteuer. Das Faktorverfahren gibt es nur, wenn beide arbeiten.";
+    empfehlung = "Mit nur einem Gehalt ist III/V die richtige Wahl: " + euro(k.iiiv.sum, true) + " gemeinsam statt " + euro(k.iviv.sum, true) + " mit IV/IV - und mit der Steuererklärung kommt nichts nach, die einbehaltene Steuer entspricht schon der Jahressteuer. Das Faktorverfahren gibt es nur, wenn beide arbeiten.";
   } else if (diffIIIV <= 0) {
-    empfehlung = "Eure Gehälter sind fast gleich — IV/IV passt zu euch. III/V würde euch " + euro(-diffIIIV, true) + " weniger Netto im Monat bringen, und der Faktor wäre 1,000, also wirkungslos. Mit IV/IV kommt mit der Steuererklärung voraussichtlich " + erkText(k.iviv.erk).toLowerCase() + ".";
+    empfehlung = "Eure Gehälter sind fast gleich - IV/IV passt zu euch. III/V würde euch " + euro(-diffIIIV, true) + " weniger Netto im Monat bringen, und der Faktor wäre 1,000, also wirkungslos. Mit IV/IV kommt mit der Steuererklärung voraussichtlich " + erkText(k.iviv.erk).toLowerCase() + ".";
   } else {
-    empfehlung = "III/V bringt das meiste Netto im Monat: " + euro(diffIIIV, true) + " mehr als IV/IV — aber rechnet mit einer Nachzahlung von ca. " + euro(Math.round(k.iiiv.erk)) + " mit der Steuererklärung. Wenn ihr keine Nachzahlung wollt, nehmt IV/IV mit Faktor (" + faktorText(v.faktor) + "): " + euro(diffFaktor, true) + " mehr als IV/IV im Monat und die Steuererklärung ist " + erkText(k.faktor.erk).toLowerCase() + ".";
+    empfehlung = "III/V bringt das meiste Netto im Monat: " + euro(diffIIIV, true) + " mehr als IV/IV - aber rechnet mit einer Nachzahlung von ca. " + euro(Math.round(k.iiiv.erk)) + " mit der Steuererklärung. Wenn ihr keine Nachzahlung wollt, nehmt IV/IV mit Faktor (" + faktorText(v.faktor) + "): " + euro(diffFaktor, true) + " mehr als IV/IV im Monat und die Steuererklärung ist " + erkText(k.faktor.erk).toLowerCase() + ".";
   }
   resultContext.textContent = euro(s.a) + " und " + euro(s.b) + " brutto, " + kinderText + ": " + empfehlung;
   resultAlso.textContent = "Das sind " + euro(round2(k[v.best].sum * 12)) + " im Jahr. Die Jahressteuer ist in allen Kombinationen gleich: " + euro(v.jahressteuer) + ".";
@@ -465,7 +465,7 @@ function render() {
     { key: "iiiv", name: "III/V", hinweis: "A in III, B in V" },
     { key: "iviv", name: "IV/IV", hinweis: "Beide in IV" },
     { key: "faktor", name: "IV/IV mit Faktor " + faktorText(v.faktor), hinweis: "Beide in IV, Steuer × Faktor" },
-    { key: "viii", name: "V/III", hinweis: "A in V, B in III — fast immer falsch" }
+    { key: "viii", name: "V/III", hinweis: "A in V, B in III - fast immer falsch" }
   ];
   vergleichTbody.innerHTML = zeilen.map(function (z) {
     const r = k[z.key];
@@ -485,7 +485,7 @@ function save() {
       bundesland: s.bundesland, kvz: kvzInput.value,
       rv: s.rvPflichtig ? "ja" : "nein"
     }));
-  } catch (e) { /* Speicher voll oder blockiert — der Rechner läuft trotzdem. */ }
+  } catch (e) { /* Speicher voll oder blockiert - der Rechner läuft trotzdem. */ }
 }
 
 function load() {
@@ -519,7 +519,7 @@ function loadExample(key) {
   document.getElementById("rechner").scrollIntoView({ behavior: "smooth" });
 }
 
-/* Tabelle „Ab welchem Gehaltsunterschied lohnt sich III/V?“ — Haushalt
+/* Tabelle „Ab welchem Gehaltsunterschied lohnt sich III/V?“ - Haushalt
    6.000 € brutto, kinderlos, ohne Kirchensteuer. Die Zeilen rechnet der
    Rechner selbst, damit Tabelle und Rechner immer übereinstimmen. */
 function buildSplitTabelle() {
@@ -592,7 +592,7 @@ function fallbackCopy(text, done) {
 
 resetButton.addEventListener("click", function () {
   applyState(DEFAULTS);
-  render(); // speichert die Standardwerte — erst danach löschen
+  render(); // speichert die Standardwerte - erst danach löschen
   try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* egal */ }
 });
 

@@ -21,7 +21,7 @@
 
   <!-- Title -->
   <text class="title" x="64" y="78">Baupläne: Maßstäbe nach DIN 1356</text>
-  <text class="subtitle" x="64" y="116">Welcher Plan welchen Maßstab nutzt — vom Lageplan bis zum Detail.</text>
+  <text class="subtitle" x="64" y="116">Welcher Plan welchen Maßstab nutzt - vom Lageplan bis zum Detail.</text>
 
   <!-- Header -->
   <rect x="64" y="160" width="1072" height="56" fill="#193f34"/>

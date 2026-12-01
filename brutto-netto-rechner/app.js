@@ -1,12 +1,12 @@
-// Brutto-Netto-Rechner — Nettogehalt aus Bruttogehalt nach dem amtlichen
+// Brutto-Netto-Rechner - Nettogehalt aus Bruttogehalt nach dem amtlichen
 // Programmablaufplan 2026 des Bundesfinanzministeriums (BMF PAP 2026).
 // Geprüft gegen die BMF Allgemeine Jahreslohnsteuertabelle 2026
 // (Prüftabelle, Anlage 2: 215 Vergleiche, größte Abweichung 2 €) und gegen
 // personal-wissen.net, calcendium.de und mein-nettogehalt.de (Monatsfälle).
-// ACHTUNG: rechnerprofis.de rechnet Steuerklasse V/VI falsch — es nimmt das
+// ACHTUNG: rechnerprofis.de rechnet Steuerklasse V/VI falsch - es nimmt das
 // Differenzverfahren ohne die HOCH-Kappung (MST5-6), deshalb ist seine
 // Lohnsteuer ab ca. 1.700 € brutto zu hoch. Dieser Rechner rechnet nach PAP.
-// Das Ergebnis ist nur ein Richtwert — die Lohnabrechnung des Arbeitgebers
+// Das Ergebnis ist nur ein Richtwert - die Lohnabrechnung des Arbeitgebers
 // ist verbindlich. Steuerjahr 2026, Stand: November 2026. Im Januar 2027
 // kommen die neuen Sätze dazu (Grundfreibetrag, Beitragsbemessungsgrenzen).
 
@@ -96,7 +96,7 @@ const P = {
   MIDI_G: 603, MIDI_MAX: 2000, MIDI_F: 0.6619
 };
 
-/* §32a EStG 2026 — Tarif, auf ganze Euro abgerundet. */
+/* §32a EStG 2026 - Tarif, auf ganze Euro abgerundet. */
 function tarif(x) {
   x = Math.floor(x);
   if (x <= P.GFB) return 0;
@@ -125,7 +125,7 @@ const UP56_W2 = up56(P.W2); // 10.448
 
 /* MST5-6: Lohnsteuer für Steuerklassen V und VI (§ 39b Abs. 2 Satz 7).
    Ohne die Kappung bei W1/W2 wäre die Steuer zu hoch (so rechnet
-   rechnerprofis.de — falsch). */
+   rechnerprofis.de - falsch). */
 function mst56(z) {
   if (z <= P.W1) return up56(z);
   if (z <= P.W2) return Math.min(up56(z), UP56_W1 + 0.42 * (z - P.W1));
@@ -181,7 +181,7 @@ function lohnsteuerJahr(jahresbrutto, stkl, kinder, kvz, sachsen, rvPflichtig) {
   return lohnsteuerVonZve(zve(jahresbrutto, stkl, kinder, kvz, sachsen, rvPflichtig), stkl);
 }
 
-/* Fiktive Lohnsteuer (mit Kinderfreibetrag) — nur die Grundlage für
+/* Fiktive Lohnsteuer (mit Kinderfreibetrag) - nur die Grundlage für
    Soli und Kirchensteuer. Die Lohnsteuer selbst senkt der
    Kinderfreibetrag nicht. */
 function lohnsteuerFiktivJahr(jahresbrutto, stkl, kinder, kvz, sachsen, rvPflichtig) {
@@ -249,7 +249,7 @@ function berechnen(state) {
   const fiktiv = lohnsteuerFiktivJahr(jahresbrutto, state.stkl, state.kinder, kvz, sachsen, state.rvPflichtig);
   const soli = round2(soliJahr(fiktiv, state.stkl) / 12);
   const ki = state.kirche ? round2(kirchensteuerJahr(fiktiv, state.bundesland) / 12) : 0;
-  const isMidijob = monat < P.MIDI_MAX; // Gleitzone bis 2.000 € — bei
+  const isMidijob = monat < P.MIDI_MAX; // Gleitzone bis 2.000 € - bei
   // genau 2.000 € gilt schon der normale Beitrag (so rechnen die
   // Vergleichsrechner: 2.000 € StKl I = 1.476,83 € netto, nicht 1.482,83 €).
   const sv = isMidijob
@@ -284,8 +284,8 @@ function applyState(s) {
   setMode(zeitraumGrid, zeitraumButtons, "zeitraum", s.zeitraum);
   bruttoInput.value = s.brutto;
   bruttoHint.textContent = s.zeitraum === "jahr"
-    ? "Dein Brutto im Jahr — so wie es auf deinem Arbeitsvertrag steht. Der Rechner teilt es durch 12."
-    : "Dein Brutto im Monat — so wie es auf deinem Arbeitsvertrag oder deiner Lohnabrechnung steht.";
+    ? "Dein Brutto im Jahr - so wie es auf deinem Arbeitsvertrag steht. Der Rechner teilt es durch 12."
+    : "Dein Brutto im Monat - so wie es auf deinem Arbeitsvertrag oder deiner Lohnabrechnung steht.";
   stklSelect.value = s.stkl;
   bundeslandSelect.value = s.bundesland;
   kinderSelect.value = String(s.kinder);
@@ -322,10 +322,10 @@ function render() {
 
   resultValue.textContent = euro(r.netto, true);
   if (r.isMinijob) {
-    resultContext.textContent = euro(r.monat) + " brutto im Monat: Minijob — keine Abgaben für dich, dein Brutto ist dein Netto.";
+    resultContext.textContent = euro(r.monat) + " brutto im Monat: Minijob - keine Abgaben für dich, dein Brutto ist dein Netto.";
   } else if (r.isMidijob) {
     const normal = r.svNormal ? svSum(r.svNormal) : 0;
-    resultContext.textContent = euro(r.monat) + " brutto, Steuerklasse " + s.stkl + ", " + kinderText + ", " + kircheText + ": Midijob — nur " + euro(svGesamt, true) + " Sozialabgaben statt " + euro(normal, true) + ".";
+    resultContext.textContent = euro(r.monat) + " brutto, Steuerklasse " + s.stkl + ", " + kinderText + ", " + kircheText + ": Midijob - nur " + euro(svGesamt, true) + " Sozialabgaben statt " + euro(normal, true) + ".";
   } else {
     resultContext.textContent = euro(r.monat) + " brutto, Steuerklasse " + s.stkl + ", " + kinderText + ", " + kircheText + ": " + euro(r.lst, true) + " Lohnsteuer und " + euro(svGesamt, true) + " Sozialabgaben gehen ab.";
   }
@@ -371,7 +371,7 @@ function save() {
       bundesland: s.bundesland, kinder: String(s.kinder), kvz: kvzInput.value,
       kirche: s.kirche ? "ja" : "nein", rv: s.rvPflichtig ? "ja" : "nein", miete: mieteInput.value
     }));
-  } catch (e) { /* Speicher voll oder blockiert — der Rechner läuft trotzdem. */ }
+  } catch (e) { /* Speicher voll oder blockiert - der Rechner läuft trotzdem. */ }
 }
 
 function load() {
@@ -403,7 +403,7 @@ function loadExample(key) {
   document.getElementById("rechner").scrollIntoView({ behavior: "smooth" });
 }
 
-/* Netto-Tabelle (Steuerklasse I, kinderlos, ohne Kirchensteuer) — die
+/* Netto-Tabelle (Steuerklasse I, kinderlos, ohne Kirchensteuer) - die
    Zeilen rechnet der Rechner selbst, damit Tabelle und Rechner immer
    übereinstimmen. */
 function buildNettoTabelle() {
@@ -417,7 +417,7 @@ function buildNettoTabelle() {
       const monat = parseFloat(tr.dataset.brutto);
       bruttoInput.value = fmtGeld.format(monat);
       setMode(zeitraumGrid, zeitraumButtons, "zeitraum", "monat");
-      bruttoHint.textContent = "Dein Brutto im Monat — so wie es auf deinem Arbeitsvertrag oder deiner Lohnabrechnung steht.";
+      bruttoHint.textContent = "Dein Brutto im Monat - so wie es auf deinem Arbeitsvertrag oder deiner Lohnabrechnung steht.";
       render();
       document.getElementById("rechner").scrollIntoView({ behavior: "smooth" });
     });
@@ -444,8 +444,8 @@ zeitraumButtons.forEach(btn => {
     }
     setMode(zeitraumGrid, zeitraumButtons, "zeitraum", neu);
     bruttoHint.textContent = neu === "jahr"
-      ? "Dein Brutto im Jahr — so wie es auf deinem Arbeitsvertrag steht. Der Rechner teilt es durch 12."
-      : "Dein Brutto im Monat — so wie es auf deinem Arbeitsvertrag oder deiner Lohnabrechnung steht.";
+      ? "Dein Brutto im Jahr - so wie es auf deinem Arbeitsvertrag steht. Der Rechner teilt es durch 12."
+      : "Dein Brutto im Monat - so wie es auf deinem Arbeitsvertrag oder deiner Lohnabrechnung steht.";
     render();
   });
 });
@@ -510,7 +510,7 @@ function fallbackCopy(text, done) {
 
 resetButton.addEventListener("click", () => {
   applyState(DEFAULTS);
-  render(); // speichert die Standardwerte — erst danach löschen
+  render(); // speichert die Standardwerte - erst danach löschen
   try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* egal */ }
 });
 
