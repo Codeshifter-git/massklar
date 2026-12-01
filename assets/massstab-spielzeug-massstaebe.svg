@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="756" viewBox="0 0 1200 756" role="img" aria-labelledby="table-title table-desc">
+  <title id="table-title">Spielzeugautos: Maßstäbe der Marken</title>
+  <desc id="table-desc">Maßstäbe von Spielzeugautos: Bruder 1:16, Siku Landwirtschaft 1:32, Siku Straßenfahrzeuge 1:55, Hot Wheels und Matchbox etwa 1:64, Sammlermodelle 1:43, Baumaschinen und Lkw 1:50.</desc>
+  <defs>
+    <style>
+      @font-face { font-family: 'Bitter'; src: url('../fonts/bitter-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Mono'; src: url('../fonts/dm-mono-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      .title { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 40px; fill: #1d2925; }
+      .subtitle { font-family: 'DM Sans', Arial, sans-serif; font-size: 20px; fill: #5a6a62; }
+      .th { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 22px; fill: #fffefa; }
+      .scale { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 24px; fill: #193f34; }
+      .val { font-family: 'DM Sans', Arial, sans-serif; font-size: 22px; fill: #1d2925; }
+      .use { font-family: 'DM Sans', Arial, sans-serif; font-size: 20px; fill: #5a6a62; }
+      .footer { font-family: 'DM Mono', monospace; font-size: 16px; fill: #5a6a62; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="756" fill="#fffefa"/>
+
+  <!-- Title -->
+  <text class="title" x="64" y="78">Spielzeugautos: Maßstäbe der Marken</text>
+  <text class="subtitle" x="64" y="116">Bruder, Siku, Hot Wheels und mehr — welcher Maßstab ist das?</text>
+
+  <!-- Header -->
+  <rect x="64" y="160" width="1072" height="56" fill="#193f34"/>
+  <text class="th" x="88" y="197">Marke</text>
+  <text class="th" x="420" y="197">Maßstab</text>
+  <text class="th" x="640" y="197">Typisch für</text>
+
+  <!-- Row 1: Bruder -->
+  <rect x="64" y="216" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="256">Bruder</text>
+  <text class="val" x="420" y="256">1:16</text>
+  <text class="use" x="640" y="256">Große Fahrzeuge und Traktoren</text>
+
+  <!-- Row 2: Siku (Landwirtschaft) -->
+  <rect x="64" y="278" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="scale" x="88" y="318">Siku (Landwirtschaft)</text>
+  <text class="val" x="420" y="318">1:32</text>
+  <text class="use" x="640" y="318">Traktoren und Anhänger</text>
+
+  <!-- Row 3: Siku (Straßenfahrzeuge) -->
+  <rect x="64" y="340" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="380">Siku (Straßenfahrzeuge)</text>
+  <text class="val" x="420" y="380">1:55</text>
+  <text class="use" x="640" y="380">Autos und Lkw</text>
+
+  <!-- Row 4: Hot Wheels / Matchbox -->
+  <rect x="64" y="402" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="scale" x="88" y="442">Hot Wheels / Matchbox</text>
+  <text class="val" x="420" y="442">etwa 1:64</text>
+  <text class="use" x="640" y="442">Kleine Autos zum Sammeln</text>
+
+  <!-- Row 5: Sammlermodelle -->
+  <rect x="64" y="464" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="504">Sammlermodelle</text>
+  <text class="val" x="420" y="504">1:43</text>
+  <text class="use" x="640" y="504">Detailgetreue Automodelle</text>
+
+  <!-- Row 6: Baumaschinen und Lkw -->
+  <rect x="64" y="526" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="scale" x="88" y="566">Baumaschinen und Lkw</text>
+  <text class="val" x="420" y="566">1:50</text>
+  <text class="use" x="640" y="566">Kräne und Trucks</text>
+
+  <!-- Divider + footer -->
+  <line x1="64" y1="624" x2="1136" y2="624" stroke="#e4e6dc" stroke-width="2"/>
+  <text class="footer" x="64" y="676">maßklar-rechner.de · Einfach rechnen. Klar verstehen.</text>
+</svg>

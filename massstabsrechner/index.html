@@ -559,6 +559,75 @@
         </div>
       </section>
 
+    <!-- HUB-ONLY-START -->
+      <section class="table-section" id="bauplaene">
+        <div class="quick-title"><span class="eyebrow">Baupläne</span><h2>Baupläne: Welcher Maßstab für was?</h2></div>
+        <p class="table-intro">Auf dem Bau hat jeder Plan seinen Maßstab. Die Norm DIN 1356 legt fest, welche Maßstäbe es für Bauzeichnungen gibt — und jeder Plan nutzt den Maßstab, der zu seinem Zweck passt.</p>
+        <div class="table-wrap">
+          <table class="scale-table scale-table--static">
+            <thead><tr><th scope="col">Plan</th><th scope="col">Maßstab</th><th scope="col">Wofür?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Lageplan</th><td>1:500 / 1:1000</td><td>Grundstück und Nachbarn</td></tr>
+              <tr><th scope="row">Vorentwurf</th><td>1:200</td><td>Erste Ideen für das Haus</td></tr>
+              <tr><th scope="row">Entwurf und Bauantrag</th><td>1:100</td><td>Grundriss, Ansicht, Schnitt</td></tr>
+              <tr><th scope="row">Ausführung</th><td>1:50</td><td>Werkpläne für die Handwerker</td></tr>
+              <tr><th scope="row">Details</th><td>1:20 / 1:10 / 1:5</td><td>Anschlüsse und Bauteile</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-intro">1:100 ist der Standard für den Bauantrag: 1 cm auf dem Plan sind genau 1 m in echt. Darum passt ein ganzes Haus auf ein Blatt — und man kann trotzdem noch Türen und Fenster erkennen.</p>
+        <p class="table-intro"><strong>In AutoCAD:</strong> Du zeichnest im Modellbereich immer in Originalgröße (1:1). Der Maßstab kommt erst im Layout dazu: Dort legst du ein Ansichtsfenster an und stellst den Maßstab ein — zum Beispiel 1:50 für den Grundriss. Sperr das Fenster danach, damit der Maßstab nicht versehentlich verrutscht. Gedruckt wird das Blatt dann 1:1: Eine Wand von 4 m ist auf dem Papier bei 1:50 genau 8 cm lang.</p>
+        <p class="table-intro"><strong>In Excel:</strong> Drei Formeln reichen. A1 ist die Länge auf dem Plan, B1 die Maßstabszahl. Echte Länge: =A1*B1. Länge auf dem Plan: =A1/B1. Fläche: =A1*B1^2, Volumen: =A1*B1^3. Achtung: Beide Längen müssen in der gleichen Einheit stehen, sonst stimmt das Ergebnis nicht.</p>
+        <figure style="margin: 28px 0 0;">
+          <img src="../assets/massstab-bauplaene-tabelle.png" width="1200" height="694" alt="Tabelle: Maßstäbe für Baupläne nach DIN 1356 — Lageplan 1:500 und 1:1000, Vorentwurf 1:200, Entwurf und Bauantrag 1:100, Ausführung 1:50, Details 1:20, 1:10 und 1:5." loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px;">
+          <figcaption style="margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.6;">Die Bauplan-Maßstäbe als Tabelle — zum Speichern oder Ausdrucken.</figcaption>
+        </figure>
+      </section>
+
+      <section class="table-section" id="modellbau-spielzeug">
+        <div class="quick-title"><span class="eyebrow">Modellbau &amp; Spielzeug</span><h2>Modellbau und Spielzeug: Welcher Maßstab ist das?</h2></div>
+        <p class="table-intro">Bei der Modelleisenbahn hat jede Spur ihren festen Maßstab — die Norm NEM 010 legt sie fest. Ein Zug in H0 ist 87-mal kleiner als in echt: Eine Lok von 20 m ist im Modell 23 cm lang.</p>
+        <div class="table-wrap">
+          <table class="scale-table scale-table--static">
+            <thead><tr><th scope="col">Spur</th><th scope="col">Maßstab</th><th scope="col">Gleis im Modell</th><th scope="col">Wofür?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Z</th><td>1:220</td><td>6,5 mm</td><td>Kleinste Spur</td></tr>
+              <tr><th scope="row">N</th><td>1:160</td><td>9 mm</td><td>Lange Züge</td></tr>
+              <tr><th scope="row">TT</th><td>1:120</td><td>12 mm</td><td>Guter Kompromiss</td></tr>
+              <tr><th scope="row">H0</th><td>1:87</td><td>16,5 mm</td><td>Größte Auswahl</td></tr>
+              <tr><th scope="row">S</th><td>1:64</td><td>22,5 mm</td><td>Halb-Null</td></tr>
+              <tr><th scope="row">0</th><td>1:45</td><td>32 mm</td><td>Viel Detail</td></tr>
+              <tr><th scope="row">1</th><td>1:32</td><td>45 mm</td><td>Großmodelle</td></tr>
+              <tr><th scope="row">II (G)</th><td>1:22,5</td><td>45 mm</td><td>Gartenbahn</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-intro">Spur G fährt meist auf 45-mm-Gleis — das ist die Meterspur im Maßstab 1:22,5. Die größte Auswahl gibt es in H0: Fast jeder Hersteller baut in 1:87. Rechne es selbst: Der <a href="modellbau/">Modellbau-Maßstab</a> macht aus einer echten Länge die Länge für dein Modell.</p>
+        <figure style="margin: 28px 0 0;">
+          <img src="../assets/massstab-modellbahn-spuren.png" width="1200" height="880" alt="Tabelle: Modellbahn-Spuren nach NEM 010 — Z 1:220 mit 6,5 mm Gleis, N 1:160 mit 9 mm, TT 1:120 mit 12 mm, H0 1:87 mit 16,5 mm, S 1:64 mit 22,5 mm, 0 1:45 mit 32 mm, 1 1:32 mit 45 mm, II (G) 1:22,5 mit 45 mm." loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px;">
+          <figcaption style="margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.6;">Die Modellbahn-Spuren als Tabelle — zum Speichern oder Ausdrucken.</figcaption>
+        </figure>
+        <p class="table-intro">Auch Spielzeugautos haben feste Maßstäbe — nur steht er selten auf der Packung.</p>
+        <div class="table-wrap">
+          <table class="scale-table scale-table--static">
+            <thead><tr><th scope="col">Marke</th><th scope="col">Maßstab</th><th scope="col">Typisch für</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Bruder</th><td>1:16</td><td>Große Fahrzeuge und Traktoren</td></tr>
+              <tr><th scope="row">Siku (Landwirtschaft)</th><td>1:32</td><td>Traktoren und Anhänger</td></tr>
+              <tr><th scope="row">Siku (Straßenfahrzeuge)</th><td>1:55</td><td>Autos und Lkw</td></tr>
+              <tr><th scope="row">Hot Wheels / Matchbox</th><td>etwa 1:64</td><td>Kleine Autos zum Sammeln</td></tr>
+              <tr><th scope="row">Sammlermodelle</th><td>1:43</td><td>Detailgetreue Automodelle</td></tr>
+              <tr><th scope="row">Baumaschinen und Lkw</th><td>1:50</td><td>Kräne und Trucks</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-intro">Bei Hot Wheels und Matchbox ist 1:64 nur ein Richtwert — der echte Maßstab schwankt je nach Modell, weil jedes Auto in die gleiche kleine Schachtel passen muss. Playmobil und Schleich haben gar keinen festen Maßstab: Die Figuren sind so groß, wie sie gut in die Hand passen.</p>
+        <figure style="margin: 28px 0 0;">
+          <img src="../assets/massstab-spielzeug-massstaebe.png" width="1200" height="756" alt="Tabelle: Maßstäbe von Spielzeugautos — Bruder 1:16, Siku Landwirtschaft 1:32, Siku Straßenfahrzeuge 1:55, Hot Wheels und Matchbox etwa 1:64, Sammlermodelle 1:43, Baumaschinen und Lkw 1:50." loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px;">
+          <figcaption style="margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.6;">Die Spielzeug-Maßstäbe als Tabelle — zum Speichern oder Ausdrucken.</figcaption>
+        </figure>
+      </section>
+    <!-- HUB-ONLY-END -->
 
       <section class="ruler-section" id="lineal">
         <div class="quick-title"><span class="eyebrow">Bildschirm-Lineal</span><h2>Ist dein Bildschirm richtig eingestellt?</h2></div>

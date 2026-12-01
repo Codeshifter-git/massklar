@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" role="img" aria-labelledby="table-title table-desc">
+  <title id="table-title">Modellbahn: Spuren und Maßstäbe</title>
+  <desc id="table-desc">Modellbahn-Spuren nach NEM 010: Z 1:220 mit 6,5 mm Gleis, N 1:160 mit 9 mm, TT 1:120 mit 12 mm, H0 1:87 mit 16,5 mm, S 1:64 mit 22,5 mm, 0 1:45 mit 32 mm, 1 1:32 mit 45 mm, II (G) 1:22,5 mit 45 mm.</desc>
+  <defs>
+    <style>
+      @font-face { font-family: 'Bitter'; src: url('../fonts/bitter-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Mono'; src: url('../fonts/dm-mono-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      .title { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 40px; fill: #1d2925; }
+      .subtitle { font-family: 'DM Sans', Arial, sans-serif; font-size: 20px; fill: #5a6a62; }
+      .th { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 22px; fill: #fffefa; }
+      .scale { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 24px; fill: #193f34; }
+      .val { font-family: 'DM Sans', Arial, sans-serif; font-size: 22px; fill: #1d2925; }
+      .use { font-family: 'DM Sans', Arial, sans-serif; font-size: 20px; fill: #5a6a62; }
+      .footer { font-family: 'DM Mono', monospace; font-size: 16px; fill: #5a6a62; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="880" fill="#fffefa"/>
+
+  <!-- Title -->
+  <text class="title" x="64" y="78">Modellbahn: Spuren und Maßstäbe</text>
+  <text class="subtitle" x="64" y="116">Von Spur Z bis Spur G — nach der Norm NEM 010.</text>
+
+  <!-- Header -->
+  <rect x="64" y="160" width="1072" height="56" fill="#193f34"/>
+  <text class="th" x="88" y="197">Spur</text>
+  <text class="th" x="280" y="197">Maßstab</text>
+  <text class="th" x="520" y="197">Gleis im Modell</text>
+  <text class="th" x="760" y="197">Wofür?</text>
+
+  <!-- Row 1: Z -->
+  <rect x="64" y="216" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="256">Z</text>
+  <text class="val" x="280" y="256">1:220</text>
+  <text class="use" x="520" y="256">6,5 mm</text>
+  <text class="use" x="760" y="256">Kleinste Spur</text>
+
+  <!-- Row 2: N -->
+  <rect x="64" y="278" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="scale" x="88" y="318">N</text>
+  <text class="val" x="280" y="318">1:160</text>
+  <text class="use" x="520" y="318">9 mm</text>
+  <text class="use" x="760" y="318">Lange Züge</text>
+
+  <!-- Row 3: TT -->
+  <rect x="64" y="340" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="380">TT</text>
+  <text class="val" x="280" y="380">1:120</text>
+  <text class="use" x="520" y="380">12 mm</text>
+  <text class="use" x="760" y="380">Guter Kompromiss</text>
+
+  <!-- Row 4: H0 -->
+  <rect x="64" y="402" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="scale" x="88" y="442">H0</text>
+  <text class="val" x="280" y="442">1:87</text>
+  <text class="use" x="520" y="442">16,5 mm</text>
+  <text class="use" x="760" y="442">Größte Auswahl</text>
+
+  <!-- Row 5: S -->
+  <rect x="64" y="464" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="504">S</text>
+  <text class="val" x="280" y="504">1:64</text>
+  <text class="use" x="520" y="504">22,5 mm</text>
+  <text class="use" x="760" y="504">Halb-Null</text>
+
+  <!-- Row 6: 0 -->
+  <rect x="64" y="526" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="scale" x="88" y="566">0</text>
+  <text class="val" x="280" y="566">1:45</text>
+  <text class="use" x="520" y="566">32 mm</text>
+  <text class="use" x="760" y="566">Viel Detail</text>
+
+  <!-- Row 7: 1 -->
+  <rect x="64" y="588" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="628">1</text>
+  <text class="val" x="280" y="628">1:32</text>
+  <text class="use" x="520" y="628">45 mm</text>
+  <text class="use" x="760" y="628">Großmodelle</text>
+
+  <!-- Row 8: II (G) -->
+  <rect x="64" y="650" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="scale" x="88" y="690">II (G)</text>
+  <text class="val" x="280" y="690">1:22,5</text>
+  <text class="use" x="520" y="690">45 mm</text>
+  <text class="use" x="760" y="690">Gartenbahn</text>
+
+  <!-- Divider + footer -->
+  <line x1="64" y1="748" x2="1136" y2="748" stroke="#e4e6dc" stroke-width="2"/>
+  <text class="footer" x="64" y="800">maßklar-rechner.de · Einfach rechnen. Klar verstehen.</text>
+</svg>

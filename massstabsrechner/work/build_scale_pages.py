@@ -22,6 +22,9 @@ Rules the generator enforces:
 - Title/H1/meta/guide prose use the form "1:1000" (no dot);
   values the JS renders (length-table title, result context/formula,
   scale table) use de-DE formatting ("1:1.000"), matching Intl.
+- Hub-only content (Baupläne / Modellbau reference blocks) is wrapped in
+  <!-- HUB-ONLY-START --> ... <!-- HUB-ONLY-END --> in the template and
+  stripped in build_page, so it never repeats on the 33 scale pages.
 - The compare tool keeps its generic 1:25.000 vs 1:50.000 example.
 - Area/volume guide steps keep their 1:100 example, framed as
   "Zum Beispiel bei 1:100" so it can't be misread as the page's scale.
@@ -891,6 +894,11 @@ def build_page(key):
     # per-scale blocks are rebuilt fresh at the end of build_page.
     html = re.sub(r'    <script type="application/ld\+json">.*?</script>\n', '', html, flags=re.DOTALL)
     assert 'application/ld+json' not in html, "JSON-LD strip failed"
+    # Hub-only sections (2026-12-01): the Baupläne + Modellbau reference
+    # blocks live only on the hub page — strip them from scale pages so the
+    # same generic content doesn't repeat on all 33 scale pages.
+    html, n = re.subn(r'    <!-- HUB-ONLY-START -->.*?    <!-- HUB-ONLY-END -->\n', '', html, count=1, flags=re.DOTALL)
+    assert n == 1, "hub-only block not stripped"
     css_version = re.search(r'href="\.\./styles\.min\.css\?v=(\d+)"', html).group(1)
 
     # --- head: title / meta / canonical / og / JSON-LD ---

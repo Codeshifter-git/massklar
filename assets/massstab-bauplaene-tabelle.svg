@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="694" viewBox="0 0 1200 694" role="img" aria-labelledby="table-title table-desc">
+  <title id="table-title">Baupläne: Maßstäbe nach DIN 1356</title>
+  <desc id="table-desc">Maßstäbe für Baupläne nach DIN 1356: Lageplan 1:500 und 1:1000, Vorentwurf 1:200, Entwurf und Bauantrag 1:100, Ausführung 1:50, Details 1:20, 1:10 und 1:5.</desc>
+  <defs>
+    <style>
+      @font-face { font-family: 'Bitter'; src: url('../fonts/bitter-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Mono'; src: url('../fonts/dm-mono-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      .title { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 40px; fill: #1d2925; }
+      .subtitle { font-family: 'DM Sans', Arial, sans-serif; font-size: 20px; fill: #5a6a62; }
+      .th { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 22px; fill: #fffefa; }
+      .scale { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 24px; fill: #193f34; }
+      .val { font-family: 'DM Sans', Arial, sans-serif; font-size: 22px; fill: #1d2925; }
+      .use { font-family: 'DM Sans', Arial, sans-serif; font-size: 20px; fill: #5a6a62; }
+      .footer { font-family: 'DM Mono', monospace; font-size: 16px; fill: #5a6a62; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="694" fill="#fffefa"/>
+
+  <!-- Title -->
+  <text class="title" x="64" y="78">Baupläne: Maßstäbe nach DIN 1356</text>
+  <text class="subtitle" x="64" y="116">Welcher Plan welchen Maßstab nutzt — vom Lageplan bis zum Detail.</text>
+
+  <!-- Header -->
+  <rect x="64" y="160" width="1072" height="56" fill="#193f34"/>
+  <text class="th" x="88" y="197">Plan</text>
+  <text class="th" x="380" y="197">Maßstab</text>
+  <text class="th" x="640" y="197">Wofür?</text>
+
+  <!-- Row 1: Lageplan -->
+  <rect x="64" y="216" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="256">Lageplan</text>
+  <text class="val" x="380" y="256">1:500 / 1:1000</text>
+  <text class="use" x="640" y="256">Grundstück und Nachbarn</text>
+
+  <!-- Row 2: Vorentwurf -->
+  <rect x="64" y="278" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="scale" x="88" y="318">Vorentwurf</text>
+  <text class="val" x="380" y="318">1:200</text>
+  <text class="use" x="640" y="318">Erste Ideen für das Haus</text>
+
+  <!-- Row 3: Entwurf und Bauantrag -->
+  <rect x="64" y="340" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="380">Entwurf und Bauantrag</text>
+  <text class="val" x="380" y="380">1:100</text>
+  <text class="use" x="640" y="380">Grundriss, Ansicht, Schnitt</text>
+
+  <!-- Row 4: Ausführung -->
+  <rect x="64" y="402" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="scale" x="88" y="442">Ausführung</text>
+  <text class="val" x="380" y="442">1:50</text>
+  <text class="use" x="640" y="442">Werkpläne für die Handwerker</text>
+
+  <!-- Row 5: Details -->
+  <rect x="64" y="464" width="1072" height="62" fill="#fffefa"/>
+  <text class="scale" x="88" y="504">Details</text>
+  <text class="val" x="380" y="504">1:20 / 1:10 / 1:5</text>
+  <text class="use" x="640" y="504">Anschlüsse und Bauteile</text>
+
+  <!-- Divider + footer -->
+  <line x1="64" y1="562" x2="1136" y2="562" stroke="#e4e6dc" stroke-width="2"/>
+  <text class="footer" x="64" y="614">maßklar-rechner.de · Einfach rechnen. Klar verstehen.</text>
+</svg>
