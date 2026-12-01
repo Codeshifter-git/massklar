@@ -37,6 +37,7 @@
     </script>
     <link rel="preload" href="fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/logo-mark.svg" as="image">
 <style>
       /* Loading skeleton — inline so it paints before the stylesheet arrives.
          Shown by the <head> script adding .is-loading to <html>; hidden by default. */
@@ -211,7 +212,7 @@
       </div>
     </div>
     <header class="site-header">
-      <a class="brand" href="#" aria-label="Maßklar Startseite"><img class="brand-img" src="assets/logo-mark.svg" width="30" height="30" alt="">
+      <a class="brand" href="#" aria-label="Maßklar Startseite"><img class="brand-img" src="assets/logo-mark.svg" width="30" height="30" alt="" fetchpriority="high">
         <span>Maßklar<span class="brand-period">.</span></span>
       </a>
       <nav class="top-nav" aria-label="Hauptnavigation">
@@ -311,6 +312,7 @@
           <article class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><h3>Hundealter</h3><p>Kleine Hunde altern langsamer als große. Die Formel dahinter kommt aus einer <a href="https://doi.org/10.1016/j.cels.2020.06.006">Studie der University of California</a>, erschienen 2020 in Cell Systems.</p></article>
           <article class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><h3>Schlafzyklus</h3><p>Ein Zyklus dauert etwa 90 Minuten. Wie viel Schlaf Erwachsene insgesamt brauchen — 7 bis 9 Stunden — hat die <a href="https://pubmed.ncbi.nlm.nih.gov/29073398/">National Sleep Foundation</a> 2015 untersucht.</p></article>
         </div>
+        <p class="why-intro">Von <a href="ueber-massklar.html">Hasnan Ali</a>, Informatik-Student in Multan — zuletzt geprüft am 30. November 2026.</p>
       </section>
 
       <section class="tools-section" id="ratgeber">
@@ -347,7 +349,7 @@
     <footer class="site-footer">
       <div class="footer-main">
         <div class="footer-brand-col">
-          <a class="brand footer-brand" href="#"><img class="brand-img" src="assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
+          <a class="brand footer-brand" href="#"><img class="brand-img" src="assets/logo-mark.svg" width="26" height="26" alt="" loading="lazy"><span>Maßklar<span class="brand-period">.</span></span></a>
           <p>Kostenlose Online-Rechner — einfach, schnell und ohne Anmeldung. Ein Produkt von Hastle.</p>
           <a class="footer-mail" href="mailto:kontakt@massklar-rechner.de">&#9993; kontakt@massklar-rechner.de</a>
         </div>

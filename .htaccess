@@ -10,6 +10,13 @@
   # HSTS (Semrush audit 2026-11-27): tell browsers to use HTTPS only, for
   # the apex and www. max-age 1 year, includeSubDomains.
   Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # Security headers (iSkills audit 2026-12-01, score 50): frame, MIME sniffing,
+  # permissions and referrer. HSTS preload deliberately NOT added (one-way
+  # commitment, not worth it for a young domain).
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
 # Serve a Markdown version of the homepage when an agent asks for it
