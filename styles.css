@@ -297,6 +297,16 @@ h1, h2, h3, p { margin-top: 0; }
 .compare-result { max-width: 1050px; margin: 0 auto; }
 .guide-section { display: grid; grid-template-columns: .85fr 1.15fr; gap: 0 10%; padding: 80px 15% 92px; background: var(--green-dark); color: #fffefa; }
 .guide-section > [class$="-note"] { grid-column: 1 / -1; }
+/* .table-intro inside a dark guide section must stay light: the base rule
+   (#4f5f56) is meant for light backgrounds and is unreadable on green-dark. */
+.guide-section .table-intro { color: #c2cec5; }
+.guide-section .table-intro strong { color: #fffefa; }
+/* was-ist §1 only: the steps move into the right column, under the formula
+   line, instead of stacking below the intro in the left column. The intro
+   spans both rows so the right column fills instead of leaving a gap. */
+.guide-section--steps-right { grid-template-rows: auto 1fr; }
+.guide-section--steps-right .guide-intro { grid-column: 1; grid-row: 1 / span 2; }
+.guide-section--steps-right .guide-steps { grid-column: 2; grid-row: 2; }
 .guide-intro .eyebrow { color: var(--orange); }.guide-intro h2 { margin: 0 0 20px; font: 600 34px/1.22 var(--display); letter-spacing: -0.5px; }.guide-intro h2 span { color: var(--orange); }
 .guide-intro > p:not(.eyebrow) { max-width: 360px; margin: 0; color: #c2cec5; font-size: 15px; line-height: 1.8; }
 .formula-card { display: flex; flex-direction: column; gap: 10px; margin-top: 30px; padding: 20px; border: 1px solid #49675c; border-radius: 5px; background: #21483c; }
@@ -378,7 +388,7 @@ h1, h2, h3, p { margin-top: 0; }
   .table-section { padding: 48px 5%; }.scale-links-section { padding: 40px 5% 48px; }.scale-table { font-size: 13px; }.scale-table th, .scale-table td { padding: 12px 8px; white-space: normal; line-height: 1.45; }.scale-table thead th { font-size: 11px; }.scale-table tbody th { font-size: 13px; } .length-table { font-size: 13px; }.length-table th, .length-table td { padding: 12px 8px; }.length-table thead th { font-size: 11px; }.length-table tbody th { font-size: 13px; }
   .practice-section { padding: 48px 5%; }
   .compare-section { padding: 48px 5%; }.compare-grid { grid-template-columns: 1fr; }
-  .guide-section, .faq-section { grid-template-columns: 1fr; gap: 33px; padding: 56px 8%; }.guide-intro h2 { font-size: 31px; }.formula-card { margin-top: 19px; }.faq-section { gap: 26px; }.faq-heading h2 { font-size: 28px; }
+  .guide-section, .faq-section { grid-template-columns: 1fr; gap: 33px; padding: 56px 8%; }.guide-section--steps-right { grid-template-rows: none; }.guide-section--steps-right .guide-intro, .guide-section--steps-right .guide-steps { grid-column: auto; grid-row: auto; }.guide-intro h2 { font-size: 31px; }.formula-card { margin-top: 19px; }.faq-section { gap: 26px; }.faq-heading h2 { font-size: 28px; }
   .footer-main { grid-template-columns: 1fr; gap: 32px; padding: 48px 6% 32px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px 6%; }
   .footer-note { padding: 0 6% 24px; }
