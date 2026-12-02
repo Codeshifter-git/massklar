@@ -62,6 +62,9 @@ main { animation: page-in .5s ease both; }
 a { color: inherit; text-decoration: none; }
 /* Email addresses in page content stand out: orange + underlined. */
 main a[href^="mailto:"] { color: var(--orange); text-decoration: underline; }
+/* In-text links: orange + underlined so they read as links (before: inherited colour, no underline, invisible). Deliberately low specificity so designed components keep their own link styles (tool cards, scale lists, category cards, aside links). */
+main p a, main li a, main td a { color: var(--orange); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+main p a:hover, main li a:hover, main td a:hover { color: var(--orange-dark); }
 button, input, select { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
 
