@@ -347,6 +347,11 @@ h1, h2, h3, p { margin-top: 0; }
 .footer-brand-col > p { margin: 16px 0; color: #b9cec2; font-size: 14px; line-height: 1.7; }
 .footer-mail { color: #fffefa; font-size: 14px; font-weight: 600; }
 .footer-mail:hover { text-decoration: underline; }
+.footer-social { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; }
+.footer-social-label { color: #fffefa; font-size: 14px; font-weight: 600; }
+.footer-social-link { display: inline-flex; align-items: center; gap: 6px; color: #c4d6cb; font-size: 14px; }
+.footer-social-link:hover { color: #fffefa; text-decoration: underline; }
+.footer-social-link svg { flex: none; }
 .footer-col h3 { margin: 0 0 18px; color: #fffefa; font: 600 15px var(--display); }
 .footer-col h3::after { content: ""; display: block; width: 24px; height: 2px; margin-top: 8px; background: var(--orange); }
 .footer-col ul { margin: 0; padding: 0; list-style: none; }
