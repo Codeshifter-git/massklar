@@ -471,7 +471,7 @@ function renderRuler(pxPer10cm) {
     const tick = document.createElement("span");
     tick.className = "ruler-tick";
     tick.style.left = `${i * pxPerCm}px`;
-    tick.innerHTML = `<span>${i}</span>`;
+    tick.innerHTML = `<span${i === 0 ? ' style="left:0"' : ''}>${i}</span>`;
     rulerTicks.appendChild(tick);
   }
   try { localStorage.setItem(RULER_KEY, String(pxPer10cm)); } catch { /* ignore */ }

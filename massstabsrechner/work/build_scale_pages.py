@@ -1033,7 +1033,7 @@ def build_page(key):
     # --- hero ---
     html = rep(html, "<h1>Maßstabsrechner.<br><span>Für Karten, Grundrisse und Modelle.</span></h1>",
                f"<h1>Maßstab {label}.<br><span>{d['use_line']}</span></h1>")
-    html = rep(html, '<p class="hero-description">Ein Maßstab sagt, wie viel kleiner etwas gezeichnet ist als in echt. Bei 1:25.000 ist 1 cm auf der Karte 250 m in echt. Echte Länge = Plan-Länge × Maßstabszahl.</p>',
+    html = rep(html, '<p class="hero-description">Ein Maßstab sagt, <strong>wie viel kleiner etwas gezeichnet ist als in echt</strong>. Bei 1:25.000 ist 1 cm auf der Karte 250 m in echt. Echte Länge = Plan-Länge × Maßstabszahl.</p>',
                f'<p class="hero-description">{hero}</p>')
 
     # --- calculator defaults + static result ---
@@ -1238,13 +1238,13 @@ def build_page(key):
     # WebApplication items as invalid. The pages keep FAQPage, BreadcrumbList
     # and HowTo, which need no reviews.
     # FAQPage must match the VISIBLE FAQ section (Google requires schema ==
-    # visible content): extract all 14 questions/answers from the built page.
+    # visible content): extract all 10 questions/answers from the built page.
     faq_section = re.search(r'<section class="faq-section">(.*?)</section>', html, re.DOTALL).group(1)
     faq_re = re.compile(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', re.DOTALL)
     visible_faqs = [(re.sub(r"<[^>]+>", "", m.group(1)).strip(),
                      re.sub(r"<[^>]+>", "", m.group(2)).strip())
                     for m in faq_re.finditer(faq_section)]
-    assert len(visible_faqs) == 14, f"expected 14 visible FAQs, got {len(visible_faqs)}"
+    assert len(visible_faqs) == 10, f"expected 10 visible FAQs, got {len(visible_faqs)}"
     faq_ld = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
