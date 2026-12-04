@@ -69,6 +69,11 @@ button, input, select { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
 
 .site-header { min-height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 10px 7.1%; border-bottom: 1px solid rgba(29,41,37,.08); }
+/* Sticky header: stays at the top while scrolling so the nav is always one
+   click away. Solid background so scrolled content never shows through;
+   z-index 40 sits above page content (hero art max 3) but below the
+   back-to-top button (50), cookie banner (60) and skip link (100). */
+.site-header { position: sticky; top: 0; z-index: 40; background: var(--paper); box-shadow: 0 2px 12px rgba(29,41,37,.08); }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 800 20px var(--display); letter-spacing: -.3px; }
 .brand-mark { width: 30px; height: 30px; border-radius: 9px 9px 9px 3px; display: grid; place-items: center; background: var(--orange); color: var(--green-dark); font: 600 12px var(--mono); letter-spacing: -1px; }
 .brand-img { width: 30px; height: 30px; display: block; }
