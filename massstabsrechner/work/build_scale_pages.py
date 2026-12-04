@@ -903,21 +903,21 @@ def build_page(key):
     css_version = re.search(r'href="\.\./styles\.min\.css\?v=(\d+)"', html).group(1)
 
     # --- head: title / meta / canonical / og / JSON-LD ---
-    html = rep(html, "<title>Maßstabsrechner – Maßstab online berechnen | maßklar</title>",
+    html = rep(html, "<title>Maßstabsrechner: Maßstab berechnen und umrechnen | maßklar</title>",
                f"<title>{esc(title)}</title>")
-    html = rep(html, '<meta name="description" content="Kostenloser Maßstabsrechner: Maßstab berechnen und umrechnen für Karten, Grundrisse und Baupläne.">',
+    html = rep(html, '<meta name="description" content="Maßstabsrechner: Aus 4 cm auf dem Plan werden 1 km in echt. Maßstab berechnen und umrechnen für Karten, Grundrisse und Baupläne, kostenlos.">',
                f'<meta name="description" content="{esc(meta)}">')
     html = rep(html, '<link rel="canonical" href="https://massklar-rechner.de/massstabsrechner/">',
                f'<link rel="canonical" href="{canon}">')
-    html = rep(html, '<meta property="og:title" content="Maßstabsrechner – Maßstab online berechnen | maßklar">',
+    html = rep(html, '<meta property="og:title" content="Maßstabsrechner: Maßstab berechnen und umrechnen | maßklar">',
                f'<meta property="og:title" content="{esc(title)}">')
-    html = rep(html, '<meta property="og:description" content="Kostenloser Maßstabsrechner: Maßstab berechnen und umrechnen für Karten, Grundrisse und Baupläne.">',
+    html = rep(html, '<meta property="og:description" content="Maßstabsrechner: Aus 4 cm auf dem Plan werden 1 km in echt. Maßstab berechnen und umrechnen für Karten, Grundrisse und Baupläne, kostenlos.">',
                f'<meta property="og:description" content="{esc(meta)}">')
     html = rep(html, '<meta property="og:url" content="https://massklar-rechner.de/massstabsrechner/">',
                f'<meta property="og:url" content="{canon}">')
-    html = rep(html, '<meta name="twitter:title" content="Maßstabsrechner – Maßstab online berechnen | maßklar">',
+    html = rep(html, '<meta name="twitter:title" content="Maßstabsrechner: Maßstab berechnen und umrechnen | maßklar">',
                f'<meta name="twitter:title" content="{esc(title)}">')
-    html = rep(html, '<meta name="twitter:description" content="Kostenloser Maßstabsrechner: Maßstab berechnen und umrechnen für Karten, Grundrisse und Baupläne.">',
+    html = rep(html, '<meta name="twitter:description" content="Maßstabsrechner: Aus 4 cm auf dem Plan werden 1 km in echt. Maßstab berechnen und umrechnen für Karten, Grundrisse und Baupläne, kostenlos.">',
                f'<meta name="twitter:description" content="{esc(meta)}">')
     # og:image, og:site_name, twitter:card and twitter:image are identical on
     # every scale page (absolute URL / site name / summary_large_image), so
