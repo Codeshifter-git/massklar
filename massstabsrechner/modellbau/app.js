@@ -396,3 +396,21 @@ copyButton.addEventListener("click", async (event) => {
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 if (!loadState()) setTarget("drawing", { save: false });
 calculate();
+
+// Scale-links carousel: prev/next buttons scroll the chip track by one page.
+// No library, no autoplay. Buttons disable themselves at each end.
+document.querySelectorAll(".scale-carousel").forEach((carousel) => {
+  const track = carousel.querySelector(".scale-carousel-track");
+  const prev = carousel.querySelector(".scale-carousel-prev");
+  const next = carousel.querySelector(".scale-carousel-next");
+  if (!track || !prev || !next) return;
+  const step = () => Math.max(track.clientWidth * 0.8, 200);
+  const update = () => {
+    prev.disabled = track.scrollLeft <= 0;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+  };
+  prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+  next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  track.addEventListener("scroll", update, { passive: true });
+  update();
+});

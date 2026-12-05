@@ -27,6 +27,14 @@ let lastSubmitAt = 0;
 let lastValue = "";
 
 function format(value) { return formatNumber.format(value); }
+// Default result unit by scale: small scales (1:1) read best in cm,
+// model scales in m, map scales in km. Only the fresh-load default;
+// a saved state, a URL param or the user's own pick always wins.
+function defaultRealUnitForScale(scale) {
+  if (Number.isFinite(scale) && scale >= 1000) return "km";
+  if (Number.isFinite(scale) && scale >= 100) return "m";
+  return "cm";
+}
 function formatLength(meters, preferredUnit) {
   return `${format(meters / unitInMeters[preferredUnit])} ${preferredUnit}`;
 }
@@ -513,5 +521,28 @@ shareButton.addEventListener("click", async () => {
 });
 document.querySelector("#print-button").addEventListener("click", () => window.print());
 document.querySelector("#current-year").textContent = new Date().getFullYear();
-if (!loadFromURL() && !loadState()) setTarget("real", { save: false });
+if (!loadFromURL() && !loadState()) {
+  setTarget("real", { save: false });
+  // Fresh visitor: default the result unit to the scale, so 1:1 shows cm
+  // (not 0,00004 km) and 1:25000 still shows km.
+  realUnit.value = defaultRealUnitForScale(Number(scaleInput.value));
+}
 calculate();
+
+// Scale-links carousel: prev/next buttons scroll the chip track by one page.
+// No library, no autoplay. Buttons disable themselves at each end.
+document.querySelectorAll(".scale-carousel").forEach((carousel) => {
+  const track = carousel.querySelector(".scale-carousel-track");
+  const prev = carousel.querySelector(".scale-carousel-prev");
+  const next = carousel.querySelector(".scale-carousel-next");
+  if (!track || !prev || !next) return;
+  const step = () => Math.max(track.clientWidth * 0.8, 200);
+  const update = () => {
+    prev.disabled = track.scrollLeft <= 0;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+  };
+  prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+  next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  track.addEventListener("scroll", update, { passive: true });
+  update();
+});

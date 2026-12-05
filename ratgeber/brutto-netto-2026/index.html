@@ -61,7 +61,7 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=28">
+    <link rel="stylesheet" href="../../styles.min.css?v=36">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -189,6 +189,14 @@
         <div class="sk-card"></div>
       </div>
     </div>
+    <div class="topbar">
+      <span class="topbar-tagline">Kostenlose Rechner, einfach erklärt.</span>
+      <div class="topbar-socials">
+        <a class="topbar-social-link" href="https://www.facebook.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a class="topbar-social-link" href="https://www.instagram.com/massklarrechner/" target="_blank" rel="noopener" aria-label="maßklar auf Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+        <a class="topbar-social-link" href="https://de.pinterest.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Pinterest"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.627 0 11.985-5.373 11.985-12.013 0-6.62-5.373-11.987-12.017-11.987z"/></svg></a>
+      </div>
+    </div>
     <header class="site-header">
       <a class="brand" href="../../" aria-label="Maßklar Startseite"><img class="brand-img" src="../../assets/logo-mark.svg" width="30" height="30" alt="">
         <span>Maßklar<span class="brand-period">.</span></span>
@@ -224,8 +232,33 @@
           <div class="floating-note"><span class="note-icon">↗</span><span><strong>3.000 € brutto</strong><small>Steuerklasse I</small></span><span class="note-equals">=</span><span><strong>2.054,42 €</strong><small>netto im Monat</small></span></div>
           <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
           <span class="hero-index">Ratgeber 10 / 14</span>
+          <a class="overview-btn overview-btn-hero" href="#ueberblick">
+            <span>
+              <span class="overview-btn-title">Überblick</span>
+              <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+            </span>
+            <span class="overview-chevron" aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
+      <section class="overview-section" id="ueberblick" aria-label="Überblick">
+        <div class="overview-card">
+          <div class="overview-card-head">
+            <span class="overview-btn-title">Überblick</span>
+            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+          </div>
+          <div class="overview-card-body">
+                  <p>Vom Brutto gehen Lohnsteuer, Solidaritätszuschlag, Kirchensteuer und vier Sozialabgaben ab. Bei 3.000 € brutto bleiben in Steuerklasse I etwa 2.054 € netto übrig.</p>
+                  <ul>
+                    <li><strong>Abzüge:</strong> Lohnsteuer, Renten-, Kranken-, Pflege- und Arbeitslosenversicherung, dazu Soli und Kirchensteuer.</li>
+                    <li><strong>Größenordnung:</strong> Bei 3.000 € brutto gehen rund 950 € an Abzügen weg, etwa ein Drittel.</li>
+                    <li><strong>Merke:</strong> Die Steuerklasse ändert nur den monatlichen Abzug, die Jahressteuer bleibt gleich.</li>
+                  </ul>
+          </div>
+        </div>
+        <script>(function(){var c=document.querySelector('.overview-card');if(!c){return;}if(!('IntersectionObserver' in window)){c.classList.add('shine');return;}var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){c.classList.add('shine');o.disconnect();}},{threshold:0.35});o.observe(c);})();</script>
+      </section>
+
 
       <section class="guide-section" id="rechenweg">
         <div class="guide-intro">
@@ -440,12 +473,6 @@
           <a class="brand footer-brand" href="../../"><img class="brand-img" src="../../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
           <p>Brutto-Netto 2026. Einfach, schnell und ohne Mathe-Stress. Ein Produkt von Hastle.</p>
           <a class="footer-mail" href="mailto:kontakt@massklar-rechner.de">&#9993; kontakt@massklar-rechner.de</a>
-          <div class="footer-social">
-            <span class="footer-social-label">Folge uns</span>
-            <a class="footer-social-link" href="https://www.facebook.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span>Facebook</span></a>
-            <a class="footer-social-link" href="https://www.instagram.com/massklarrechner/" target="_blank" rel="noopener" aria-label="maßklar auf Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
-            <a class="footer-social-link" href="https://de.pinterest.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Pinterest"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.627 0 11.985-5.373 11.985-12.013 0-6.62-5.373-11.987-12.017-11.987z"/></svg><span>Pinterest</span></a>
-          </div>
         </div>
         <nav class="footer-col" aria-label="Beliebte Rechner">
           <h3>Beliebte Rechner</h3>

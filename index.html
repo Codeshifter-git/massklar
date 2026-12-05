@@ -57,7 +57,7 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="styles.min.css?v=28">
+    <link rel="stylesheet" href="styles.min.css?v=36">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -218,13 +218,28 @@
         <div class="sk-card"></div>
       </div>
     </div>
+    <div class="topbar">
+      <span class="topbar-tagline">Kostenlose Rechner, einfach erklärt.</span>
+      <div class="topbar-socials">
+        <a class="topbar-social-link" href="https://www.facebook.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a class="topbar-social-link" href="https://www.instagram.com/massklarrechner/" target="_blank" rel="noopener" aria-label="maßklar auf Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+        <a class="topbar-social-link" href="https://de.pinterest.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Pinterest"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.627 0 11.985-5.373 11.985-12.013 0-6.62-5.373-11.987-12.017-11.987z"/></svg></a>
+      </div>
+    </div>
     <header class="site-header">
       <a class="brand" href="#" aria-label="Maßklar Startseite"><img class="brand-img" src="assets/logo-mark.svg" width="30" height="30" alt="" fetchpriority="high">
         <span>Maßklar<span class="brand-period">.</span></span>
       </a>
       <nav class="top-nav" aria-label="Hauptnavigation">
         <a href="#rechner">Rechner</a>
-        <a href="#kategorien">Kategorien</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-btn" type="button" aria-haspopup="true">Kategorien <span class="nav-dropdown-chevron" aria-hidden="true">↓</span></button>
+          <div class="nav-dropdown-menu">
+            <a href="#kat-geld">Geld &amp; Finanzen</a>
+            <a href="#kat-zeit">Zeit &amp; Datum</a>
+            <a href="#kat-alltag">Alltag &amp; Wohnen</a>
+          </div>
+        </div>
         <a href="#fragen">Fragen</a>
         <a href="#ratgeber">Ratgeber</a>
         <a href="https://massklar-rechner.de/ueber-massklar.html">Was ist maßklar?</a>
@@ -237,7 +252,7 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span> Kostenlose Rechner, ohne Anmeldung</p>
           <h1>Alle Rechner.<br><span>Ganz einfach.</span></h1>
-          <p class="hero-description">Bei maßklar findest du deutsche Rechner für Schule, Arbeit und Alltag, vom Maßstab bis zum Brutto-Netto. Du tippst zwei Zahlen ein. <strong>Du siehst das Ergebnis sofort.</strong></p>
+          <p class="hero-description">Bei maßklar findest du <strong>kostenlose Rechner</strong> für Schule, Arbeit und Alltag, vom Maßstab bis zum Brutto-Netto. Du tippst einfach zwei Zahlen ein und siehst das Ergebnis sofort.</p>
           <div class="hero-actions">
             <a class="button-primary" href="#rechner">Rechner entdecken <span aria-hidden="true">↓</span></a>
             <a class="btn-kontakt" href="https://massklar-rechner.de/kontakt.html">Kontakt</a>
@@ -255,9 +270,9 @@
 
       <section class="tools-section" id="rechner">
         <div class="quick-title"><span class="eyebrow">Beliebte Rechner</span><h2>Alle Rechner auf einen Blick.</h2></div>
-        <p class="table-intro">Such dir einen Rechner aus und tipp ihn an, er rechnet sofort los.</p>
+        <p class="table-intro">Such dir einen Rechner aus und tipp ihn an – und rechne los.</p>
         <div class="tool-grid">
-          <a class="tool-card" href="massstabsrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstabsrechner</span><span class="tool-desc">Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, beide Längen sehen.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="massstabsrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstabsrechner</span><span class="tool-desc">Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, um beide Längen zu sehen.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
           <a class="tool-card" href="altersrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 12h14v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7z"/><path d="M9 9V6M12 9V5M15 9V6"/></svg></span><span class="tool-text"><span class="tool-title">Altersrechner</span><span class="tool-desc">Wie alt bist du, auf den Tag genau? In Jahren, Monaten und Tagen, plus Countdown bis zum nächsten Geburtstag.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
           <a class="tool-card" href="massstabsrechner/modellbau/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="13" rx="2"/><path d="M6 9h12"/><path d="M9 12.5h.01M15 12.5h.01"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="19" r="1.6"/></svg></span><span class="tool-text"><span class="tool-title">Modellbau-Maßstab</span><span class="tool-desc">H0, Spur N oder 1:72: Aus der echten Länge wird hier die Länge für dein Modell. Zum Beispiel: 12 Meter in echt sind bei 1:87 nur 13,8 cm.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
           <a class="tool-card" href="prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
@@ -283,7 +298,7 @@
       <section class="categories-section" id="kategorien">
         <div class="quick-title"><span class="eyebrow">Rechner nach Kategorien</span><h2>Finde schneller, was du suchst.</h2></div>
         <div class="cat-grid">
-          <article class="cat-card">
+          <article class="cat-card" id="kat-geld">
             <h3>Geld &amp; Finanzen</h3>
             <ul>
               <li><a href="brutto-netto-rechner/">Brutto-Netto-Rechner</a></li>
@@ -294,7 +309,7 @@
               <li><a href="buergergeld-rechner/">Grundsicherungsgeld-Rechner</a></li>
             </ul>
           </article>
-          <article class="cat-card">
+          <article class="cat-card" id="kat-zeit">
             <h3>Zeit &amp; Datum</h3>
             <ul>
               <li><a href="altersrechner/">Altersrechner</a></li>
@@ -303,7 +318,7 @@
               <li><a href="schlafzyklus-rechner/">Schlafzyklus-Rechner</a></li>
             </ul>
           </article>
-          <article class="cat-card">
+          <article class="cat-card" id="kat-alltag">
             <h3>Alltag &amp; Wohnen</h3>
             <ul>
               <li><a href="massstabsrechner/">Maßstabsrechner</a></li>
@@ -318,7 +333,7 @@
 
       <section class="why-section">
         <div class="quick-title"><span class="eyebrow">Woher die Zahlen kommen</span><h2>Geprüft, nicht geraten.</h2></div>
-        <p class="why-intro">Jeder Rechner auf dieser Seite rechnet mit Zahlen, die <strong>irgendwo offiziell stehen</strong>. Hier sind die wichtigsten Quellen, der Rest steht auf den Seiten der Rechner selbst.</p>
+        <p class="why-intro">Alle Ergebnisse sind geprüft und getestet, damit bei deinen Rechnungen kein Fehler passiert. Hier sind die wichtigsten Quellen, der Rest steht auf den Seiten der Rechner selbst.</p>
         <div class="why-grid">
           <article class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><h3>Brutto-Netto</h3><p>Steuern und Abgaben folgen dem <a href="https://www.bundesfinanzministerium.de/Datenportal/Daten/frei-nutzbare-produkte/Anwendungen/Programmablaufplan-2026/Programmablaufplan-2026.html?nn=194318">Programmablaufplan 2026 des Bundesfinanzministeriums</a>. Solange es keinen Plan für 2027 gibt, bleibt es bei diesem.</p></article>
           <article class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><h3>Indexmiete</h3><p>Die Miete steigt mit dem Verbraucherpreisindex, den das <a href="https://www.destatis.de/DE/Themen/Wirtschaft/Konjunkturindikatoren/Basisdaten/vpi001a.html?view=main%5BPrint%5D">Statistische Bundesamt</a> jeden Monat misst. Die Regeln dazu stehen in <a href="https://www.gesetze-im-internet.de/bgb/__557b.html">§&nbsp;557b BGB</a>.</p></article>
@@ -330,7 +345,7 @@
 
       <section class="tools-section" id="ratgeber">
         <div class="quick-title"><span class="eyebrow">Ratgeber</span><h2>Erst lesen, dann rechnen.</h2></div>
-        <p class="table-intro">Kurze Anleitungen <strong>in einfacher Sprache</strong>, mit Beispielen zum Nachrechnen und wenn du willst, rechnest du gleich mit dem passenden Rechner weiter.</p>
+        <p class="table-intro">Kurze Anleitungen, <strong>einfach erklärt</strong>, mit Beispielen zum Nachrechnen – und wenn du willst, rechnest du gleich mit dem passenden Rechner weiter.</p>
         <div class="tool-grid">
           <a class="tool-card" href="ratgeber/massstab-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21H3v-4z"/><path d="M18 4l-1.5 1.5M19 5l-1.5 1.5M20 6l-1.5 1.5"/></svg></span><span class="tool-text"><span class="tool-title">Maßstab berechnen</span><span class="tool-desc">Die drei Formeln, in Worten erklärt, mit Beispielen zum Nachrechnen und ein paar Aufgaben dazu.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
           <a class="tool-card" href="ratgeber/modellgroesse-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="13" rx="2"/><path d="M6 9h12"/><path d="M9 12.5h.01M15 12.5h.01"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="19" r="1.6"/></svg></span><span class="tool-text"><span class="tool-title">Modellgröße berechnen</span><span class="tool-desc">Echte Länge durch den Maßstab teilen: So rechnest du es aus, mit Beispielen für H0 und 1:72.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
@@ -367,12 +382,6 @@
           <a class="brand footer-brand" href="#"><img class="brand-img" src="assets/logo-mark.svg" width="26" height="26" alt="" loading="lazy"><span>Maßklar<span class="brand-period">.</span></span></a>
           <p>Kostenlose Online-Rechner. Einfach, schnell und ohne Anmeldung. Ein Produkt von Hastle.</p>
           <a class="footer-mail" href="mailto:kontakt@massklar-rechner.de">&#9993; kontakt@massklar-rechner.de</a>
-          <div class="footer-social">
-            <span class="footer-social-label">Folge uns</span>
-            <a class="footer-social-link" href="https://www.facebook.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span>Facebook</span></a>
-            <a class="footer-social-link" href="https://www.instagram.com/massklarrechner/" target="_blank" rel="noopener" aria-label="maßklar auf Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
-            <a class="footer-social-link" href="https://de.pinterest.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Pinterest"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.627 0 11.985-5.373 11.985-12.013 0-6.62-5.373-11.987-12.017-11.987z"/></svg><span>Pinterest</span></a>
-          </div>
         </div>
         <nav class="footer-col" aria-label="Beliebte Rechner">
           <h3>Beliebte Rechner</h3>

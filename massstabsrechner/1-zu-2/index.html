@@ -54,7 +54,7 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=28">
+    <link rel="stylesheet" href="../../styles.min.css?v=36">
     
     <script type="application/ld+json">
       {
@@ -223,6 +223,14 @@
         <div class="sk-card"></div>
       </div>
     </div>
+    <div class="topbar">
+      <span class="topbar-tagline">Kostenlose Rechner, einfach erklärt.</span>
+      <div class="topbar-socials">
+        <a class="topbar-social-link" href="https://www.facebook.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a class="topbar-social-link" href="https://www.instagram.com/massklarrechner/" target="_blank" rel="noopener" aria-label="maßklar auf Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+        <a class="topbar-social-link" href="https://de.pinterest.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Pinterest"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.627 0 11.985-5.373 11.985-12.013 0-6.62-5.373-11.987-12.017-11.987z"/></svg></a>
+      </div>
+    </div>
     <header class="site-header">
       <a class="brand" href="../../" aria-label="Maßklar Startseite">
         <img class="brand-img" src="../../assets/logo-mark.svg" width="30" height="30" alt="">
@@ -314,6 +322,25 @@
       </div>
       </section>
 
+      <section class="overview-section" id="ueberblick" aria-label="Überblick">
+        <div class="overview-card">
+          <div class="overview-card-head">
+            <span class="overview-btn-title">Überblick</span>
+            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+          </div>
+          <div class="overview-card-body">
+                <!-- OVERVIEW-SUMMARY-START -->
+                <p>Im Maßstab 1:2 ist 1 cm auf dem Plan 2 cm in echt. Für technische Zeichnungen mittelgroßer Bauteile.</p>
+                <ul>
+                  <li>Ein Beispiel: Ein Bauteil ist auf der Zeichnung 7,5 cm lang, in echt sind das 15 cm (7,5 × 2 = 15 cm).</li>
+                  <li><strong>Merke:</strong> Erst die Einheiten angleichen, dann rechnen, sonst wird das Zehnfache herauskommen.</li>
+                </ul>
+                <!-- OVERVIEW-SUMMARY-END -->
+          </div>
+        </div>
+        <script>(function(){var c=document.querySelector('.overview-card');if(!c){return;}if(!('IntersectionObserver' in window)){c.classList.add('shine');return;}var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){c.classList.add('shine');o.disconnect();}},{threshold:0.35});o.observe(c);})();</script>
+      </section>
+
       <section class="table-section" id="wofuer">
         <div class="quick-title"><span class="eyebrow">Im Alltag</span><h2>Wofür nutzt man den Maßstab 1:2?</h2></div>
         <p class="table-intro">1:2 ist der Maßstab für technische Zeichnungen mittelgroßer Bauteile, die für die Originalgröße (1:1) zu groß wären: Werkzeuge, Maschinenelemente, Möbelbeschläge und Profile. Auch Konstruktionszeichnungen im Maschinenbau nutzen 1:2, wenn ein Teil zur Hälfte gezeichnet wird, damit es auf das Blatt passt. Dazu kommen sehr große Modelle im Modellbau, zum Beispiel RC-Fahrzeuge, Flugmodelle und Schiffsmodelle in der Größenklasse „halb so groß wie das Original“ und Anschauungsobjekte in Schule, Museum oder Ausstellung. Für Karten ist 1:2 nicht üblich: Dort wird viel stärker verkleinert. Die Norm DIN ISO 5455 führt 1:2 als Verkleinerungsmaßstab. Nicht verwechseln mit 2:1: Das ist eine Vergrößerung, keine Verkleinerung.</p>
@@ -372,11 +399,11 @@
             </tbody>
           </table>
         </div>
-        <figure style="margin: 28px 0 0;">
+        <figure class="content-img">
           <img src="../../assets/massstab-1-cm-auf-dem-plan.png" width="1200" height="760" alt="Balkendiagramm: 1 cm auf dem Plan sind je nach Maßstab 1 bis 10 Meter in echt." loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px;">
           <figcaption style="margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.6;">Die Tabelle als Bild: So wächst die echte Länge mit der Maßstabszahl.</figcaption>
         </figure>
-        <figure style="margin: 28px 0 0;">
+        <figure class="content-img">
           <img src="../../assets/massstab-tabelle-1-cm.png" width="1200" height="880" alt="Maßstabstabelle: 1 cm auf dem Plan bei den Maßstäben 1:50 bis 1:50.000." loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px;">
           <figcaption style="margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.6;">Die 8 häufigsten Maßstäbe als Tabelle, zum Speichern oder Ausdrucken.</figcaption>
         </figure>
@@ -385,7 +412,11 @@
       <section class="scale-links-section" id="massstaebe">
         <div class="section-heading"><p class="eyebrow">Alle Maßstäbe</p><h2>Andere Maßstäbe.</h2></div>
         <p class="table-intro">Jeder Maßstab hat seine eigene Seite, mit Rechner, Längentabelle und einem Beispiel aus der Praxis. Zurück zum <a href="../">Maßstabsrechner</a>, oder schau dir die <a href="#anleitung">Formeln und Beispiele</a> an.</p>
-        <p class="scale-links"><a href="../1-zu-1/">Maßstab 1:1</a> · <span aria-current="page">Maßstab 1:2</span> · <a href="../1-zu-5/">Maßstab 1:5</a> · <a href="../1-zu-10/">Maßstab 1:10</a> · <a href="../1-zu-12/">Maßstab 1:12</a> · <a href="../1-zu-16/">Maßstab 1:16</a> · <a href="../1-zu-20/">Maßstab 1:20</a> · <a href="../1-zu-24/">Maßstab 1:24</a> · <a href="../1-zu-25/">Maßstab 1:25</a> · <a href="../1-zu-35/">Maßstab 1:35</a> · <a href="../1-zu-50/">Maßstab 1:50</a> · <a href="../1-zu-72/">Maßstab 1:72</a> · <a href="../1-zu-75/">Maßstab 1:75</a> · <a href="../1-zu-87/">Maßstab 1:87</a> · <a href="../1-zu-100/">Maßstab 1:100</a> · <a href="../1-zu-150/">Maßstab 1:150</a> · <a href="../1-zu-160/">Maßstab 1:160</a> · <a href="../1-zu-200/">Maßstab 1:200</a> · <a href="../1-zu-220/">Maßstab 1:220</a> · <a href="../1-zu-250/">Maßstab 1:250</a> · <a href="../1-zu-300/">Maßstab 1:300</a> · <a href="../1-zu-500/">Maßstab 1:500</a> · <a href="../1-zu-1000/">Maßstab 1:1.000</a> · <a href="../1-zu-2000/">Maßstab 1:2.000</a> · <a href="../1-zu-2500/">Maßstab 1:2.500</a> · <a href="../1-zu-5000/">Maßstab 1:5.000</a> · <a href="../1-zu-10000/">Maßstab 1:10.000</a> · <a href="../1-zu-25000/">Maßstab 1:25.000</a> · <a href="../1-zu-50000/">Maßstab 1:50.000</a> · <a href="../1-zu-100000/">Maßstab 1:100.000</a> · <a href="../1-zu-200000/">Maßstab 1:200.000</a> · <a href="../2-zu-1/">Maßstab 2:1</a> · <a href="../3-zu-1/">Maßstab 3:1</a> · <a href="../5-zu-1/">Maßstab 5:1</a> · <a href="../10-zu-1/">Maßstab 10:1</a></p>
+        <div class="scale-carousel">
+          <button class="scale-carousel-btn scale-carousel-prev" type="button" aria-label="Vorherige Maßstäbe">‹</button>
+          <div class="scale-carousel-track"><a class="scale-chip" href="../1-zu-1/">Maßstab 1:1</a><span class="scale-chip" aria-current="page">Maßstab 1:2</span><a class="scale-chip" href="../1-zu-5/">Maßstab 1:5</a><a class="scale-chip" href="../1-zu-10/">Maßstab 1:10</a><a class="scale-chip" href="../1-zu-12/">Maßstab 1:12</a><a class="scale-chip" href="../1-zu-16/">Maßstab 1:16</a><a class="scale-chip" href="../1-zu-20/">Maßstab 1:20</a><a class="scale-chip" href="../1-zu-24/">Maßstab 1:24</a><a class="scale-chip" href="../1-zu-25/">Maßstab 1:25</a><a class="scale-chip" href="../1-zu-35/">Maßstab 1:35</a><a class="scale-chip" href="../1-zu-50/">Maßstab 1:50</a><a class="scale-chip" href="../1-zu-72/">Maßstab 1:72</a><a class="scale-chip" href="../1-zu-75/">Maßstab 1:75</a><a class="scale-chip" href="../1-zu-87/">Maßstab 1:87</a><a class="scale-chip" href="../1-zu-100/">Maßstab 1:100</a><a class="scale-chip" href="../1-zu-150/">Maßstab 1:150</a><a class="scale-chip" href="../1-zu-160/">Maßstab 1:160</a><a class="scale-chip" href="../1-zu-200/">Maßstab 1:200</a><a class="scale-chip" href="../1-zu-220/">Maßstab 1:220</a><a class="scale-chip" href="../1-zu-250/">Maßstab 1:250</a><a class="scale-chip" href="../1-zu-300/">Maßstab 1:300</a><a class="scale-chip" href="../1-zu-500/">Maßstab 1:500</a><a class="scale-chip" href="../1-zu-1000/">Maßstab 1:1.000</a><a class="scale-chip" href="../1-zu-2000/">Maßstab 1:2.000</a><a class="scale-chip" href="../1-zu-2500/">Maßstab 1:2.500</a><a class="scale-chip" href="../1-zu-5000/">Maßstab 1:5.000</a><a class="scale-chip" href="../1-zu-10000/">Maßstab 1:10.000</a><a class="scale-chip" href="../1-zu-25000/">Maßstab 1:25.000</a><a class="scale-chip" href="../1-zu-50000/">Maßstab 1:50.000</a><a class="scale-chip" href="../1-zu-100000/">Maßstab 1:100.000</a><a class="scale-chip" href="../1-zu-200000/">Maßstab 1:200.000</a><a class="scale-chip" href="../2-zu-1/">Maßstab 2:1</a><a class="scale-chip" href="../3-zu-1/">Maßstab 3:1</a><a class="scale-chip" href="../5-zu-1/">Maßstab 5:1</a><a class="scale-chip" href="../10-zu-1/">Maßstab 10:1</a></div>
+          <button class="scale-carousel-btn scale-carousel-next" type="button" aria-label="Weitere Maßstäbe">›</button>
+        </div>
         <p class="scale-links">Weiterlesen: <a href="../../ratgeber/was-ist-ein-massstab/">Was ist ein Maßstab?</a> · <a href="../../ratgeber/massstab-berechnen/">Maßstab berechnen</a></p>
       </section>
       <section class="table-section length-section" id="laengen">
@@ -619,7 +650,7 @@
             <section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Mehr Rechner</span><h2>Das gibt es noch bei maßklar.</h2></div>
         <div class="tool-grid">
-          <a class="tool-card" href="../"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstabsrechner</span><span class="tool-desc">Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, beide Längen sehen.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstabsrechner</span><span class="tool-desc">Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, um beide Längen zu sehen.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
           <a class="tool-card" href="../../altersrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 12h14v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7z"/><path d="M9 9V6M12 9V5M15 9V6"/></svg></span><span class="tool-text"><span class="tool-title">Altersrechner</span><span class="tool-desc">Wie alt bist du, auf den Tag genau? In Jahren, Monaten und Tagen, plus Countdown bis zum nächsten Geburtstag.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
           <a class="tool-card" href="../modellbau/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="13" rx="2"/><path d="M6 9h12"/><path d="M9 12.5h.01M15 12.5h.01"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="19" r="1.6"/></svg></span><span class="tool-text"><span class="tool-title">Modellbau-Maßstab</span><span class="tool-desc">H0, Spur N oder 1:72: Aus der echten Länge wird hier die Länge für dein Modell. Zum Beispiel: 12 Meter in echt sind bei 1:87 nur 13,8 cm.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
           <a class="tool-card" href="../../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
@@ -648,12 +679,6 @@
           <a class="brand footer-brand" href="../../"><img class="brand-img" src="../../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
           <p>Maßstab berechnen. Einfach, schnell und ohne Mathe-Stress. Ein Produkt von Hastle.</p>
           <a class="footer-mail" href="mailto:kontakt@massklar-rechner.de">&#9993; kontakt@massklar-rechner.de</a>
-          <div class="footer-social">
-            <span class="footer-social-label">Folge uns</span>
-            <a class="footer-social-link" href="https://www.facebook.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span>Facebook</span></a>
-            <a class="footer-social-link" href="https://www.instagram.com/massklarrechner/" target="_blank" rel="noopener" aria-label="maßklar auf Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
-            <a class="footer-social-link" href="https://de.pinterest.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Pinterest"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.627 0 11.985-5.373 11.985-12.013 0-6.62-5.373-11.987-12.017-11.987z"/></svg><span>Pinterest</span></a>
-          </div>
         </div>
         <nav class="footer-col" aria-label="Beliebte Rechner">
           <h3>Beliebte Rechner</h3>
