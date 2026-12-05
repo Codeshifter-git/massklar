@@ -42,9 +42,9 @@ TEMPLATE_JS = BASE / "app.js"
 # (num, den) ratios, display order: reductions by growing den, then
 # enlargements by growing num. 13 of these are new (2026-11-30):
 # 2:1, 3:1, 5:1, 10:1, 1:12, 1:16, 1:75, 1:150, 1:300, 1:2000, 1:2500,
-# 1:10000, 1:200000.
+# 1:10000, 1:200000. 2 more new (2026-12-05): 1:160, 1:220.
 SCALES = [(1, 1), (1, 2), (1, 5), (1, 10), (1, 12), (1, 16), (1, 20), (1, 24), (1, 25), (1, 35),
-          (1, 50), (1, 72), (1, 75), (1, 87), (1, 100), (1, 150), (1, 200),
+          (1, 50), (1, 72), (1, 75), (1, 87), (1, 100), (1, 150), (1, 160), (1, 200), (1, 220),
           (1, 250), (1, 300), (1, 500), (1, 1000), (1, 2000), (1, 2500), (1, 5000),
           (1, 10000), (1, 25000), (1, 50000), (1, 100000), (1, 200000),
           (2, 1), (3, 1), (5, 1), (10, 1)]
@@ -242,6 +242,39 @@ DATA = {
                "174 cm ÷ 87 = 2 cm"),
         step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge im Modell durch die echte Länge. 2 cm zu 1,74 m, das ist 1:87.",
                "2 cm : 174 cm = 1 : 87"),
+    ),
+    # --- Modellbau-Maßstäbe (neu, 2026-12-05) ---
+    (1, 160): dict(
+        one_cm="1,6 m", ten_cm="16 m",
+        use_line="Für Modelleisenbahn Spur N.",
+        use_short="Modelleisenbahn N",
+        map_label="MODELLBAHN N",
+        meta_on="im Modell",
+        example="Ein Beispiel: Eine Lok ist im Modell 12,6 cm lang, in echt sind das etwa 20 m (12,6 × 160 = 2.016 cm).",
+        wofuer="1:160 ist die Spur N. Das N steht für neun, denn die Gleise haben nur 9 mm Abstand. Arnold hat Spur N im Jahr 1962 eingeführt. Heute ist sie in Deutschland die zweitbeliebteste Modelleisenbahn nach H0, weil eine ganze Anlage auf ein Regal oder einen Schreibtisch passt.",
+        tipp="Tipp: Die britische Spur N ist nicht 1:160, sondern 1:148. Sie fährt trotzdem auf 9-mm-Gleisen. Ein Wagen von 12 m Länge ist in 1:160 etwa 7,5 cm lang, in 1:148 aber etwa 8,1 cm. Wer in Großbritannien bestellt, sollte auf die Angabe 1:148 achten.",
+        step1=("Nimm die Länge im Modell mal die Maßstabszahl. Bei 1:160 werden aus 2 cm im Modell 320 cm, also 3,2 m, in echt.",
+               "2 cm × 160 = 320 cm = 3,2 m"),
+        step2=("Teile die echte Länge durch die Maßstabszahl. Ein Wagen, der 3,2 m lang ist, ist im Maßstab 1:160 dann 2 cm lang.",
+               "320 cm ÷ 160 = 2 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge im Modell durch die echte Länge. 2 cm zu 3,2 m, das ist 1:160.",
+               "2 cm : 320 cm = 1 : 160"),
+    ),
+    (1, 220): dict(
+        one_cm="2,2 m", ten_cm="22 m",
+        use_line="Für Modelleisenbahn Spur Z.",
+        use_short="Modelleisenbahn Z",
+        map_label="MODELLBAHN Z",
+        meta_on="im Modell",
+        example="Ein Beispiel: Eine Lok ist im Modell 9,2 cm lang, in echt sind das etwa 20 m (9,2 × 220 = 2.024 cm).",
+        wofuer="1:220 ist die Spur Z, die kleinste serienmäßige Modelleisenbahn der Welt. Märklin hat sie im Jahr 1972 eingeführt. Die Gleise haben nur 6,5 mm Abstand. Eine ganze Anlage passt in einen Koffer, also ist sie für Leute mit sehr wenig Platz, und fast nur Märklin baut Fahrzeuge in diesem Maßstab.",
+        tipp="Tipp: Spur Z ist winzig. Eine Lok ist nur etwa 9 cm lang. Feine Arbeit braucht ruhige Hände und eine Lupe. Saubere Gleise sind hier besonders wichtig, weil die Kontaktfläche klein ist. Mische die Gleise nicht: Z-Gleise haben 6,5 mm Abstand, N-Gleise haben 9 mm Abstand.",
+        step1=("Nimm die Länge im Modell mal die Maßstabszahl. Bei 1:220 werden aus 2 cm im Modell 440 cm, also 4,4 m, in echt.",
+               "2 cm × 220 = 440 cm = 4,4 m"),
+        step2=("Teile die echte Länge durch die Maßstabszahl. Ein Wagen, der 4,4 m lang ist, ist im Maßstab 1:220 dann 2 cm lang.",
+               "440 cm ÷ 220 = 2 cm"),
+        step3=("Bring beide Längen erst in die gleiche Einheit. Dann teilst du die Länge im Modell durch die echte Länge. 2 cm zu 4,4 m, das ist 1:220.",
+               "2 cm : 440 cm = 1 : 220"),
     ),
     (1, 24): dict(
         one_cm="24 cm", ten_cm="2,4 m",
@@ -604,6 +637,12 @@ DIAGRAM = {
     (1, 87): dict(name="Modellhaus", real="8,7 m × 4,35 m", draw="10 cm × 5 cm", on="im Modell",
                 w=65, ar="2 / 1",
                 intro="Ein Modellhaus von 8,7 m × 4,35 m ist im Maßstab 1:87 nur 10 cm × 5 cm groß im Modell."),
+    (1, 160): dict(name="Modellhaus", real="16 m × 8 m", draw="10 cm × 5 cm", on="im Modell",
+                w=65, ar="2 / 1",
+                intro="Ein Modellhaus von 16 m × 8 m ist im Maßstab 1:160 nur 10 cm × 5 cm groß im Modell."),
+    (1, 220): dict(name="Modellhaus", real="22 m × 11 m", draw="10 cm × 5 cm", on="im Modell",
+                w=65, ar="2 / 1",
+                intro="Ein Modellhaus von 22 m × 11 m ist im Maßstab 1:220 nur 10 cm × 5 cm groß im Modell."),
     (1, 100): dict(name="Haus", real="10 m × 8 m", draw="10 cm × 8 cm", on="auf dem Plan",
                 w=55, ar="5 / 4",
                 intro="Ein Haus von 10 m × 8 m ist im Maßstab 1:100 nur 10 cm × 8 cm groß auf dem Plan."),
@@ -684,8 +723,9 @@ NEIGHBOURS = {
     (1, 35): ((1, 25), (1, 50)), (1, 50): ((1, 25), (1, 100)),
     (1, 72): ((1, 50), (1, 100)), (1, 75): ((1, 72), (1, 87)),
     (1, 87): ((1, 72), (1, 100)), (1, 100): ((1, 50), (1, 200)),
-    (1, 150): ((1, 100), (1, 200)), (1, 200): ((1, 100), (1, 250)),
-    (1, 250): ((1, 200), (1, 500)), (1, 300): ((1, 250), (1, 500)),
+    (1, 150): ((1, 100), (1, 160)), (1, 160): ((1, 150), (1, 200)),
+    (1, 200): ((1, 160), (1, 220)), (1, 220): ((1, 200), (1, 250)),
+    (1, 250): ((1, 220), (1, 500)), (1, 300): ((1, 250), (1, 500)),
     (1, 500): ((1, 250), (1, 1000)), (1, 1000): ((1, 500), (1, 2000)),
     (1, 2000): ((1, 1000), (1, 2500)), (1, 2500): ((1, 2000), (1, 5000)),
     (1, 5000): ((1, 2500), (1, 10000)),
@@ -1087,7 +1127,7 @@ def build_page(key):
     # Modellbau tool + guide for the model scales (12, 16, 24, 35, 72, 87).
     related = ('Weiterlesen: <a href="../../ratgeber/was-ist-ein-massstab/">Was ist ein Maßstab?</a> · '
                '<a href="../../ratgeber/massstab-berechnen/">Maßstab berechnen</a>')
-    if key in ((1, 12), (1, 16), (1, 24), (1, 35), (1, 72), (1, 87)):
+    if key in ((1, 12), (1, 16), (1, 24), (1, 35), (1, 72), (1, 87), (1, 160), (1, 220)):
         related += (' · <a href="../modellbau/">Modellbau-Maßstab</a> · '
                     '<a href="../../ratgeber/modellgroesse-berechnen/">Modellgröße berechnen</a>')
     other = (f'      <section class="scale-links-section" id="massstaebe">\n'
