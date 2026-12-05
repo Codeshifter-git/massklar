@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="748" viewBox="0 0 1200 748" role="img" aria-labelledby="table-title table-desc">
+  <title id="table-title">Die 7 Haushalte: was 2027 in Euro heißt</title>
+  <desc id="table-desc">Tabelle: 7 Haushalte, Netto 2026 und 2027. Single, 3.500 Euro brutto, Steuerklasse I: 2.333,25 Euro auf 2.334,42 Euro, plus 1,17 Euro. Familie, 4.500 Euro brutto, 2 Kinder, Steuerklasse III: 3.767,67 Euro auf 3.794,84 Euro, plus 27,17 Euro. Vollzeit zum Mindestlohn, 40 Stunden: 1.716,47 Euro auf 1.788,75 Euro, plus 72,28 Euro. Minijob an der Verdienstgrenze: 581,29 Euro auf 610,21 Euro, plus 28,92 Euro. Midijob, 1.500 Euro brutto, Steuerklasse I: 1.214,43 Euro auf 1.221,23 Euro, plus 6,80 Euro. Gutverdiener, 7.500 Euro brutto, Steuerklasse I: 4.437,08 Euro auf 4.404,74 Euro, minus 32,34 Euro. Rentnerin, 1.200 Euro gesetzliche Rente: 1.044,60 Euro auf 1.041,00 Euro, minus 3,60 Euro.</desc>
+  <defs><style>
+      @font-face { font-family: 'Bitter'; src: url('../fonts/bitter-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Mono'; src: url('../fonts/dm-mono-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      .title { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 40px; fill: #1d2925; }
+      .subtitle { font-family: 'DM Sans', Arial, sans-serif; font-size: 20px; fill: #5a6a62; }
+      .th { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 22px; fill: #fffefa; }
+      .label { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 21px; fill: #193f34; }
+      .val { font-family: 'DM Sans', Arial, sans-serif; font-size: 22px; fill: #1d2925; }
+      .pill { font-family: 'DM Sans', Arial, sans-serif; font-weight: 700; font-size: 18px; }
+      .footer { font-family: 'DM Mono', monospace; font-size: 16px; fill: #5a6a62; }
+    </style></defs>
+
+  <rect width="1200" height="748" fill="#fffefa"/>
+
+  <!-- Title -->
+  <text class="title" x="64" y="78">Die 7 Haushalte: was 2027 in Euro heißt</text>
+  <text class="subtitle" x="64" y="116">Netto 2026 gegen Netto 2027, gleiche Annahmen für alle.</text>
+
+  <!-- Header -->
+  <rect x="64" y="160" width="1072" height="56" fill="#193f34"/>
+  <text class="th" x="88" y="197">Haushalt</text>
+  <text class="th" x="580" y="197">Netto 2026</text>
+  <text class="th" x="780" y="197">Netto 2027</text>
+  <text class="th" x="980" y="197">Unterschied</text>
+
+  <!-- Row 1 -->
+  <rect x="64" y="216" width="1072" height="62" fill="#fffefa"/>
+  <text class="label" x="88" y="256">Single, 3.500 € brutto (StKl I)</text>
+  <text class="val" x="580" y="256">2.333,25 €</text>
+  <text class="val" x="780" y="256">2.334,42 €</text>
+  <text class="val" x="980" y="256">+1,17 €</text>
+
+  <!-- Row 2 -->
+  <rect x="64" y="278" width="1072" height="88" fill="#f5f4ed"/>
+  <text class="label" x="88" y="312">Familie, 4.500 € brutto, 2 Kinder</text>
+  <text class="label" x="88" y="338">(StKl III)*</text>
+  <text class="val" x="580" y="324">3.767,67 €</text>
+  <text class="val" x="780" y="324">3.794,84 €</text>
+  <text class="val" x="980" y="324">+27,17 €</text>
+
+  <!-- Row 3 -->
+  <rect x="64" y="366" width="1072" height="62" fill="#fffefa"/>
+  <text class="label" x="88" y="406">Vollzeit zum Mindestlohn (40 Std.)</text>
+  <text class="val" x="580" y="406">1.716,47 €</text>
+  <text class="val" x="780" y="406">1.788,75 €</text>
+  <text class="val" x="980" y="406">+72,28 €</text>
+
+  <!-- Row 4 -->
+  <rect x="64" y="428" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="label" x="88" y="468">Minijob an der Verdienstgrenze</text>
+  <text class="val" x="580" y="468">581,29 €</text>
+  <text class="val" x="780" y="468">610,21 €</text>
+  <text class="val" x="980" y="468">+28,92 €</text>
+
+  <!-- Row 5 -->
+  <rect x="64" y="490" width="1072" height="62" fill="#fffefa"/>
+  <text class="label" x="88" y="530">Midijob, 1.500 € brutto (StKl I)</text>
+  <text class="val" x="580" y="530">1.214,43 €</text>
+  <text class="val" x="780" y="530">1.221,23 €</text>
+  <text class="val" x="980" y="530">+6,80 €</text>
+
+  <!-- Row 6 -->
+  <rect x="64" y="552" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="label" x="88" y="592">Gutverdiener, 7.500 € brutto (StKl I)</text>
+  <text class="val" x="580" y="592">4.437,08 €</text>
+  <text class="val" x="780" y="592">4.404,74 €</text>
+  <text class="val" x="980" y="592">−32,34 €</text>
+
+  <!-- Row 7 -->
+  <rect x="64" y="614" width="1072" height="62" fill="#fffefa"/>
+  <text class="label" x="88" y="654">Rentnerin, 1.200 € gesetzliche Rente</text>
+  <text class="val" x="580" y="654">1.044,60 €</text>
+  <text class="val" x="780" y="654">1.041,00 €</text>
+  <text class="val" x="980" y="654">−3,60 €</text>
+
+  <text class="footer" x="64" y="720">maßklar · Stand 5. Dezember 2026</text>

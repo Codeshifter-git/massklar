@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1410" viewBox="0 0 1200 1410" role="img" aria-labelledby="table-title table-desc">
+  <title id="table-title">Brutto-Netto 2027: beschlossen oder geplant</title>
+  <desc id="table-desc">Tabelle: Brutto-Netto 2027, beschlossen oder geplant. Mindestlohn je Stunde: 13,90 Euro auf 14,60 Euro, beschlossen. Minijob-Grenze im Monat: 603 Euro auf 633 Euro, beschlossen. Midijob, Übergangsbereich: 603,01 bis 2.000 Euro auf 633,01 bis 2.000 Euro, beschlossen. Beitragsbemessungsgrenze Kranken- und Pflegeversicherung: 5.812,50 Euro auf 6.375 Euro im Monat, beschlossen. Beitragsbemessungsgrenze Renten- und Arbeitslosenversicherung: 8.450 Euro auf 8.850 Euro im Monat, beschlossen. Versicherungspflichtgrenze, Wechsel in die PKV: 77.400 Euro auf 84.150 Euro im Jahr, beschlossen. Zusatzbeitrag Krankenkasse, Durchschnitt: 2,9 Prozent auf 2,9 Prozent, beschlossen. Rentenbeitragssatz: 18,6 Prozent auf 18,6 Prozent, beschlossen. Grundfreibetrag: 12.348 Euro auf 12.564 Euro, geplant. Arbeitnehmer-Pauschbetrag: 1.230 Euro auf 1.430 Euro, geplant. Kindergeld je Kind und Monat: 259 Euro auf 267 Euro, geplant. Kinderfreibetrag, beide Eltern: 9.756 Euro auf 10.056 Euro, geplant. Spitzensteuersatz 42 Prozent ab: 69.879 Euro auf 70.601 Euro, geplant. Pflegebeitrag Kinderlose, dein Anteil: 2,4 Prozent auf 2,7 Prozent, geplant. Midijob-Faktor F: 0,6619 auf noch unbekannt, offen. Regelsatz Grundsicherungsgeld, Alleinstehende: 563 Euro auf noch nicht festgelegt, offen.</desc>
+  <defs><style>
+      @font-face { font-family: 'Bitter'; src: url('../fonts/bitter-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+      @font-face { font-family: 'DM Mono'; src: url('../fonts/dm-mono-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+      .title { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 40px; fill: #1d2925; }
+      .subtitle { font-family: 'DM Sans', Arial, sans-serif; font-size: 20px; fill: #5a6a62; }
+      .th { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 22px; fill: #fffefa; }
+      .label { font-family: 'Bitter', Georgia, serif; font-weight: 700; font-size: 21px; fill: #193f34; }
+      .val { font-family: 'DM Sans', Arial, sans-serif; font-size: 22px; fill: #1d2925; }
+      .pill { font-family: 'DM Sans', Arial, sans-serif; font-weight: 700; font-size: 18px; }
+      .footer { font-family: 'DM Mono', monospace; font-size: 16px; fill: #5a6a62; }
+    </style></defs>
+
+  <rect width="1200" height="1410" fill="#fffefa"/>
+
+  <!-- Title -->
+  <text class="title" x="64" y="78">Brutto-Netto 2027: beschlossen oder geplant</text>
+  <text class="subtitle" x="64" y="116">Sechzehn Werte, jeder mit Stand: beschlossen, geplant oder offen.</text>
+
+  <!-- Header -->
+  <rect x="64" y="160" width="1072" height="56" fill="#193f34"/>
+  <text class="th" x="88" y="197">Änderung</text>
+  <text class="th" x="560" y="197">2026 → 2027</text>
+  <text class="th" x="920" y="197">Status</text>
+
+  <!-- Row 1 -->
+  <rect x="64" y="216" width="1072" height="62" fill="#fffefa"/>
+  <text class="label" x="88" y="256">Mindestlohn je Stunde</text>
+  <text class="val" x="560" y="256">13,90 € → 14,60 €</text>
+  <rect x="920" y="229" width="180" height="36" rx="18" fill="#dcead9"/>
+  <text class="pill" x="1010" y="253" fill="#1e4d2b" text-anchor="middle">Beschlossen</text>
+
+  <!-- Row 2 -->
+  <rect x="64" y="278" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="label" x="88" y="318">Minijob-Grenze im Monat</text>
+  <text class="val" x="560" y="318">603 € → 633 €</text>
+  <rect x="920" y="291" width="180" height="36" rx="18" fill="#dcead9"/>
+  <text class="pill" x="1010" y="315" fill="#1e4d2b" text-anchor="middle">Beschlossen</text>
+
+  <!-- Row 3 -->
+  <rect x="64" y="340" width="1072" height="62" fill="#fffefa"/>
+  <text class="label" x="88" y="380">Midijob (Übergangsbereich)</text>
+  <text class="val" x="560" y="380">603,01–2.000 € → 633,01–2.000 €</text>
+  <rect x="920" y="353" width="180" height="36" rx="18" fill="#dcead9"/>
+  <text class="pill" x="1010" y="377" fill="#1e4d2b" text-anchor="middle">Beschlossen</text>
+
+  <!-- Row 4 -->
+  <rect x="64" y="402" width="1072" height="88" fill="#f5f4ed"/>
+  <text class="label" x="88" y="436">Beitragsbemessungsgrenze Kranken- und</text>
+  <text class="label" x="88" y="462">Pflegeversicherung</text>
+  <text class="val" x="560" y="448">5.812,50 € → 6.375 € im Monat</text>
+  <rect x="920" y="428" width="180" height="36" rx="18" fill="#dcead9"/>
+  <text class="pill" x="1010" y="452" fill="#1e4d2b" text-anchor="middle">Beschlossen</text>
+
+  <!-- Row 5 -->
+  <rect x="64" y="490" width="1072" height="88" fill="#fffefa"/>
+  <text class="label" x="88" y="524">Beitragsbemessungsgrenze Renten- und</text>
+  <text class="label" x="88" y="550">Arbeitslosenversicherung</text>
+  <text class="val" x="560" y="536">8.450 € → 8.850 € im Monat</text>
+  <rect x="920" y="516" width="180" height="36" rx="18" fill="#dcead9"/>
+  <text class="pill" x="1010" y="540" fill="#1e4d2b" text-anchor="middle">Beschlossen</text>
+
+  <!-- Row 6 -->
+  <rect x="64" y="578" width="1072" height="88" fill="#f5f4ed"/>
+  <text class="label" x="88" y="612">Versicherungspflichtgrenze</text>
+  <text class="label" x="88" y="638">(Wechsel in die PKV)</text>
+  <text class="val" x="560" y="624">77.400 € → 84.150 € im Jahr</text>
+  <rect x="920" y="604" width="180" height="36" rx="18" fill="#dcead9"/>
+  <text class="pill" x="1010" y="628" fill="#1e4d2b" text-anchor="middle">Beschlossen</text>
+
+  <!-- Row 7 -->
+  <rect x="64" y="666" width="1072" height="62" fill="#fffefa"/>
+  <text class="label" x="88" y="706">Zusatzbeitrag Krankenkasse (Durchschnitt)</text>
+  <text class="val" x="560" y="706">2,9 % → 2,9 %</text>
+  <rect x="920" y="679" width="180" height="36" rx="18" fill="#dcead9"/>
+  <text class="pill" x="1010" y="703" fill="#1e4d2b" text-anchor="middle">Beschlossen</text>
+
+  <!-- Row 8 -->
+  <rect x="64" y="728" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="label" x="88" y="768">Rentenbeitragssatz</text>
+  <text class="val" x="560" y="768">18,6 % → 18,6 %</text>
+  <rect x="920" y="741" width="180" height="36" rx="18" fill="#dcead9"/>
+  <text class="pill" x="1010" y="765" fill="#1e4d2b" text-anchor="middle">Beschlossen</text>
+
+  <!-- Row 9 -->
+  <rect x="64" y="790" width="1072" height="62" fill="#fffefa"/>
+  <text class="label" x="88" y="830">Grundfreibetrag</text>
+  <text class="val" x="560" y="830">12.348 € → 12.564 €</text>
+  <rect x="920" y="803" width="180" height="36" rx="18" fill="#fdf0d5"/>
+  <text class="pill" x="1010" y="827" fill="#7a4d00" text-anchor="middle">Geplant</text>
+
+  <!-- Row 10 -->
+  <rect x="64" y="852" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="label" x="88" y="892">Arbeitnehmer-Pauschbetrag</text>
+  <text class="val" x="560" y="892">1.230 € → 1.430 €</text>
+  <rect x="920" y="865" width="180" height="36" rx="18" fill="#fdf0d5"/>
+  <text class="pill" x="1010" y="889" fill="#7a4d00" text-anchor="middle">Geplant</text>
+
+  <!-- Row 11 -->
+  <rect x="64" y="914" width="1072" height="62" fill="#fffefa"/>
+  <text class="label" x="88" y="954">Kindergeld je Kind und Monat</text>
+  <text class="val" x="560" y="954">259 € → 267 €</text>
+  <rect x="920" y="927" width="180" height="36" rx="18" fill="#fdf0d5"/>
+  <text class="pill" x="1010" y="951" fill="#7a4d00" text-anchor="middle">Geplant</text>
+
+  <!-- Row 12 -->
+  <rect x="64" y="976" width="1072" height="62" fill="#f5f4ed"/>
+  <text class="label" x="88" y="1016">Kinderfreibetrag (beide Eltern)</text>
+  <text class="val" x="560" y="1016">9.756 € → 10.056 €</text>
+  <rect x="920" y="989" width="180" height="36" rx="18" fill="#fdf0d5"/>
+  <text class="pill" x="1010" y="1013" fill="#7a4d00" text-anchor="middle">Geplant</text>
+
+  <!-- Row 13 -->
+  <rect x="64" y="1038" width="1072" height="62" fill="#fffefa"/>
+  <text class="label" x="88" y="1078">Spitzensteuersatz 42 % ab</text>
+  <text class="val" x="560" y="1078">69.879 € → 70.601 €</text>
+  <rect x="920" y="1051" width="180" height="36" rx="18" fill="#fdf0d5"/>
+  <text class="pill" x="1010" y="1075" fill="#7a4d00" text-anchor="middle">Geplant</text>
+
+  <!-- Row 14 -->
+  <rect x="64" y="1100" width="1072" height="88" fill="#f5f4ed"/>
+  <text class="label" x="88" y="1134">Pflegebeitrag Kinderlose</text>
+  <text class="label" x="88" y="1160">(dein Anteil)</text>
+  <text class="val" x="560" y="1146">2,4 % → 2,7 %</text>
+  <rect x="920" y="1126" width="180" height="36" rx="18" fill="#fdf0d5"/>
+  <text class="pill" x="1010" y="1150" fill="#7a4d00" text-anchor="middle">Geplant</text>
+
+  <!-- Row 15 -->
+  <rect x="64" y="1188" width="1072" height="62" fill="#fffefa"/>
+  <text class="label" x="88" y="1228">Midijob-Faktor F</text>
+  <text class="val" x="560" y="1228">0,6619 → noch unbekannt</text>
+  <rect x="920" y="1201" width="180" height="36" rx="18" fill="#e8e6de"/>
+  <text class="pill" x="1010" y="1225" fill="#4f5f56" text-anchor="middle">Offen</text>
+
+  <!-- Row 16 -->
+  <rect x="64" y="1250" width="1072" height="88" fill="#f5f4ed"/>
+  <text class="label" x="88" y="1284">Regelsatz Grundsicherungsgeld</text>
+  <text class="label" x="88" y="1310">(Alleinstehende)</text>
+  <text class="val" x="560" y="1296">563 € → noch nicht festgelegt</text>
+  <rect x="920" y="1276" width="180" height="36" rx="18" fill="#e8e6de"/>
+  <text class="pill" x="1010" y="1300" fill="#4f5f56" text-anchor="middle">Offen</text>
+
+  <text class="footer" x="64" y="1382">maßklar · Stand 5. Dezember 2026</text>
