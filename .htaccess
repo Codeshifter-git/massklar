@@ -25,6 +25,13 @@
 # getting the HTML page. The T flag sets Content-Type: text/markdown.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Dead URLs splitting the "maßstabsrechner" query (GSC 2026-12-05):
+  # these 3 URLs return 404 but still get impressions for the head term.
+  # 301 them to the hub so the ranking signal consolidates there.
+  # Absolute apex target avoids a second hop through the www rule below.
+  RewriteRule ^maßstabsrechner/?$ https://massklar-rechner.de/massstabsrechner/ [R=301,L,NC]
+  RewriteRule ^kostenloser-massstabsrechner/?$ https://massklar-rechner.de/massstabsrechner/ [R=301,L,NC]
+  RewriteRule ^maßstabsrechner-umrechner/?$ https://massklar-rechner.de/massstabsrechner/ [R=301,L,NC]
   # Canonical host (2026-11-29): redirect www to apex. Google was splitting
   # impressions/rankings between www and non-www; sitemap + canonicals use apex.
   RewriteCond %{HTTP_HOST} ^www\.massklar-rechner\.de$ [NC]
