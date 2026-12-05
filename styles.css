@@ -237,9 +237,9 @@ h1, h2, h3, p { margin-top: 0; }
 .table-intro { max-width: 1050px; margin: 0 auto 24px; color: #4f5f56; font-size: 15px; line-height: 1.75; }
 .scale-links-section { padding: 48px 11.2% 56px; }
 .scale-links { max-width: 1050px; margin: 0 auto; color: #4f5f56; font-size: 15px; line-height: 1.9; }
-.scale-links a { color: var(--green); font-weight: 600; }
+.scale-links a { color: var(--green); font-weight: 600; white-space: nowrap; }
 .scale-links a:hover { text-decoration: underline; }
-.scale-links [aria-current="page"] { color: var(--ink); font-weight: 700; }
+.scale-links [aria-current="page"] { color: var(--ink); font-weight: 700; white-space: nowrap; }
 .table-wrap { max-width: 1050px; margin: auto; border-radius: 8px; background: #fffefa; box-shadow: 0 2px 10px #293e300d; overflow-x: auto; }
 .scale-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
 .scale-table th, .scale-table td { padding: 14px 16px; text-align: left; white-space: nowrap; }
