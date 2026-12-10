@@ -28,6 +28,8 @@ Rules the generator enforces:
 - The compare tool keeps its generic 1:25.000 vs 1:50.000 example.
 - Area/volume guide steps keep their 1:100 example, framed as
   "Zum Beispiel bei 1:100" so it can't be misread as the page's scale.
+- The worked example (#rechenweg) is per-scale: same shape, own numbers
+  (title scale, formula line, result), computed from factor/four_real.
 """
 import html as htmlmod
 import json
@@ -1444,6 +1446,20 @@ def build_page(key):
                f'<p class="result-also" id="result-also">{also}</p>')
     html = rep(html, '<span id="result-formula">4 cm × 25.000 = 100.000 cm</span>',
                f'<span id="result-formula">{formula}</span>')
+    # --- worked example (#rechenweg): per-scale, same shape, own numbers ---
+    # The template carries the hub's own 1:25.000 example; each scale page
+    # gets the same block with its own scale (label), its own location word
+    # (on), the tool's own formula line, and the tool's own result
+    # (four_real). Enlargements use factor < 1, so 2:1 reads
+    # "4 cm × 0,5 = 2 cm", matching the tool's result-formula line.
+    html = rep(html, '<p class="worked-example-title">Ein Beispiel: Du misst 4 cm auf der Karte, der Maßstab ist 1:25.000.</p>',
+               f'<p class="worked-example-title">Ein Beispiel: Du misst 4 cm {on}, der Maßstab ist {label}.</p>')
+    html = rep(html, '<li>Du misst 4 cm auf der Karte.</li>',
+               f'<li>Du misst 4 cm {on}.</li>')
+    html = rep(html, '<li>Mal die Maßstabszahl: 4 cm × 25.000 = 100.000 cm.</li>',
+               f'<li>Mal die Maßstabszahl: {formula}.</li>')
+    html = rep(html, '<li>100.000 cm sind <strong>1 km</strong>. So lang ist es in echt.</li>',
+               f'<li>{fmt_de(4 * factor)} cm sind <strong>{four_real}</strong>. So lang ist es in echt.</li>')
     if enlargement:
         html = rep(html, '<noscript><p class="form-error">Diese Seite braucht JavaScript zum Rechnen. Ein Beispiel: 4 cm auf der Karte sind bei 1:25.000 in echt 1 km.</p></noscript>',
                    f'<noscript><p class="form-error">Diese Seite braucht JavaScript zum Rechnen. Ein Beispiel: 4 cm auf der Zeichnung sind bei {label} in echt {four_real}.</p></noscript>')
