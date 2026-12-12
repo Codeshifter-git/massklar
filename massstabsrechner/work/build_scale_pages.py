@@ -2089,11 +2089,44 @@ def build_js(key, denom_str):
     return js
 
 
+SKIP_CLASSES = {"hero-description", "sources-line"}
+def split_long_paragraphs(html_text, threshold=55):
+    """Hasnan paragraph rule (2026-12-12): break <p> over ~55 words into two
+    at the sentence boundary nearest the middle. Words unchanged; skip if
+    inline tags would not balance in a half, or layout classes."""
+    def repl(m):
+        attrs, inner = m.group(1), m.group(2)
+        cm = re.search(r'class="([^"]*)"', attrs)
+        if cm and SKIP_CLASSES & set(cm.group(1).split()):
+            return m.group(0)
+        txt = re.sub(r"<[^>]+>", "", inner).strip()
+        if len(txt.split()) <= threshold:
+            return m.group(0)
+        parts = re.split(r"(?<=[.!?])\s+(?=(?:<[^>]+>)*[A-ZÄÖÜ0-9„])", inner)
+        if len(parts) < 2:
+            return m.group(0)
+        total = len(txt.split()); acc = 0; idx = 1
+        for i, part in enumerate(parts[:-1]):
+            acc += len(re.sub(r"<[^>]+>", "", part).split())
+            if acc >= total / 2:
+                idx = i + 1; break
+        first = " ".join(parts[:idx]).strip()
+        second = " ".join(parts[idx:]).strip()
+        for half in (first, second):
+            if len(re.findall(r"<(a|strong|em|b|i|span)\b", half)) != len(re.findall(r"</(a|strong|em|b|i|span)>", half)):
+                return m.group(0)
+        return f"<p{attrs}>{first}</p>\n<p{attrs}>{second}</p>"
+    # two passes: halves of very long paragraphs can still exceed threshold
+    for _ in range(3):
+        html_text = re.sub(r"<p(?=[\s>])([^>]*)>(.*?)</p>", repl, html_text, flags=re.S)
+    return html_text
+
 def main():
     for key in SCALES:
         out = BASE / slug_of(key)
         out.mkdir(parents=True, exist_ok=True)
         page, meta_len = build_page(key)
+        page = split_long_paragraphs(page)
         (out / "index.html").write_text(page, encoding="utf-8")
         num, den = key
         factor = den / num
