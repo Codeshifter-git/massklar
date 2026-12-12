@@ -72,6 +72,7 @@ Kontakt: kontakt@massklar-rechner.de
 
 - [Ratgeber-Übersicht](https://massklar-rechner.de/ratgeber/)
 - [Maßstab berechnen](https://massklar-rechner.de/ratgeber/massstab-berechnen/)
+- [Maßstab technische Zeichnung](https://massklar-rechner.de/ratgeber/massstab-technische-zeichnung/)
 - [Modellgröße berechnen](https://massklar-rechner.de/ratgeber/modellgroesse-berechnen/)
 - [Hundealter berechnen](https://massklar-rechner.de/ratgeber/hundealter-berechnen/)
 - [Was ist ein Maßstab?](https://massklar-rechner.de/ratgeber/was-ist-ein-massstab/)

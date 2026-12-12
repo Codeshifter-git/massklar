@@ -443,7 +443,7 @@ function calculateArea(silent = false) {
     return;
   }
   areaValue.textContent = formatArea(realM2, areaRealUnit.value);
-  areaContext.textContent = `${format(plan)} ${areaLabels[areaPlanUnit.value]} auf dem Plan sind bei ${formatScaleLabel(scale)} in echt ${formatArea(realM2, areaRealUnit.value)} groß.`;
+  areaContext.textContent = `${format(plan)} ${areaLabels[areaPlanUnit.value]} auf der Zeichnung sind bei ${formatScaleLabel(scale)} in echt ${formatArea(realM2, areaRealUnit.value)} groß.`;
   areaFormula.textContent = `${format(plan)} ${areaLabels[areaPlanUnit.value]} × ${format(scale)}² = ${formatArea(realM2, areaPlanUnit.value)} = ${formatArea(realM2, areaRealUnit.value)}`;
   // Auf 8 signifikante Stellen runden: sonst zeigt das Feld
   // Fließkomma-Artefakte wie 12.000000000000002 (12 cm² bei 1:100).

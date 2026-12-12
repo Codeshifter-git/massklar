@@ -38,6 +38,8 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
+from scale_world import WORLD
+
 BASE = Path(__file__).resolve().parent.parent  # massstabsrechner/
 TEMPLATE_HTML = BASE / "index.html"
 TEMPLATE_JS = BASE / "app.js"
@@ -1124,6 +1126,150 @@ FAQ_PER_SCALE = {
 # add its card here and re-run; the grid below replaces the template's grid
 # wholesale, so the template's own card set never leaks stale "Bald da"
 # entries into the scale pages.
+
+def fmt_area(real_cm2):
+    """Real area in the unit a reader expects: cm², m² or km²."""
+    if real_cm2 >= 1e10:
+        return f"{fmt_de(real_cm2 / 1e10)} km²"
+    if real_cm2 >= 10000:
+        return f"{fmt_de(real_cm2 / 10000)} m²"
+    return f"{fmt_de(real_cm2)} cm²"
+
+
+def fmt_volume(real_cm3):
+    """Real volume in cm³, Liter, m³ or km³, whichever reads best."""
+    if real_cm3 >= 1e15:
+        return f"{fmt_de(real_cm3 / 1e15)} km³"
+    if real_cm3 >= 1e6:
+        return f"{fmt_de(real_cm3 / 1e6)} m³"
+    if real_cm3 >= 1000:
+        return f"{fmt_de(real_cm3 / 1000)} Liter"
+    return f"{fmt_de(real_cm3)} cm³"
+
+
+def short_noun(noun):
+    """'Ein Güterwagen' -> 'Güterwagen'; 'Zwei Hütten' -> 'Hütten'."""
+    return noun.split(" ", 1)[1]
+
+
+def practice_tasks(key, factor, label, on):
+    """Fix 2: four practice tasks in this scale's own world.
+
+    Types rotate by scale position so neighbouring pages do not even
+    share the task order; objects and numbers are per-scale (WORLD),
+    answers computed here. Returns (intro, [details-html, ...]).
+    """
+    w = WORLD[key]
+    idx = SCALES.index(key)
+    enlargement = key[0] > 1
+    f = fmt_de(factor)
+
+    def fwd():
+        noun, cm = w["fwd"]
+        real_cm = cm * factor
+        real = fmt_real(real_cm)
+        variants = [
+            (f"Wie lang ist {short_noun(noun)} in echt?",
+             f"{noun} ist {on} {fmt_de(cm)} cm lang. Der Maßstab ist {label}. Wie lang ist das in echt?",
+             f"{fmt_de(cm)} cm × {f} = {fmt_de(real_cm)} cm = {real}. In echt sind es {real}."),
+            (f"{short_noun(noun)}: Plan oder Wirklichkeit?",
+             f"{noun} misst {on} {fmt_de(cm)} cm, Maßstab {label}. Was misst du in echt?",
+             f"Mal die Maßstabszahl: {fmt_de(cm)} cm × {f} = {fmt_de(real_cm)} cm, also {real} in echt."),
+            (f"Von {on.split()[-1]} in die Wirklichkeit",
+             f"{noun} misst {on} genau {fmt_de(cm)} cm, gezeichnet im Maßstab {label}. Wie groß ist es wirklich?",
+             f"{fmt_de(cm)} × {f} = {fmt_de(real_cm)}, in Zentimetern gerechnet. Das sind {real} in echt."),
+            (f"Miss nach: {short_noun(noun)}",
+             f"Leg dein Lineal an: {noun} ist {on} {fmt_de(cm)} cm lang, Maßstab {label}. Rechne die echte Länge aus.",
+             f"Die echte Länge ist {fmt_de(cm)} cm × {f} = {real}."),
+        ]
+        return variants[idx % 4]
+
+    def rev():
+        noun, real_cm = w["rev"]
+        draw_cm = real_cm / factor
+        real = fmt_real(real_cm)
+        plural = noun.startswith("Zwei ")
+        ist = "sind" if plural else "ist"
+        conv = "" if real == f"{fmt_de(real_cm)} cm" else f"{real} sind {fmt_de(real_cm)} cm. "
+        variants = [
+            (f"Wie lang wird {short_noun(noun)} {on}?",
+             f"{noun} {ist} in echt {real} lang. Wie lang wird es {on}, wenn der Maßstab {label} ist?",
+             f"{conv}{fmt_de(real_cm)} cm ÷ {f} = {fmt_de(draw_cm)} cm {on}."),
+            (f"{short_noun(noun)} zeichnen",
+             f"Du zeichnest im Maßstab {label}: {noun} {ist} in echt {real} lang. Wie lang wird deine Zeichnung?",
+             f"Teile durch die Maßstabszahl: {fmt_de(real_cm)} cm ÷ {f} = {fmt_de(draw_cm)} cm."),
+            (f"Von der Wirklichkeit {on}",
+             f"In echt misst es {real}, der Maßstab ist {label}. Wie viele Zentimeter brauchst du {on} dafür?",
+             f"Erst in Zentimeter: {real} = {fmt_de(real_cm)} cm. Dann {fmt_de(real_cm)} ÷ {f} = {fmt_de(draw_cm)} cm {on}."),
+            (f"Platzfrage: {short_noun(noun)}",
+             f"{noun} {ist} {real} lang und soll im Maßstab {label} {on}. Passt es auf ein Blatt mit 30 cm Breite?",
+             f"{fmt_de(real_cm)} cm ÷ {f} = {fmt_de(draw_cm)} cm {on}. "
+             + ("Ja, das passt." if draw_cm <= 30 else "Nein, dafür brauchst du ein größeres Blatt.")),
+        ]
+        return variants[(idx + 1) % 4]
+
+    def ratio():
+        noun, cm = w["ratio"]
+        real_cm = cm * factor
+        real = fmt_real(real_cm)
+        variants = [
+            ("Welcher Maßstab ist das?",
+             f"{noun} ist {on} {fmt_de(cm)} cm lang und in echt {real}. Welcher Maßstab steckt dahinter?",
+             f"{real} sind {fmt_de(real_cm)} cm. {fmt_de(real_cm)} cm ÷ {fmt_de(cm)} cm = {f}. Der Maßstab ist {label}."),
+            ("Maßstab gesucht",
+             f"Auf einem alten Blatt steht kein Maßstab. {noun} misst {on} {fmt_de(cm)} cm, in echt {real}. Finde den Maßstab.",
+             f"Echte Länge durch Plan-Länge: {fmt_de(real_cm)} ÷ {fmt_de(cm)} = {f}, also {label}."),
+            ("Detektivarbeit am Blatt",
+             f"{fmt_de(cm)} cm {on} stehen für {real} in echt. Welcher Maßstab wurde hier benutzt?",
+             f"Rechne beides in Zentimetern: {fmt_de(real_cm)} cm ÷ {fmt_de(cm)} cm = {f}. Antwort: {label}."),
+            ("Ohne Angabe, nur mit Lineal",
+             f"Du weißt nur: {noun} ist {on} {fmt_de(cm)} cm lang, in echt {real}. Welcher Maßstab ist das?",
+             f"{fmt_de(real_cm)} cm ÷ {fmt_de(cm)} cm = {f}. Der Maßstab ist {label}."),
+        ]
+        return variants[(idx + 2) % 4]
+
+    def area_task():
+        noun, a, b = w["area"]
+        plan = a * b
+        real_cm2 = plan * factor * factor
+        real = fmt_area(real_cm2)
+        variants = [
+            (f"Fläche: {short_noun(noun)}",
+             f"{noun} ist {on} {fmt_de(a)} cm lang und {fmt_de(b)} cm breit, Maßstab {label}. Wie groß ist die Fläche in echt?",
+             f"{"Im" if on == "im Modell" else on.capitalize()} sind es {fmt_de(a)} × {fmt_de(b)} = {fmt_de(plan)} cm². "
+             f"Fläche rechnet zum Quadrat: {fmt_de(plan)} cm² × {f}² = {fmt_de(real_cm2)} cm² = {real}."),
+            ("Fläche ist nicht Länge",
+             f"Ein Rechteck {on}: {fmt_de(a)} cm mal {fmt_de(b)} cm, Maßstab {label}. Wie groß ist es in echt?",
+             f"Erst die Plan-Fläche: {fmt_de(plan)} cm². Dann mal {f}², nicht nur mal {f}: "
+             f"{fmt_de(real_cm2)} cm², also {real}."),
+            (f"{short_noun(noun)}: Fläche ausrechnen",
+             f"{noun} misst {on} {fmt_de(a)} cm × {fmt_de(b)} cm. Der Maßstab ist {label}. Wie groß ist die Fläche in echt?",
+             f"{fmt_de(plan)} cm² × {f}² = {real} in echt."),
+            ("Zum Quadrat, nicht einfach mal",
+             f"Bei {label} ist eine Fläche {on} {fmt_de(a)} cm lang und {fmt_de(b)} cm breit. Wie groß ist sie wirklich?",
+             f"Plan-Fläche {fmt_de(plan)} cm², mal die Maßstabszahl zum Quadrat: "
+             f"{fmt_de(plan)} × {f}² = {fmt_de(real_cm2)} cm² = {real}."),
+        ]
+        return variants[(idx + 3) % 4]
+
+    makers = [fwd, rev, ratio, area_task]
+    order = makers[idx % 4:] + makers[:idx % 4]
+    tasks = []
+    for n, make in enumerate(order, 1):
+        title, question, solution = make()
+        tasks.append(
+            f'<details><summary>Aufgabe {n}: {title}</summary>'
+            f'<p>{question}</p>'
+            f'<p><strong>Lösung:</strong> {solution}</p></details>')
+    intros = [
+        f"Vier Aufgaben nur für den Maßstab {label}, mit Zahlen aus seiner Welt. Tipp auf die Aufgabe, dann siehst du die Lösung.",
+        f"Üben mit {label}: vier Aufgaben, von leicht nach knifflig. Die Lösung steht unter jeder Aufgabe.",
+        f"Jetzt du: vier Rechnungen im Maßstab {label}. Erst selbst denken, dann auf die Aufgabe tippen.",
+        f"Vier kleine Aufgaben rund um {label}. Wer sie alle schafft, kann den Maßstab.",
+    ]
+    return intros[idx % 4], tasks
+
+
 MORE_TOOLS = [
     ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>', "Maßstabsrechner", "Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, um beide Längen zu sehen.", "../"),
     ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 12h14v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7z"/><path d="M9 9V6M12 9V5M15 9V6"/></svg>', "Altersrechner", "Wie alt bist du, auf den Tag genau? In Jahren, Monaten und Tagen, plus Countdown bis zum nächsten Geburtstag.", "../../altersrechner/"),
@@ -1216,13 +1362,15 @@ def build_page(key):
     slug = slug_of(key)
     canon = f"https://massklar-rechner.de/massstabsrechner/{slug}/"
 
+    # Fix 4 (2026-12-12): every scale page gets its own title angle and
+    # its own meta second half, so no two pages share a title template.
+    w = WORLD[key]
     if enlargement:
-        title = f"Maßstab {label} – Vergrößerung berechnen | maßklar"
+        title = f"Maßstab {label} {w['suffix']} berechnen | maßklar"
     else:
-        title = f"Maßstab {label} (1 zu {den}) berechnen | maßklar"
-    meta = (f"Maßstab {label} berechnen und umrechnen: 1 cm {d.get('meta_on', 'auf dem Plan')} sind "
-            f"{d['one_cm']} in echt. Kostenloser Maßstabsrechner für {d['use_short']} "
-            f"- zwei Zahlen eintippen, fertig.")
+        title = f"Maßstab {label} {w['suffix']} berechnen | maßklar"
+    meta = (f"Maßstab {label} berechnen: 1 cm {d.get('meta_on', 'auf dem Plan')} sind "
+            f"{d['one_cm']} in echt. {w['hook']}")
     assert len(title) <= 60, f"title length {len(title)} for {label}: {title!r}"
     assert 130 <= len(meta) <= 160, f"meta length {len(meta)} for {label}: {meta!r}"
     four_real = fmt_real(4 * factor)   # what 4 cm on the plan are in real life
@@ -1486,11 +1634,12 @@ def build_page(key):
                f'        </div>\n'
                f'      </section>\n')
     # --- Überblick: hub summary (between the markers) -> scale summary ---
+    on = d.get("meta_on", "auf dem Plan")
     overview_summary = (
         f'                <p>Im Maßstab {label} ist 1 cm auf dem Plan {d["one_cm"]} in echt. {d["use_line"]}</p>\n'
         f'                <ul>\n'
         f'                  <li>{d["example"]}</li>\n'
-        f'                  <li><strong>Merke:</strong> Erst die Einheiten angleichen, dann rechnen, sonst wird das Zehnfache herauskommen.</li>\n'
+        f'                  <li><strong>Merke:</strong> Bei {label} sind 10 cm {on} {d["ten_cm"]} in echt. Erst die Einheiten angleichen, dann rechnen.</li>\n'
         f'                </ul>\n'
     )
     html = re.sub(r'<!-- OVERVIEW-SUMMARY-START -->.*?<!-- OVERVIEW-SUMMARY-END -->',
@@ -1510,7 +1659,8 @@ def build_page(key):
     # Related text-links (no cards): the guides for every scale, plus the
     # Modellbau tool + guide for the model scales (12, 16, 24, 35, 72, 87).
     related = ('Weiterlesen: <a href="../../ratgeber/was-ist-ein-massstab/">Was ist ein Maßstab?</a> · '
-               '<a href="../../ratgeber/massstab-berechnen/">Maßstab berechnen</a>')
+               '<a href="../../ratgeber/massstab-berechnen/">Maßstab berechnen</a> · '
+               '<a href="../../ratgeber/massstab-technische-zeichnung/">Maßstab in der technischen Zeichnung</a>')
     if key in ((1, 12), (1, 16), (1, 24), (1, 35), (1, 72), (1, 87), (1, 160), (1, 220)):
         related += (' · <a href="../modellbau/">Modellbau-Maßstab</a> · '
                     '<a href="../../ratgeber/modellgroesse-berechnen/">Modellgröße berechnen</a>')
@@ -1572,6 +1722,69 @@ def build_page(key):
                f'<p>{text}</p><span class="step-equation">{eq}</span></div></article>')
         html, n = pat.subn(new.replace("\\", "\\\\"), html, count=1)
         assert n == 1, f"guide step {num} not found once (found {n})"
+
+    # --- Fix 3: guide steps 04/05 (Fläche/Volumen) in this scale's world ---
+    area_noun, area_a, area_b = w["area"]
+    plan_area = area_a * area_b
+    real_area_cm2 = plan_area * factor * factor
+    real_area = fmt_area(real_area_cm2)
+    vol_noun, vol_edge = w["vol"]
+    plan_vol = vol_edge ** 3
+    real_vol_cm3 = plan_vol * factor ** 3
+    real_vol = fmt_volume(real_vol_cm3)
+    idx = SCALES.index(key)
+    area_texts = [
+        f"Bei einer Fläche nimmst du die Maßstabszahl <strong>mal sich selbst</strong>. {area_noun} ist {on} {fmt_de(area_a)} cm lang und {fmt_de(area_b)} cm breit, also {fmt_de(plan_area)} cm². Bei {label} sind das in echt {real_area}.",
+        f"Flächen wachsen schneller als Längen: mal die Maßstabszahl <strong>zum Quadrat</strong>. {area_noun} misst {on} {fmt_de(area_a)} × {fmt_de(area_b)} cm, das sind {fmt_de(plan_area)} cm². In echt, bei {label}: {real_area}.",
+        f"Vorsicht, Fläche ist nicht Länge: Die Maßstabszahl kommt <strong>zweimal</strong> in die Rechnung. {area_noun} hat {on} {fmt_de(area_a)} cm × {fmt_de(area_b)} cm = {fmt_de(plan_area)} cm². Bei {label} sind es in echt {real_area}.",
+        f"Bei Flächen zählt die Maßstabszahl <strong>quadriert</strong>. {area_noun}: {fmt_de(area_a)} cm mal {fmt_de(area_b)} cm {on} sind {fmt_de(plan_area)} cm². Mit {label} werden daraus {real_area} in echt.",
+    ]
+    vol_texts = [
+        f"Bei einem Volumen nimmst du die Maßstabszahl gleich dreimal: mal sich selbst, mal sich selbst. Stell dir {vol_noun} als Würfel vor, Kante {fmt_de(vol_edge)} cm {on}, also {fmt_de(plan_vol)} cm³. Bei {label} sind das in echt {real_vol}.",
+        f"Volumen rechnet <strong>hoch drei</strong>. Ein Würfel wie {vol_noun} hat {on} eine Kante von {fmt_de(vol_edge)} cm, also {fmt_de(plan_vol)} cm³. In echt, bei {label}: {real_vol}.",
+        f"Beim Volumen kommt die Maßstabszahl <strong>dreimal</strong> vor. {vol_noun} als Würfel gedacht: Kante {fmt_de(vol_edge)} cm {on} macht {fmt_de(plan_vol)} cm³. Mit {label} sind es in echt {real_vol}.",
+        f"Ein Würfel zeigt es am besten: {vol_noun}, Kante {fmt_de(vol_edge)} cm {on}, Volumen {fmt_de(plan_vol)} cm³. Die Maßstabszahl hoch drei, und bei {label} hast du in echt {real_vol}.",
+    ]
+    step45 = [
+        ("04", "Wie groß ist eine Fläche?", area_texts[idx % 4],
+         f"{fmt_de(plan_area)} cm² × {fmt_de(factor)}² = {fmt_de(real_area_cm2)} cm² = {real_area}"),
+        ("05", "Wie groß ist ein Volumen?", vol_texts[idx % 4],
+         f"{fmt_de(plan_vol)} cm³ × {fmt_de(factor)}³ = {fmt_de(real_vol_cm3)} cm³ = {real_vol}"),
+    ]
+    for num45, heading45, text45, eq45 in step45:
+        pat45 = re.compile(rf'<article class="guide-step"><span class="step-number">{num45}</span><div><h3>{re.escape(heading45)}</h3><p>.*?</p><span class="step-equation">.*?</span></div></article>')
+        new45 = (f'<article class="guide-step"><span class="step-number">{num45}</span><div><h3>{heading45}</h3>'
+                 f'<p>{text45}</p><span class="step-equation">{eq45}</span></div></article>')
+        html, n45 = pat45.subn(new45.replace("\\", "\\\\"), html, count=1)
+        assert n45 == 1, f"guide step {num45} not found once (found {n45})"
+
+    # --- Fix 3b: area calculator defaults = this scale's area example ---
+    # Static texts must equal what app.js calculateArea() renders on load.
+    if real_area_cm2 >= 1e10:
+        area_unit, area_unit_label, area_val = "km2", "km²", real_area_cm2 / 1e10
+    elif real_area_cm2 >= 10000:
+        area_unit, area_unit_label, area_val = "m2", "m²", real_area_cm2 / 10000
+    else:
+        area_unit, area_unit_label, area_val = "cm2", "cm²", real_area_cm2
+    area_value_text = f"{fmt_de(area_val)} {area_unit_label}"
+    html = rep(html, '<input id="area-plan" type="number" min="0" step="any" value="12" inputmode="decimal">',
+               f'<input id="area-plan" type="number" min="0" step="any" value="{plan_area}" inputmode="decimal">')
+    html = rep(html, '<input id="area-scale" type="number" min="0" step="any" value="100" inputmode="decimal" aria-label="Maßstabszahl">',
+               f'<input id="area-scale" type="number" min="0" step="any" value="{denom_str}" inputmode="decimal" aria-label="Maßstabszahl">')
+    if area_unit != "m2":
+        html = rep(html, '<option value="cm2">cm²</option><option value="m2" selected>m²</option><option value="km2">km²</option>',
+                   '<option value="cm2"' + (" selected" if area_unit == "cm2" else "") + '>cm²</option>'
+                   '<option value="m2">m²</option>'
+                   '<option value="km2"' + (" selected" if area_unit == "km2" else "") + '>km²</option>')
+    html = rep(html, '<div class="result-value" id="area-result-value">12 m²</div>',
+               f'<div class="result-value" id="area-result-value">{area_value_text}</div>')
+    area_context_old = ('<p class="result-context" id="area-result-context">12 cm² auf der Zeichnung sind bei 1:100 in echt 12 m² groß.</p>'
+                        if enlargement else
+                        '<p class="result-context" id="area-result-context">12 cm² auf dem Plan sind bei 1:100 in echt 12 m² groß.</p>')
+    html = rep(html, area_context_old,
+               f'<p class="result-context" id="area-result-context">{fmt_de(plan_area)} cm² {on} sind bei {label_de} in echt {area_value_text} groß.</p>')
+    html = rep(html, '<span id="area-result-formula">12 cm² × 100² = 120.000 cm² = 12 m²</span>',
+               f'<span id="area-result-formula">{fmt_de(plan_area)} cm² × {fmt_de(factor)}² = {fmt_de(real_area_cm2)} cm² = {area_value_text}</span>')
 
     # --- FAQ 1 & 2 rewritten ---
     faq1_old = ('<details><summary>Was bedeutet ein Maßstab von 1:100?</summary>'
@@ -1658,14 +1871,110 @@ def build_page(key):
     html = rep(html, '      </section>\n\n      <section class="practice-section" id="ueben">',
                '      </section>\n\n' + beispiele + vergleich + '      <section class="practice-section" id="ueben">')
 
+    # --- Fix 2: practice tasks in this scale's own world ---
+    practice_intro, practice_list = practice_tasks(key, factor, label, on)
+    html = rep(html, '<p class="table-intro">Vier Aufgaben zum Üben. Tipp auf die Aufgabe, dann siehst du die Lösung.</p>',
+               f'<p class="table-intro">{practice_intro}</p>')
+    practice_old = re.search(
+        r'(<section class="practice-section" id="ueben">.*?<div class="faq-list">\n)(.*?)(\n        </div>\n      </section>)',
+        html, flags=re.DOTALL)
+    assert practice_old, "practice section not found"
+    practice_new = ("\n".join("          " + task for task in practice_list))
+    html = (html[:practice_old.start(2)] + practice_new + html[practice_old.end(2):])
+
+    # --- Fix 3c: compare tool defaults = this scale vs its neighbour ---
+    # Neighbour in the same family: next larger reduction, or for
+    # enlargements the next larger enlargement (EXTRA_SCALES at the ends).
+    pos = SCALES.index(key)
+    if pos + 1 < len(SCALES) and (SCALES[pos + 1][0] > 1) == enlargement:
+        cmp_key = SCALES[pos + 1]
+    elif enlargement:
+        cmp_key = (20, 1)
+    elif key == (1, 200000):
+        cmp_key = (1, 250000)
+    else:
+        cmp_key = SCALES[pos - 1]
+    cmp_factor = cmp_key[1] / cmp_key[0]
+    cmp_label_de = label_de_of(cmp_key)
+    cmp_denom_str = str(int(cmp_factor)) if float(cmp_factor).is_integer() else repr(cmp_factor)
+    cmp_result = 10 * factor / cmp_factor
+    cmp_result_text = f"{fmt_de(cmp_result)} cm"
+    html = rep(html, '<p class="table-intro">Du hast eine Route auf einer Karte gemessen und willst wissen, wie lang sie auf einer anderen Karte ist? Gib die Länge und die beiden Maßstäbe ein, der Rest geht von allein.</p>',
+               f'<p class="table-intro">Gleiche Strecke, zwei Maßstäbe: 10 cm bei {label} sind bei {cmp_label_de} {"nur noch" if cmp_result < 10 else "sogar"} {cmp_result_text} lang. Trag deine eigenen Zahlen ein, der Rest geht von allein.</p>')
+    html = rep(html, '<input id="compare-length" name="compareLength" type="number" min="0" step="any" value="3" inputmode="decimal">',
+               '<input id="compare-length" name="compareLength" type="number" min="0" step="any" value="10" inputmode="decimal">')
+    html = rep(html, '<input id="compare-scale-a" name="compareScaleA" type="number" min="0" step="any" value="25000" inputmode="decimal" aria-label="Maßstabszahl von Karte A">',
+               f'<input id="compare-scale-a" name="compareScaleA" type="number" min="0" step="any" value="{denom_str}" inputmode="decimal" aria-label="Maßstabszahl von Karte A">')
+    html = rep(html, '<input id="compare-scale-b" name="compareScaleB" type="number" min="0" step="any" value="50000" inputmode="decimal" aria-label="Maßstabszahl von Karte B">',
+               f'<input id="compare-scale-b" name="compareScaleB" type="number" min="0" step="any" value="{cmp_denom_str}" inputmode="decimal" aria-label="Maßstabszahl von Karte B">')
+    html = rep(html, '<div class="result-value" id="compare-result-value">1,5 cm</div>',
+               f'<div class="result-value" id="compare-result-value">{cmp_result_text}</div>')
+    html = rep(html, '<p class="result-context" id="compare-result-context">3 cm auf der Karte mit 1:25.000 sind auf der Karte mit 1:50.000 1,5 cm lang.</p>',
+               f'<p class="result-context" id="compare-result-context">10 cm auf der Karte mit {label_de} sind auf der Karte mit {cmp_label_de} {cmp_result_text} lang.</p>')
+    html = rep(html, '<span id="compare-result-formula">3 cm × (25.000 ÷ 50.000) = 1,5 cm</span>',
+               f'<span id="compare-result-formula">10 cm × ({fmt_de(factor)} ÷ {fmt_de(cmp_factor)}) = {cmp_result_text}</span>')
+
+    # --- per-scale section intros (uniqueness, 2026-12-12) ---
+    suffix = w["suffix"]
+    html = rep(html, '<p class="eyebrow"><span class="eyebrow-dot"></span> Der einfache Maßstabsrechner</p>',
+               f'<p class="eyebrow"><span class="eyebrow-dot"></span> Maßstab {label} · {suffix}</p>')
+    scale_table_intros = [
+        f"Wo {label} in der Reihe steht, siehst du hier: alle gängigen Maßstäbe von klein nach groß, mit {d['one_cm']} für 1 cm {on} bei {label}. Tipp eine Zeile an, und der Rechner nimmt diesen Maßstab.",
+        f"Die ganze Reihe auf einen Blick, von der Vergrößerung bis zur Weltkarte. {label} steht für {suffix}: 1 cm {on} sind {d['one_cm']} in echt. Eine Zeile antippen, und der Rechner stellt sich um.",
+        f"Zum Vergleichen und Ausdrucken: die häufigsten Maßstäbe mit ihrem Wert für 1 cm. Bei {label} ({suffix}) sind das {d['one_cm']}. Tipp eine Zeile an, dann rechnet der Rechner damit weiter.",
+        f"Hier ordnet sich {label} ein: links die Vergrößerungen, rechts die Karten. Für {suffix} gilt: 1 cm {on} gleich {d['one_cm']} in echt. Zeile antippen genügt, der Rechner übernimmt den Maßstab.",
+    ]
+    html = rep(html, '<p class="table-intro">Hier siehst du es auf einen Blick, von klein nach groß sortiert, für Karten, Grundrisse und technische Zeichnungen. Tipp eine Zeile an, und der Rechner rechnet mit genau diesem Maßstab weiter.</p>',
+               f'<p class="table-intro">{scale_table_intros[idx % 4]}</p>')
+    length_intros = [
+        f"Die gängigen Längen {on} bei {label} und was sie in echt bedeuten, von 1 mm bis 1 m auf dem Blatt. Tipp eine Zeile an, und der Rechner nimmt genau diese Länge.",
+        f"Nachschlagen statt Rechnen: links die Länge {on}, rechts die echte Länge bei {label}. Änderst du oben den Maßstab, rechnet die Tabelle mit. Eine Zeile antippen füllt den Rechner.",
+        f"Für {suffix} die wichtigsten Werte: So viel ist jede Länge {on} bei {label} in echt. Die Tabelle folgt dem Rechner, sobald du einen anderen Maßstab eintippst.",
+        f"Von kurz bis lang: Alle üblichen Längen {on} stehen hier mit ihrem echten Wert bei {label}. Tipp eine Zeile an, und oben im Rechner steht dieselbe Länge.",
+    ]
+    length_old = ('<p class="table-intro">Die gängigen Längen auf der Zeichnung und was sie in echt bedeuten. Die Tabelle rechnet mit, sobald du oben einen anderen Maßstab eintippst. Tipp eine Zeile an, und der Rechner nimmt genau diese Länge.</p>'
+                  if enlargement else
+                  '<p class="table-intro">Die gängigen Längen auf der Karte und was sie in echt bedeuten. Die Tabelle rechnet mit, sobald du oben einen anderen Maßstab eintippst. Tipp eine Zeile an, und der Rechner nimmt genau diese Länge.</p>')
+    html = rep(html, length_old, f'<p class="table-intro">{length_intros[idx % 4]}</p>')
+    area_intros = [
+        f"Flächen bei {label}: Die Fläche {on} wächst mit dem Quadrat der Maßstabszahl. Das Beispiel unten ist schon auf {label} eingestellt, trag deine eigenen Zahlen ein.",
+        f"Für {suffix} gilt bei Flächen: mal die Maßstabszahl zum Quadrat. Unten steht das Beispiel von dieser Seite, {fmt_de(plan_area)} cm² {on} bei {label}.",
+        f"Eine Fläche ist bei {label} in echt viel größer als {on}, sie wächst zum Quadrat. Tipp Fläche und Maßstab ein, das Beispiel rechnet schon mit {label}.",
+        f"Quadrat statt einfach mal: So wird aus einer Fläche {on} die echte Fläche bei {label}. Das Beispiel unten kannst du direkt überschreiben.",
+    ]
+    area_old = ('<p class="table-intro">Eine Fläche auf der Zeichnung ist viel größer als in echt, sie wächst mit dem Quadrat der Vergrößerung. Tipp die Zeichnungs-Fläche und den Maßstab ein.</p>'
+                if enlargement else
+                '<p class="table-intro">Eine Fläche auf dem Plan ist viel kleiner als in echt, sie wächst mit dem Quadrat der Maßstabszahl. Tipp die Plan-Fläche und den Maßstab ein.</p>')
+    html = rep(html, area_old, f'<p class="table-intro">{area_intros[idx % 4]}</p>')
+    ruler_intros = [
+        f"Damit du {on} richtig messen kannst: Leg ein echtes Lineal an den Bildschirm und stell den Schieberegler so ein, dass die Linie unten genau 10 cm lang ist. Bei {label} sind 10 cm {on} dann {d['ten_cm']} in echt.",
+        f"Erst kalibrieren, dann messen: Die Linie unten muss mit einem echten Lineal genau 10 cm ergeben. Danach misst du {on} echte Zentimeter, bei {label} also {d['ten_cm']} für 10 cm.",
+        f"Dein Bildschirm zeigt Zentimeter nur ungefähr. Stell die Linie unten mit einem echten Lineal auf genau 10 cm ein, dann stimmt das Messen {on} für {label} und jeden anderen Maßstab.",
+        f"Für genaue Messungen {on}: Schieberegler so einstellen, dass die Linie unten 10 cm lang ist, nachgemessen mit einem echten Lineal. 10 cm {on} sind bei {label} {d['ten_cm']} in echt.",
+    ]
+    html = rep(html, '<p class="table-intro">Leg ein echtes Lineal an den Bildschirm und stell den Schieberegler so ein, dass die Linie unten genau 10 cm lang ist. Danach zeigt dir das Lineal Zentimeter so, wie sie wirklich sind.</p>',
+               f'<p class="table-intro">{ruler_intros[idx % 4]}</p>')
+    html = rep(html, '<div class="quick-title"><span class="eyebrow">Zwei Karten, eine Strecke</span><h2>Gleiche Strecke, andere Karte.</h2></div>',
+               f'<div class="quick-title"><span class="eyebrow">Zwei Maßstäbe, eine Strecke</span><h2>{label} oder {cmp_label_de}?</h2></div>')
+    hints = [
+        f"Tipp eins an, der Rechner füllt sich von allein aus. Eingestellt ist gerade {label}.",
+        f"Drei bekannte Maßstäbe zum Ausprobieren, dein Rechner steht auf {label}.",
+        f"Ein Tipp genügt, und der Rechner zeigt das Beispiel. Diese Seite startet mit {label}.",
+        f"Zum Warmwerden: Beispiel antippen, Ergebnis sehen. Voreingestellt ist {label} für {suffix}.",
+    ]
+    html = rep(html, '<p class="examples-hint">Tipp eins an, der Rechner füllt sich von allein aus.</p>',
+               f'<p class="examples-hint">{hints[idx % 4]}</p>')
+
     # --- sanity: no grade mention, no leftover template scale in key spots ---
     assert "Klasse" not in html and "klasse 5" not in html.lower(), "grade mention!"
     if key != (1, 25000):  # 1:25.000 legitimately has the template's default context
         assert "1:25.000 in echt 1 km" not in html, "leftover template text"
     assert "Maßstabsrechner.</h1>" not in html, "leftover template H1"
-    # The only "25000" left must be the compare tool's generic example (Karte A);
-    # on the 1:25.000 page the main input legitimately reads 25000 too.
-    assert html.count('value="25000"') == (2 if key == (1, 25000) else 1) and 'id="compare-scale-a"' in html, "unexpected 25000 leftovers"
+    # Compare defaults are per-scale now (Fix 3): Karte A carries this
+    # page's factor, Karte B the neighbour's. No generic 25000/50000 left
+    # except where the page's own scale legitimately is one of those.
+    assert f'id="compare-scale-a" name="compareScaleA" type="number" min="0" step="any" value="{denom_str}"' in html
+    assert f'id="compare-scale-b" name="compareScaleB" type="number" min="0" step="any" value="{cmp_denom_str}"' in html
     # --- JSON-LD: rebuild fresh per scale page (FAQPage + BreadcrumbList +
     # HowTo), inserted before the app.js script tag. HowTo steps are
     # extracted from the built page, so they match the rewritten
@@ -1744,6 +2053,11 @@ def build_js(key, denom_str):
              f'const STORAGE_KEY = "massklar_v1_{suffix}";')
     assert js.count('"25000"') == 2, f"expected 2x \"25000\" in app.js, got {js.count(chr(34)+'25000'+chr(34))}"
     js = js.replace('"25000"', f'"{denom_str}"')
+    # Area context wording follows the page's location word (im Modell /
+    # auf der Karte / auf der Zeichnung), matching the static HTML.
+    on = DATA[key].get("meta_on", "auf dem Plan")
+    if on != "auf dem Plan":
+        js = rep(js, "]} auf dem Plan sind bei ${", f"]}} {on} sind bei ${{")
     # Enlargement pages: the calculator's "Plan"/"Karte" wordings become
     # "Zeichnung" (mirrors the HTML reps in build_page).
     if num > 1:
@@ -1757,8 +2071,8 @@ def build_js(key, denom_str):
                  ' auf der Zeichnung ${value} lang.')
         js = rep(js, ' auf dem Plan sind in echt ',
                  ' auf der Zeichnung sind in echt ')
-        js = rep(js, ' auf dem Plan sind bei ',
-                 ' auf der Zeichnung sind bei ')
+        # (area context wording handled above via meta_on)
+        # (Area context wording is covered by the 'auf dem Plan sind bei' rep above.)
         # Length-table heading: "2:1", not "1:0,5" (formatScaleLabel already
         # knows the N:1 form; renderLengthTable just didn't use it).
         js = rep(js, '  lengthTableScale.textContent = `1:${format(scale)}`;',
