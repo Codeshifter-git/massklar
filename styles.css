@@ -1223,3 +1223,19 @@ body.has-cookie-banner .back-to-top { display: none; }
   .stundenlohn-page .example-card h3 { font-size: 16px; }
   .stundenlohn-page .example-result { flex-basis: 100%; }
 }
+
+/* Nav overflow: items that no longer fit move into a Mehr dropdown
+   (assets/nav-overflow.js measures and moves them; below 901px the nav
+   stays hidden as before). */
+.top-nav, .site-nav { flex-wrap: nowrap; }
+.top-nav > a, .site-nav > a, .nav-more-btn { white-space: nowrap; }
+.nav-more { position: relative; }
+.nav-more-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.nav-more-btn:hover { color: var(--green); }
+.nav-more-chevron { font-size: 11px; transition: transform .2s ease; }
+.nav-more.open .nav-more-chevron { transform: rotate(180deg); }
+.nav-more-menu { position: absolute; top: calc(100% + 8px); right: 0; min-width: 210px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 28px rgba(29,41,37,.14); padding: 6px; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s ease, transform .2s ease, visibility .2s; z-index: 50; }
+.nav-more-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+.nav-more-menu a { display: block; padding: 10px 12px; border-radius: 8px; color: var(--ink); white-space: nowrap; }
+.nav-more-menu a:hover { background: var(--paper); color: var(--green); }
+.nav-more.open .nav-more-menu, .nav-more:focus-within .nav-more-menu { opacity: 1; visibility: visible; transform: translateY(0); }

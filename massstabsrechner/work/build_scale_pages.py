@@ -1475,6 +1475,9 @@ def build_page(key):
     # eine Ebene tiefer - wie der Stylesheet-Link oben.
     html = rep(html, '<script src="../assets/cookie-consent.min.js?v=3" defer></script>',
                '<script src="../../assets/cookie-consent.min.js?v=3" defer></script>')
+    # Nav-Overflow (2026-12-12): Mehr-Dropdown, gleiches Muster.
+    html = rep(html, '<script src="../assets/nav-overflow.min.js?v=1" defer></script>',
+               '<script src="../../assets/nav-overflow.min.js?v=1" defer></script>')
     # Maßstab-Figuren (Chart + Tabelle, 2026-11-30): ohne diese Reps zeigen
     # die Bilder auf massstabsrechner/assets/ - das gibt es nicht (404 auf
     # allen Skalen-Seiten, gefunden im QA 2026-11-30).

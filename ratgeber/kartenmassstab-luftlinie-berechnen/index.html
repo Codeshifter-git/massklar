@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ed">
+    <meta name="description" content="Luftlinie berechnen auf der Karte: Kartenmaßstab lesen, mit Lineal messen und cm in km umrechnen. Mit Tabelle, Beispielen und Übungsaufgaben.">
+    <title>Luftlinie berechnen mit Kartenmaßstab | maßklar</title>
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="de_DE">
+    <link rel="canonical" href="https://massklar-rechner.de/ratgeber/kartenmassstab-luftlinie-berechnen/">
+    <meta property="og:title" content="Luftlinie berechnen mit Kartenmaßstab | maßklar">
+    <meta property="og:description" content="Luftlinie berechnen auf der Karte: Kartenmaßstab lesen, mit Lineal messen und cm in km umrechnen. Mit Tabelle, Beispielen und Übungsaufgaben.">
+    <meta property="og:url" content="https://massklar-rechner.de/ratgeber/kartenmassstab-luftlinie-berechnen/">
+    <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
+    <meta property="og:site_name" content="maßklar">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Luftlinie berechnen mit Kartenmaßstab | maßklar">
+    <meta name="twitter:description" content="Luftlinie berechnen auf der Karte: Kartenmaßstab lesen, mit Lineal messen und cm in km umrechnen. Mit Tabelle, Beispielen und Übungsaufgaben.">
+    <meta name="twitter:image" content="https://massklar-rechner.de/assets/og-image.png">
+<script>
+      /* Loading skeleton: this timer lives in <head> (before any stylesheet) so a slow connection can't delay it. */
+      (function () {
+        var root = document.documentElement;
+        var done = false;
+        setTimeout(function () { if (!done && document.readyState !== "complete") root.classList.add("is-loading"); }, 400);
+        function hide() {
+          if (done) return;
+          done = true;
+          root.classList.remove("is-loading");
+          setTimeout(function () { root.classList.add("is-ready"); }, 400);
+        }
+        window.addEventListener("load", hide);
+        setTimeout(hide, 2500);
+      })();
+    </script>
+    <link rel="preload" href="../../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+      /* Loading skeleton - inline so it paints before the stylesheet arrives.
+         Shown by the <head> script adding .is-loading to <html>; hidden by default. */
+      .page-skeleton { position: fixed; inset: 0; z-index: 60; background: #f5f4ed; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+      html.is-loading .page-skeleton { opacity: 1; visibility: visible; transition: opacity .15s ease; }
+      html.is-ready .page-skeleton { display: none; }
+      .sk-inner { max-width: 1050px; margin: 0 auto; padding: 26px 7% 0; }
+      .sk-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 52px; }
+      .sk-mark { width: 30px; height: 30px; border-radius: 9px 9px 9px 3px; background: #e79a62; color: #193f34; display: grid; place-items: center; font: 600 12px monospace; }
+      .sk-bar { position: relative; height: 16px; max-width: 520px; margin: 0 0 14px; border-radius: 4px; background: #e6e7dd; overflow: hidden; }
+      .sk-bar--title { height: 34px; max-width: 420px; }
+      .sk-bar--short { max-width: 300px; }
+      .sk-bar::after, .sk-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #fffefa 50%, transparent); transform: translateX(-100%); animation: sk-shimmer 1.4s infinite; }
+      .sk-card { position: relative; height: 220px; margin-top: 34px; border-radius: 10px; background: #e6e7dd; overflow: hidden; }
+      @keyframes sk-shimmer { to { transform: translateX(100%); } }
+      @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
+      /* Ratgeber: worked examples - same tokens as the design system. */
+      .example-block { max-width: 1050px; margin: 0 auto 14px; padding: 22px 24px; border-radius: 8px; background: #fffefa; box-shadow: 0 2px 10px #293e300d; }
+      .example-block h3 { margin: 0 0 8px; font: 600 19px/1.35 var(--display); }
+      .example-block p { margin: 0 0 10px; color: #4f5f56; font-size: 15px; line-height: 1.8; }
+      .example-block p:last-child { margin-bottom: 0; }
+      .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
+      .example-math strong { color: var(--green); }
+    </style>
+    <link rel="stylesheet" href="../../styles.min.css?v=37">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Luftlinie berechnen mit Kartenmaßstab",
+        "description": "Luftlinie berechnen auf der Karte: Kartenmaßstab lesen, mit Lineal messen und cm in km umrechnen. Mit Tabelle, Beispielen und Übungsaufgaben.",
+        "inLanguage": "de",
+        "author": {
+          "@type": "Organization",
+          "name": "maßklar"
+        },
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12"
+      }
+    </script>
+    <script type="application/ld+json">
+{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                  {
+                        "@type": "Question",
+                        "name": "Was ist der Unterschied zwischen Luftlinie und Wegstrecke?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Die Luftlinie ist die kürzeste, gerade Verbindung zwischen zwei Punkten. Die Wegstrecke folgt Straße oder Weg mit allen Kurven und ist fast immer länger, oft grob um ein Fünftel bis zwei Fünftel."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Wie kann ich die Luftlinie messen?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Mit dem Lineal, gerade von Punkt zu Punkt auf der Karte. Lies die Zentimeter ab und rechne sie mit dem Kartenmaßstab in Kilometer um. Bei 1:50.000 sind 12 cm zum Beispiel 6 km."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Luftlinie berechnen auf der Karte: Wie geht das?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Zentimeter messen, mal Maßstabszahl nehmen, durch 100.000 teilen. So wird aus der Strecke auf dem Papier die Entfernung in Kilometern. Die Maßstabsleiste unten auf der Karte geht auch, ganz ohne Rechnung."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Luftlinie berechnen, Formel: Wie lautet sie?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Luftlinie in km = gemessene cm mal Maßstabszahl geteilt durch 100.000. Die 100.000 kommt daher, dass 1 km genau 100.000 cm hat. Beispiel: 8 cm bei 1:25.000 sind 8 mal 25.000 geteilt durch 100.000, also 2 km."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Karte Maßstab 1:50.000: Was bedeutet das?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "1 cm auf der Karte sind 50.000 cm in echt, also 500 m oder 0,5 km. Die Karte ist fünfzigtausendmal kleiner als die Landschaft. 10 cm auf dieser Karte sind 5 km."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Karte Maßstab 1:25.000: Wie viel Kilometer ist 1 cm?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "0,25 km, also 250 m. Vier Zentimeter auf dieser Karte sind genau 1 km, 10 cm sind 2,5 km."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Maßstab Karte lesen: Wo steht er und was sagt er?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Meist unten oder am Rand der Karte, zum Beispiel als 1:50.000, oft dazu eine Maßstabsleiste mit Kilometern. Die Zahl hinter dem Doppelpunkt sagt, wie vielmal kleiner die Karte ist als die Landschaft."
+                        }
+                  },
+                  {
+                        "@type": "Question",
+                        "name": "Kartenmaßstab Tabelle: Wie lese ich sie?",
+                        "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": "Suche links die Zeile mit deinem Maßstab und lies daneben ab, was deine gemessenen Zentimeter in echt sind. Bei 1:100.000 sind 5 cm zum Beispiel 5 km, bei 1:200.000 sind 5 cm schon 10 km."
+                        }
+                  }
+            ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Startseite",
+            "item": "https://massklar-rechner.de/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Ratgeber",
+            "item": "https://massklar-rechner.de/ratgeber/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Luftlinie berechnen mit Kartenmaßstab",
+            "item": "https://massklar-rechner.de/ratgeber/kartenmassstab-luftlinie-berechnen/"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page-skeleton" id="page-skeleton" aria-hidden="true">
+      <div class="sk-inner">
+        <div class="sk-brand"><span class="sk-mark">mk</span></div>
+        <div class="sk-bar sk-bar--title"></div>
+        <div class="sk-bar sk-bar--title sk-bar--short"></div>
+        <div class="sk-bar"></div>
+        <div class="sk-bar sk-bar--short"></div>
+        <div class="sk-card"></div>
+      </div>
+    </div>
+    <div class="topbar">
+      <span class="topbar-tagline">Kostenlose Rechner, einfach erklärt.</span>
+      <div class="topbar-socials">
+        <a class="topbar-social-link" href="https://www.facebook.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a class="topbar-social-link" href="https://www.instagram.com/massklarrechner/" target="_blank" rel="noopener" aria-label="maßklar auf Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg></a>
+        <a class="topbar-social-link" href="https://de.pinterest.com/massklar/" target="_blank" rel="noopener" aria-label="maßklar auf Pinterest"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.627 0 11.985-5.373 11.985-12.013 0-6.62-5.373-11.987-12.017-11.987z"/></svg></a>
+      </div>
+    </div>
+    <header class="site-header">
+      <a class="brand" href="../../" aria-label="Maßklar Startseite"><img class="brand-img" src="../../assets/logo-mark.svg" width="30" height="30" alt="">
+        <span>Maßklar<span class="brand-period">.</span></span>
+      </a>
+      <nav class="top-nav" aria-label="Hauptnavigation">
+        <a href="../../">Alle Rechner</a>
+        <a href="../../massstabsrechner/">Maßstabsrechner</a>
+        <a href="../../#ratgeber">Ratgeber</a>
+        <a href="../../ueber-massklar.html">Was ist maßklar?</a>
+      </nav>
+      <a class="header-cta" href="../../massstabsrechner/">Zum Rechner <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Ratgeber · Karte</p>
+          <h1>Luftlinie berechnen.<br><span>Mit Lineal und Kartenmaßstab.</span></h1>
+          <p class="hero-description">Sagen wir, du planst eine Wanderung und breitest die Papierkarte aus. Vom Dorf bis zur Hütte sind es mit dem Lineal 12 cm, gerade von Punkt zu Punkt. Aber wie weit ist das draußen, in echt? Dafür steht auf der Karte der Maßstab, say 1:50.000: 1 cm auf dem Papier sind 50.000 cm in der Landschaft, also 500 m. <strong>12 cm sind damit 6 km</strong>, und diese gerade Strecke ohne Umweg nennt man die Luftlinie. So kannst du auf jeder Karte die Luftlinie berechnen: messen, mal die Maßstabszahl nehmen, in Kilometer umrechnen, fertig.</p>
+          <p class="sources-line">Von <a href="../../ueber-massklar.html">Hastle</a> · Veröffentlicht am 12. Dezember 2026 · Aktualisiert am 12. Dezember 2026</p>
+          <a class="text-link" href="#bedeutung">Was Luftlinie heißt <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-visual" aria-label="Illustration einer Wanderkarte im Maßstab 1:50.000">
+          <div class="map-card">
+            <div class="map-card-top"><span>KARTE · 1:50.000</span><span class="map-compass">12 cm</span></div>
+            <div class="map-drawing" aria-hidden="true">
+              <span class="street street-one"></span><span class="street street-two"></span><span class="street street-three"></span>
+              <span class="block block-one"></span><span class="block block-two"></span><span class="block block-three"></span>
+              <span class="park">6 km</span><span class="route"></span><span class="route-pin pin-start"></span><span class="route-pin pin-end"></span>
+            </div>
+            <div class="map-scale"><span>0</span><span class="scale-line"></span><span>5 km</span></div>
+          </div>
+          <div class="floating-note"><span class="note-icon">↗</span><span><strong>12 cm</strong><small>auf der Karte</small></span><span class="note-equals">=</span><span><strong>6 km</strong><small>Luftlinie</small></span></div>
+          <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
+          <span class="hero-index">Ratgeber · Karte</span>
+          <a class="overview-btn overview-btn-hero" href="#ueberblick">
+            <span>
+              <span class="overview-btn-title">Überblick</span>
+              <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+            </span>
+            <span class="overview-chevron" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+      <section class="overview-section" id="ueberblick" aria-label="Überblick">
+        <div class="overview-card">
+          <div class="overview-card-head">
+            <span class="overview-btn-title">Überblick</span>
+            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
+          </div>
+          <div class="overview-card-body">
+                  <p>Die Luftlinie ist die gerade, kürzeste Strecke zwischen zwei Punkten. Auf der Karte misst du sie mit dem Lineal und rechnest sie in echte Kilometer um.</p>
+                  <ul>
+                    <li><strong>Formel:</strong> gemessene cm mal Maßstabszahl, dann durch 100.000, ergibt die Luftlinie in km.</li>
+                    <li><strong>Beispiel:</strong> 12 cm bei 1:50.000 sind 12 mal 0,5 km, also 6 km.</li>
+                    <li><strong>Merke:</strong> Die Route auf der Straße ist fast immer länger als die Luftlinie.</li>
+                  </ul>
+          </div>
+        </div>
+        <script>(function(){var c=document.querySelector('.overview-card');if(!c){return;}if(!('IntersectionObserver' in window)){c.classList.add('shine');return;}var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){c.classList.add('shine');o.disconnect();}},{threshold:0.35});o.observe(c);})();</script>
+      </section>
+
+      <section class="table-section" id="bedeutung">
+        <div class="quick-title"><span class="eyebrow">Was heißt Luftlinie?</span><h2>Gerade durch die Luft, ohne Umweg.</h2></div>
+        <p class="table-intro">Stell dir vor, ein Vogel fliegt vom Kirchturm direkt zur Hütte auf dem Berg. Er folgt keiner Straße und weicht keinem Fluss aus, er fliegt geradeaus. Diese kürzeste Verbindung zwischen zwei Punkten heißt Luftlinie. Berge, Seen und Häuser dazwischen zählen nicht. Was ein Maßstab überhaupt ist, erklärt der Ratgeber <a href="../was-ist-ein-massstab/">Was ist ein Maßstab?</a> von vorne.</p>
+        <figure style="margin:0 auto 14px;max-width:800px;">
+          <svg viewBox="0 0 800 300" role="img" aria-label="Karte mit zwei Punkten: Die gestrichelte gerade Linie dazwischen ist die Luftlinie, die gewundene Straße daneben ist deutlich länger" style="display:block;width:100%;height:auto;background:#fffefa;border-radius:8px;box-shadow:0 2px 10px #293e300d;">
+            <text x="40" y="42" font-size="17" font-weight="600" fill="#193f34">Luftlinie gegen Straße</text>
+            <path d="M110 230 C 220 120, 300 260, 410 170 S 600 90, 690 100" fill="none" stroke="#c8cfc4" stroke-width="14" stroke-linecap="round"/>
+            <path d="M110 230 C 220 120, 300 260, 410 170 S 600 90, 690 100" fill="none" stroke="#5a6a62" stroke-width="2" stroke-dasharray="10 8"/>
+            <line x1="110" y1="230" x2="690" y2="100" stroke="#193f34" stroke-width="3" stroke-dasharray="12 7"/>
+            <circle cx="110" cy="230" r="11" fill="#193f34"/>
+            <circle cx="690" cy="100" r="11" fill="#e79a62" stroke="#193f34" stroke-width="2"/>
+            <text x="82" y="268" font-size="16" font-weight="600" fill="#14201c">Dorf</text>
+            <text x="648" y="76" font-size="16" font-weight="600" fill="#14201c">Hütte</text>
+            <text x="330" y="128" font-size="16" font-weight="600" fill="#193f34">Luftlinie: 6 km</text>
+            <text x="300" y="238" font-size="16" fill="#4f5f56">Straße: etwa 7,8 km</text>
+          </svg>
+          <figcaption style="font-size:14px;color:#5a6a62;margin-top:8px;">Gleiche zwei Punkte, zwei Strecken. Die Luftlinie ist gerade und kurz, die Straße macht Kurven und wird länger.</figcaption>
+        </figure>
+        <p class="table-intro">Ganz anders die Straßenkilometer. Die folgen der Straße, mit jeder Kurve und jedem Umweg um den See. Darum ist die Fahrtstrecke fast immer länger, oft grob um ein Fünftel bis zwei Fünftel. Als Faustregel nimmst du die Luftlinie mal 1,2 bis 1,4, dann hast du eine grobe Schätzung für die Route. In den Bergen wird der Unterschied größer, auf gerader Autobahn kleiner. Wer mit der Luftlinie seine Fahrzeit plant, kommt zu spät an.</p>
+      </section>
+
+      <section class="table-section" id="messen">
+        <div class="quick-title"><span class="eyebrow">Auf der Karte messen</span><h2>Lineal für gerade, Faden für kurvig.</h2></div>
+        <p class="table-intro">Für die Luftlinie brauchst du nur ein Lineal. Lege die Kante genau durch beide Punkte und lies die Zentimeter ab, am besten auf den Millimeter genau. 12,0 cm statt 12,5 cm sind bei 1:50.000 schon 250 m Unterschied in echt. Miss also in Ruhe.</p>
+        <p class="table-intro">Für einen kurvigen Wanderweg hilft das Lineal allein nicht. Lege einen Faden genau auf den Weg, Kurve für Kurve, markiere Anfang und Ende, ziehe ihn gerade und miss ihn mit dem Lineal. Die Zentimeter rechnest du mit dem Maßstab in Kilometer um, genau wie bei der Luftlinie. Nur die Strecke ist eine andere.</p>
+        <figure style="margin:0 auto 14px;max-width:800px;">
+          <svg viewBox="0 0 800 260" role="img" aria-label="Luftlinie berechnen mit Lineal und Maßstabsleiste: Bei 1:50.000 ist die Leiste von 0 bis 2 km genau 4 cm lang, 1 cm sind 0,5 km" style="display:block;width:100%;height:auto;background:#fffefa;border-radius:8px;box-shadow:0 2px 10px #293e300d;">
+            <text x="40" y="42" font-size="17" font-weight="600" fill="#193f34">Die Maßstabsleiste bei 1:50.000</text>
+            <rect x="80" y="80" width="160" height="26" fill="#193f34"/>
+            <rect x="240" y="80" width="160" height="26" fill="#dfe5dc" stroke="#193f34" stroke-width="2"/>
+            <rect x="400" y="80" width="160" height="26" fill="#193f34"/>
+            <rect x="560" y="80" width="160" height="26" fill="#dfe5dc" stroke="#193f34" stroke-width="2"/>
+            <text x="72" y="138" font-size="16" fill="#14201c">0</text>
+            <text x="224" y="138" font-size="16" fill="#14201c">1 km</text>
+            <text x="384" y="138" font-size="16" fill="#14201c">2 km</text>
+            <text x="544" y="138" font-size="16" fill="#14201c">3 km</text>
+            <text x="704" y="138" font-size="16" fill="#14201c">4 km</text>
+            <rect x="80" y="168" width="640" height="34" rx="4" fill="#f3e3cf" stroke="#b98a5a" stroke-width="2"/>
+            <g stroke="#8a6a45" stroke-width="2">
+              <line x1="80" y1="168" x2="80" y2="188"/><line x1="160" y1="168" x2="160" y2="182"/><line x1="240" y1="168" x2="240" y2="188"/><line x1="320" y1="168" x2="320" y2="182"/><line x1="400" y1="168" x2="400" y2="188"/><line x1="480" y1="168" x2="480" y2="182"/><line x1="560" y1="168" x2="560" y2="188"/><line x1="640" y1="168" x2="640" y2="182"/><line x1="720" y1="168" x2="720" y2="188"/>
+            </g>
+            <text x="80" y="232" font-size="16" fill="#4f5f56">Jedes Leistenstück ist 2 cm lang und heißt 1 km. Also: 1 cm = 0,5 km.</text>
+          </svg>
+          <figcaption style="font-size:14px;color:#5a6a62;margin-top:8px;">Die Maßstabsleiste unten auf der Karte übersetzt Zentimeter direkt in Kilometer, ganz ohne Rechnung.</figcaption>
+        </figure>
+        <p class="table-intro">Viele Karten haben unten eine Maßstabsleiste, einen Balken mit Kilometer-Angaben. Damit vergleichst du deine Strecke einfach mit dem Balken. Ihr Vorteil: Wird die Karte größer ausgedruckt, wächst die Leiste mit und stimmt immer noch. Die Zahl 1:50.000 stimmt dann nicht mehr.</p>
+      </section>
+
+      <section class="table-section" id="formel">
+        <div class="quick-title"><span class="eyebrow">Die Formel</span><h2>Eine Zeile, mehr ist es nicht.</h2></div>
+        <p class="table-intro">Der Kartenmaßstab ist ein einfaches Verhältnis. 1:50.000 heißt: 1 cm auf der Karte sind 50.000 cm in echt, also 500 m oder 0,5 km. Damit hast du alles, um für jeden Maßstab die Luftlinie berechnen zu können.</p>
+        <div class="example-block">
+          <h3>Die Formel für die Luftlinie</h3>
+          <p class="example-math">Luftlinie in km = gemessene cm × Maßstabszahl ÷ 100.000</p>
+          <p>Die 100.000 kommt von der Umrechnung: 1 km hat 100.000 cm. Du rechnest also erst in echte Zentimeter um und machst daraus Kilometer.</p>
+        </div>
+        <p class="table-intro">Noch schneller geht es mit dem Wert für 1 cm: 0,25 km bei 1:25.000, 0,5 km bei 1:50.000, 1 km bei 1:100.000. Dann heißt es nur: Zentimeter mal dieser Wert. Wer nicht selbst rechnen will, nimmt den <a href="../../massstabsrechner/">Maßstabsrechner</a>: Maßstab und Zentimeter eintippen, fertig. So lässt sich auch ohne Papierkarte der Kartenmaßstab berechnen.</p>
+      </section>
+
+      <section class="table-section" id="beispiele">
+        <div class="quick-title"><span class="eyebrow">Beispiele zum Nachrechnen</span><h2>Drei Karten, drei Entfernungen.</h2></div>
+        <p class="table-intro">Drei typische Karten, drei Messungen, drei Rechnungen.</p>
+        <div class="example-block">
+          <h3>1. Wanderkarte 1:25.000: Dorf bis zum See</h3>
+          <p>Vom Dorf bis zum Seeufer misst du 8 cm. Maßstab <a href="../../massstabsrechner/1-zu-25000/">1:25.000</a>, also ist 1 cm genau 0,25 km.</p>
+          <p class="example-math">8 cm × 0,25 km = <strong>2 km</strong> Luftlinie</p>
+          <p>Der Wanderweg um den Wald wird grob 2,4 bis 2,8 km lang sein.</p>
+        </div>
+        <div class="example-block">
+          <h3>2. Karte 1:50.000: Dorf bis zur Hütte</h3>
+          <p>12 cm auf der Karte, Maßstab <a href="../../massstabsrechner/1-zu-50000/">1:50.000</a>. Hier ist 1 cm genau 0,5 km.</p>
+          <p class="example-math">12 cm × 0,5 km = <strong>6 km</strong> Luftlinie</p>
+          <p>Probe: 12 mal 50.000 sind 600.000 cm, geteilt durch 100.000 sind 6 km.</p>
+        </div>
+        <div class="example-block">
+          <h3>3. Straßenkarte 1:100.000: Stadt bis Stadt</h3>
+          <p>Zwei Städte, 14 cm auseinander, Maßstab <a href="../../massstabsrechner/1-zu-100000/">1:100.000</a>. Hier ist 1 cm genau 1 km.</p>
+          <p class="example-math">14 cm × 1 km = <strong>14 km</strong> Luftlinie</p>
+          <p>Die Straße misst mit dem Faden vielleicht 18 cm, also 18 km, gut ein Viertel mehr.</p>
+        </div>
+        <p class="table-intro">Je größer die Zahl hinter dem Doppelpunkt, desto mehr Landschaft steckt in jedem Zentimeter. Fürs Wandern nimmst du die kleine Zahl, für die Urlaubsfahrt die große.</p>
+      </section>
+
+      <section class="table-section" id="tabelle">
+        <div class="quick-title"><span class="eyebrow">Die Tabelle</span><h2>Zentimeter rein, Kilometer raus.</h2></div>
+        <p class="table-intro">Links der Kartenmaßstab, daneben, was 1 cm, 2 cm, 5 cm und 10 cm in echt bedeuten. Zeile suchen, Wert ablesen. So lässt sich ohne Taschenrechner die Luftlinie berechnen.</p>
+        <div class="table-wrap">
+          <table class="scale-table scale-table--static">
+            <thead><tr><th scope="col">Kartenmaßstab</th><th scope="col">1 cm</th><th scope="col">2 cm</th><th scope="col">5 cm</th><th scope="col">10 cm</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1:10.000</th><td>100 m (0,1 km)</td><td>200 m (0,2 km)</td><td>500 m (0,5 km)</td><td>1 km</td></tr>
+              <tr><th scope="row">1:25.000</th><td>250 m (0,25 km)</td><td>500 m (0,5 km)</td><td>1,25 km</td><td>2,5 km</td></tr>
+              <tr><th scope="row">1:50.000</th><td>500 m (0,5 km)</td><td>1 km</td><td>2,5 km</td><td>5 km</td></tr>
+              <tr><th scope="row">1:100.000</th><td>1 km</td><td>2 km</td><td>5 km</td><td>10 km</td></tr>
+              <tr><th scope="row">1:200.000</th><td>2 km</td><td>4 km</td><td>10 km</td><td>20 km</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-intro">Zwischenwerte rechnest du im Kopf dazu: 7 cm bei 1:50.000 sind 2,5 km plus 1 km, macht 3,5 km. Und 3 cm bei 1:25.000 sind 0,5 km plus 0,25 km, macht 0,75 km.</p>
+      </section>
+
+      <section class="table-section" id="fehler">
+        <div class="quick-title"><span class="eyebrow">Aufgepasst</span><h2>Drei Fehler, die fast jeder macht.</h2></div>
+        <p class="table-intro">Erstens: Die Route wird als Luftlinie verkauft. Jemand misst die Straße mit dem Faden und nennt das Ergebnis Luftlinie. Ist es nicht. Luftlinie heißt gerade von Punkt zu Punkt, ohne Kurven. Zwei Fragen, zwei Strecken.</p>
+        <p class="table-intro">Zweitens die falsche Zeile: Zwei Karten liegen auf dem Tisch, gerechnet wird mit der Zahl der anderen. Das Ergebnis ist doppelt oder halb so groß wie die Wahrheit. Darum vor dem Rechnen den Maßstab genau dieser Karte lesen.</p>
+        <p class="table-intro">Drittens die Einheiten: Aus 600.000 cm werden schnell 600 km, weil eine Null verrutscht. Es sind 6 km, denn 1 km hat 100.000 cm. <strong>Erst schätzen, dann rechnen, dann vergleichen.</strong></p>
+      </section>
+
+      <section class="practice-section" id="ueben">
+        <div class="quick-title"><span class="eyebrow">Üben wie in der Schule</span><h2>Jetzt bist du dran.</h2></div>
+        <div class="faq-list">
+          <details><summary>Aufgabe 1: Wie weit ist der Aussichtsturm weg?</summary><p>Auf einer Wanderkarte 1:25.000 misst du vom Parkplatz bis zum Aussichtsturm 6 cm, gerade mit dem Lineal. Wie groß ist die Luftlinie?</p><p><strong>Lösung:</strong> Bei 1:25.000 ist 1 cm genau 0,25 km. Also 6 cm × 0,25 km = <strong>1,5 km</strong> Luftlinie.</p></details>
+          <details><summary>Aufgabe 2: Wie weit sind die beiden Dörfer auseinander?</summary><p>Auf einer Karte 1:50.000 liegen zwei Dörfer 9 cm auseinander. Wie groß ist die Luftlinie zwischen ihnen?</p><p><strong>Lösung:</strong> Bei 1:50.000 ist 1 cm genau 0,5 km. Also 9 cm × 0,5 km = <strong>4,5 km</strong> Luftlinie. Die Straße wird grob 5,4 bis 6,3 km lang sein.</p></details>
+          <details><summary>Aufgabe 3: Wie viele Zentimeter sind 10 km auf der Karte?</summary><p>Zwei Städte sind 10 km Luftlinie voneinander entfernt. Wie weit liegen sie auf einer Straßenkarte 1:100.000 auseinander?</p><p><strong>Lösung:</strong> Bei 1:100.000 ist 1 cm genau 1 km. Also sind 10 km auf der Karte <strong>10 cm</strong>. Umgekehrt gerechnet: 10 mal 100.000 geteilt durch 100.000 ergibt 10 cm.</p></details>
+        </div>
+      </section>
+
+      <section class="table-section">
+        <div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2>Das Wichtigste in Kürze.</h2></div>
+        <p class="table-intro">Die Luftlinie ist die gerade, kürzeste Strecke zwischen zwei Punkten, die Route ist fast immer länger. Auf der Karte misst du sie mit dem Lineal, einen kurvigen Weg mit Faden und Lineal. Dann gilt: Zentimeter mal Maßstabszahl, geteilt durch 100.000, ergibt die Kilometer. Bei 1:25.000 ist 1 cm genau 0,25 km, bei 1:50.000 sind es 0,5 km, bei 1:100.000 genau 1 km. Wer die Nullen in Ruhe zählt, kann auf jeder Karte sicher die Luftlinie berechnen.</p>
+      </section>
+
+      <section class="faq-section">
+        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2>Fragen zur Luftlinie und zur Karte.</h2></div>
+        <div class="faq-list">
+          <details><summary>Was ist der Unterschied zwischen Luftlinie und Wegstrecke?</summary><p>Die Luftlinie ist die kürzeste, gerade Verbindung zwischen zwei Punkten. Die Wegstrecke folgt Straße oder Weg mit allen Kurven und ist fast immer länger, oft grob um ein Fünftel bis zwei Fünftel.</p></details>
+          <details><summary>Wie kann ich die Luftlinie messen?</summary><p>Mit dem Lineal, gerade von Punkt zu Punkt auf der Karte. Lies die Zentimeter ab und rechne sie mit dem Kartenmaßstab in Kilometer um. Bei 1:50.000 sind 12 cm zum Beispiel 6 km.</p></details>
+          <details><summary>Luftlinie berechnen auf der Karte: Wie geht das?</summary><p>Zentimeter messen, mal Maßstabszahl nehmen, durch 100.000 teilen. So wird aus der Strecke auf dem Papier die Entfernung in Kilometern. Die Maßstabsleiste unten auf der Karte geht auch, ganz ohne Rechnung.</p></details>
+          <details><summary>Luftlinie berechnen, Formel: Wie lautet sie?</summary><p>Luftlinie in km = gemessene cm mal Maßstabszahl geteilt durch 100.000. Die 100.000 kommt daher, dass 1 km genau 100.000 cm hat. Beispiel: 8 cm bei 1:25.000 sind 8 mal 25.000 geteilt durch 100.000, also 2 km.</p></details>
+          <details><summary>Karte Maßstab 1:50.000: Was bedeutet das?</summary><p>1 cm auf der Karte sind 50.000 cm in echt, also 500 m oder 0,5 km. Die Karte ist fünfzigtausendmal kleiner als die Landschaft. 10 cm auf dieser Karte sind 5 km.</p></details>
+          <details><summary>Karte Maßstab 1:25.000: Wie viel Kilometer ist 1 cm?</summary><p>0,25 km, also 250 m. Vier Zentimeter auf dieser Karte sind genau 1 km, 10 cm sind 2,5 km.</p></details>
+          <details><summary>Maßstab Karte lesen: Wo steht er und was sagt er?</summary><p>Meist unten oder am Rand der Karte, zum Beispiel als 1:50.000, oft dazu eine Maßstabsleiste mit Kilometern. Die Zahl hinter dem Doppelpunkt sagt, wie vielmal kleiner die Karte ist als die Landschaft.</p></details>
+          <details><summary>Kartenmaßstab Tabelle: Wie lese ich sie?</summary><p>Suche links die Zeile mit deinem Maßstab und lies daneben ab, was deine gemessenen Zentimeter in echt sind. Bei 1:100.000 sind 5 cm zum Beispiel 5 km, bei 1:200.000 sind 5 cm schon 10 km.</p></details>
+        </div>
+      </section>
+
+      <section class="table-section" id="quellen">
+        <div class="quick-title"><span class="eyebrow">Quellen</span><h2>Woher die Zahlen kommen.</h2></div>
+        <p class="sources-line">Quellen: <a href="https://gdz.bkg.bund.de/index.php/default/digitale-geodaten/digitale-topographische-karten.html?dir=asc&amp;mode=list&amp;order=position&amp;price=-" target="_blank" rel="noopener">Bundesamt für Kartographie und Geodäsie (BKG) - Digitale Topographische Karten in den Maßstäben 1:25.000, 1:50.000 und 1:100.000</a>; <a href="https://de.wikipedia.org/wiki/Luftlinie" target="_blank" rel="noopener">Luftlinie - kürzeste Entfernung zweier Punkte</a>.</p>
+        <p class="table-intro">Die Umrechnung selbst ist reine Mathematik: 1 km hat 100.000 cm.</p>
+      </section>
+
+      <section class="more-tools">
+        <div class="quick-title"><span class="eyebrow">Weiterrechnen</span><h2>Das gibt es noch bei maßklar.</h2></div>
+        <div class="tool-grid">
+          <a class="tool-card" href="../../ratgeber/massstab-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstab berechnen</span><span class="tool-desc">Von der Karte in die echte Welt und zurück.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../../ratgeber/modellgroesse-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="13" rx="2"/><path d="M6 9h12"/><path d="M9 12.5h.01M15 12.5h.01"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="19" r="1.6"/></svg></span><span class="tool-text"><span class="tool-title">Modellgröße berechnen</span><span class="tool-desc">Echte Länge durch den Maßstab teilen, mit Beispielen.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../../ratgeber/hundealter-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="15" rx="4.5" ry="3.5"/><circle cx="7" cy="9.5" r="1.6"/><circle cx="12" cy="8" r="1.6"/><circle cx="17" cy="9.5" r="1.6"/></svg></span><span class="tool-text"><span class="tool-title">Hundealter berechnen</span><span class="tool-desc">Nicht einfach siebenmal so alt: Die Größe spielt mit.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="more-tools-link"><a href="../../ratgeber/">Alle Ratgeber ansehen <span aria-hidden="true">→</span></a></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand-col">
+          <a class="brand footer-brand" href="../../"><img class="brand-img" src="../../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
+          <p>Maßstab berechnen. Einfach, schnell und ohne Mathe-Stress. Ein Produkt von Hastle.</p>
+          <a class="footer-mail" href="mailto:kontakt@massklar-rechner.de">&#9993; kontakt@massklar-rechner.de</a>
+        </div>
+        <nav class="footer-col" aria-label="Beliebte Rechner">
+          <h3>Beliebte Rechner</h3>
+          <ul>
+            <li><a href="../../massstabsrechner/">Maßstabsrechner</a></li>
+            <li><a href="../../brutto-netto-rechner/">Brutto-Netto-Rechner</a></li>
+            <li><a href="../../prozentrechner/">Prozentrechner</a></li>
+            <li><a href="../../bmi-rechner/">BMI-Rechner</a></li>
+            <li><a href="../../tage-rechner/">Tage-Rechner</a></li>
+            <li><a href="../../stunden-rechner/">Arbeitszeitrechner</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Ratgeber">
+          <h3>Ratgeber</h3>
+          <ul>
+            <li><a href="../../ratgeber/modellgroesse-berechnen/">Modellgröße berechnen</a></li>
+            <li><a href="../../ratgeber/hundealter-berechnen/">Hundealter berechnen</a></li>
+            <li><a href="../../ratgeber/was-ist-ein-massstab/">Was ist ein Maßstab?</a></li>
+            <li><a href="../../ratgeber/">Alle Ratgeber</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="maßklar">
+          <h3>maßklar</h3>
+          <ul>
+            <li><a href="../../">Startseite</a></li>
+            <li><a href="../../#rechner">Alle Rechner</a></li>
+            <li><a href="../../kontakt.html">Kontakt</a></li>
+            <li><a href="../../ueber-massklar.html">Über maßklar</a></li>
+            <li><a href="../../datenschutz.html">Datenschutz</a></li>
+            <li><a href="../../nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+            <li><a href="#" data-cookie-settings>Cookie-Einstellungen</a></li>
+            <li><a href="../../impressum.html">Impressum</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year"></span> maßklar · Einfach rechnen. Klar verstehen.</span>
+        <span class="footer-bottom-links"><a href="../../kontakt.html">Kontakt</a><a href="../../#rechner">Alle Rechner</a></span>
+      </div>
+      <p class="footer-note">Hinweis: Die Rechner und Informationen auf maßklar-rechner.de dienen nur der allgemeinen Orientierung. Die Ergebnisse können je nach persönlicher Situation und Rechtslage abweichen und ersetzen keine professionelle Steuer-, Rechts-, Finanz- oder medizinische Beratung.</p>
+    </footer>
+    <script>document.querySelector("#current-year").textContent = new Date().getFullYear();</script>
+    <button class="back-to-top" type="button" id="back-to-top" aria-label="Nach oben scrollen"><span aria-hidden="true">↑</span></button>
+    <script>
+    // Back to top (2026-11-25): fixed button, appears after 500 px of scroll.
+    (function () {
+      var btn = document.getElementById('back-to-top');
+      var footer = document.querySelector('.site-footer');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var y = window.scrollY || window.pageYOffset;
+        btn.classList.toggle('is-visible', y > 500);
+        if (footer) {
+          var lift = Math.max(16, window.innerHeight - footer.getBoundingClientRect().top + 16);
+          btn.style.bottom = lift + 'px';
+        }
+      }
+      function onScroll() {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
+      update();
+    })();
+    </script>
+    <div class="cookie-banner" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie-Hinweis" hidden>
+      <p class="cookie-banner-text">Wir nutzen Cookies nur, wenn sie nötig sind - zum Beispiel, damit die Rechner deine Eingaben merken und diese Auswahl hier gespeichert wird. Werbung gibt es im Moment nicht. Wir messen nur anonym, wie lange eine Seite offen ist, ohne Cookies und ohne persönliche Daten. <a class="cookie-banner-link" href="../../datenschutz.html">Mehr in der Datenschutzerklärung</a></p>
+      <div class="cookie-banner-actions">
+        <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Alle akzeptieren</button>
+        <button type="button" class="cookie-btn cookie-btn-reject" data-cookie-reject>Ablehnen</button>
+      </div>
+    </div>
+    <script src="../../assets/nav-overflow.min.js?v=1" defer></script>
+    <script src="../../assets/cookie-consent.min.js?v=3" defer></script>
+    <script src="../../assets/webmcp.min.js?v=2" defer></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
+    <script src="/assets/time.js" defer></script>
+  </body>
+</html>
