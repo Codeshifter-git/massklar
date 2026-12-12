@@ -55,7 +55,7 @@
             { "@type": "Question", "name": "Gilt die Kappungsgrenze auch für Indexmieten?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Kappungsgrenze aus § 558 (15 oder 20 % in drei Jahren) gilt nur für Erhöhungen auf die ortsübliche Vergleichsmiete. Bei einer Indexmiete ist eine Erhöhung nach § 558 ausgeschlossen - und damit auch die Kappung." } },
             { "@type": "Question", "name": "Muss ich der Erhöhung zustimmen?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Bei der Indexmiete reicht die Erklärung des Vermieters in Textform - deine Zustimmung ist nicht nötig. Die Erhöhung gilt ab Beginn des übernächsten Monats nach Zugang." } },
             { "@type": "Question", "name": "Wann gilt die neue Miete?", "acceptedAnswer": { "@type": "Answer", "text": "Ab Beginn des übernächsten Monats nach Zugang der Erklärung. Kam die Erklärung am 20.11.2026 an, gilt die neue Miete ab 01.01.2027. Und: Die Miete muss vorher ein Jahr unverändert geblieben sein." } },
-            { "@type": "Question", "name": "Was ist der Verbraucherpreisindex?", "acceptedAnswer": { "@type": "Answer", "text": "Der Preisindex für die Lebenshaltung aller privaten Haushalte in Deutschland - gemessen vom Statistischen Bundesamt (Destatis), Basis 2020 = 100. Er kommt jeden Monat neu. Der neueste endgültige Wert ist Oktober 2026: 126,5." } },
+            { "@type": "Question", "name": "Was ist der Verbraucherpreisindex?", "acceptedAnswer": { "@type": "Answer", "text": "Der Preisindex für die Lebenshaltung aller privaten Haushalte in Deutschland - gemessen vom Statistischen Bundesamt (Destatis), Basis 2020 = 100. Er kommt jeden Monat neu. Der neueste endgültige Wert ist November 2026: 125,9." } },
             { "@type": "Question", "name": "Was, wenn der Index fällt?", "acceptedAnswer": { "@type": "Answer", "text": "Dann sinkt die Miete. Als Mieter kannst du eine Senkung verlangen - der Vermieter muss sie umsetzen. Beispiel: 900 €, Index 113,7 auf 113,2 - neue Miete 896,04 €." } },
             { "@type": "Question", "name": "Mein Vertrag nennt Basis 2015 = 100 - was nun?", "acceptedAnswer": { "@type": "Answer", "text": "Nimm trotzdem die Werte auf Basis 2020 = 100 für beide Monate - das Verhältnis bleibt (fast) gleich, und die neue Miete auch. Die Basisjahre kürzen sich in der Formel raus." } }
           ]
@@ -94,7 +94,7 @@
         <div class="hero-copy">
           <p class="eyebrow">Der einfache Indexmiete-Rechner</p>
           <h1>Indexmiete-Rechner.<br><span>Die neue Miete aus dem Index.</span></h1>
-          <p class="hero-description">Wie kommt die neue Miete zustande? Alte Miete mal neuer Index, geteilt durch alten Index, mehr ist es nicht. Bei 800 € Miete und einem Index von 122,6 auf 126,5 ist die neue Miete 825,45 €.</p>
+          <p class="hero-description">Wie kommt die neue Miete zustande? Alte Miete mal neuer Index, geteilt durch alten Index, mehr ist es nicht. Bei 800 € Miete und einem Index von 122,6 auf 125,9 ist die neue Miete 821,53 €.</p>
           <div class="hero-actions">
             <a class="text-link" href="#rechner">Neue Miete berechnen ↓</a>
             <a class="text-link" href="#tabelle">VPI-Tabelle ansehen ↓</a>
@@ -140,7 +140,7 @@
                 <div class="field">
                   <label for="indexmiete-neu-wert">Neuer Index - eigener Wert</label>
                   <div class="input-with-unit">
-                    <input type="text" inputmode="decimal" id="indexmiete-neu-wert" name="neu-wert" value="" placeholder="z. B. 126,5" autocomplete="off">
+                    <input type="text" inputmode="decimal" id="indexmiete-neu-wert" name="neu-wert" value="" placeholder="z. B. 125,9" autocomplete="off">
                   </div>
                   <span class="field-hint">Aus der Tabelle unten - Basis 2020 = 100.</span>
                 </div>
@@ -170,18 +170,18 @@
 
             <div class="result-panel" id="indexmiete-result" aria-live="polite">
               <p class="result-topline">DEIN ERGEBNIS ✓</p>
-              <p class="result-value" id="result-value">825,45 €</p>
-              <p class="result-context" id="result-context">Von 800,00 € auf 825,45 €: Die Miete steigt um 25,45 € im Monat, das sind 305,40 € im Jahr.</p>
-              <p class="result-also" id="result-also">Index: 122,6 → 126,5 · +3,9 Punkte · +3,18 %</p>
+              <p class="result-value" id="result-value">821,53 €</p>
+              <p class="result-context" id="result-context">Von 800,00 € auf 821,53 €: Die Miete steigt um 21,53 € im Monat, das sind 258,36 € im Jahr.</p>
+              <p class="result-also" id="result-also">Index: 122,6 → 125,9 · +3,3 Punkte · +2,69 %</p>
               <div class="result-extra" id="result-extra"></div>
               <div class="result-meta">
-                <span class="result-formula" id="result-formula">800,00 € × 126,5 ÷ 122,6 = 825,45 €</span>
+                <span class="result-formula" id="result-formula">800,00 € × 125,9 ÷ 122,6 = 821,53 €</span>
                 <div class="copy-actions">
               <button class="copy-button" id="indexmiete-copy" type="button">Ergebnis kopieren</button>
             </div>
               </div>
             </div>
-            <p class="calc-note">Neuester endgültiger VPI: Oktober 2026 (126,5, Destatis). Das Ergebnis ist nur ein Richtwert.</p>
+            <p class="calc-note">Neuester endgültiger VPI: November 2026 (125,9, Destatis). Das Ergebnis ist nur ein Richtwert.</p>
 
           </div>
 
@@ -199,11 +199,11 @@
             <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
           </div>
           <div class="overview-card-body">
-                <p>Wie kommt die neue Miete zustande? Alte Miete mal neuer Index, geteilt durch alten Index, mehr ist es nicht. Bei 800 € Miete und einem Index von 122,6 auf 126,5 ist die neue Miete 825,45 €.</p>
+                <p>Wie kommt die neue Miete zustande? Alte Miete mal neuer Index, geteilt durch alten Index, mehr ist es nicht. Bei 800 € Miete und einem Index von 122,6 auf 125,9 ist die neue Miete 821,53 €.</p>
                 <ul>
                   <li><strong>Formel:</strong> Neue Miete = alte Miete × neuer Verbraucherpreisindex ÷ alter Verbraucherpreisindex.</li>
                   <li><strong>Regel:</strong> Die Miete darf nur steigen, wenn der Index gestiegen ist, und sie darf frühestens ein Jahr nach der letzten Anpassung steigen.</li>
-                  <li><strong>Stand:</strong> Der Verbraucherpreisindex für Oktober 2026 liegt bei 126,5, es gibt keine gesetzliche Obergrenze für die Indexmiete.</li>
+                  <li><strong>Stand:</strong> Der Verbraucherpreisindex für November 2026 liegt bei 125,9, es gibt keine gesetzliche Obergrenze für die Indexmiete.</li>
                 </ul>
           </div>
         </div>
@@ -240,7 +240,7 @@
       <section class="table-section" id="tabelle">
         <p class="eyebrow">Die VPI-Tabelle</p>
         <h2>Der Verbraucherpreisindex<br><span>2021 bis 2026.</span></h2>
-        <p class="table-intro" style="margin-bottom: 16px;">Alle Monatswerte auf Basis 2020 = 100. Tipp einen Monat an, der Rechner nimmt ihn gleich als neuen Index. Stand: 17. November 2026, Quelle: Destatis.</p>
+        <p class="table-intro" style="margin-bottom: 16px;">Alle Monatswerte auf Basis 2020 = 100. Tipp einen Monat an, der Rechner nimmt ihn gleich als neuen Index. Stand: 10. Dezember 2026, Quelle: Destatis.</p>
         <div class="table-wrap">
           <table class="scale-table" id="vpi-table">
             <caption>Verbraucherpreisindex für Deutschland (2020 = 100)</caption>
@@ -268,11 +268,11 @@
               <tr><th scope="row">2023</th><td class="vpi-cell" data-month="2023-01" data-value="114.3">114,3</td><td class="vpi-cell" data-month="2023-02" data-value="115.2">115,2</td><td class="vpi-cell" data-month="2023-03" data-value="116.1">116,1</td><td class="vpi-cell" data-month="2023-04" data-value="116.6">116,6</td><td class="vpi-cell" data-month="2023-05" data-value="116.5">116,5</td><td class="vpi-cell" data-month="2023-06" data-value="116.8">116,8</td><td class="vpi-cell" data-month="2023-07" data-value="117.1">117,1</td><td class="vpi-cell" data-month="2023-08" data-value="117.5">117,5</td><td class="vpi-cell" data-month="2023-09" data-value="117.8">117,8</td><td class="vpi-cell" data-month="2023-10" data-value="117.8">117,8</td><td class="vpi-cell" data-month="2023-11" data-value="117.3">117,3</td><td class="vpi-cell" data-month="2023-12" data-value="117.4">117,4</td><td>116,7</td></tr>
               <tr><th scope="row">2024</th><td class="vpi-cell" data-month="2024-01" data-value="117.6">117,6</td><td class="vpi-cell" data-month="2024-02" data-value="118.1">118,1</td><td class="vpi-cell" data-month="2024-03" data-value="118.6">118,6</td><td class="vpi-cell" data-month="2024-04" data-value="119.2">119,2</td><td class="vpi-cell" data-month="2024-05" data-value="119.3">119,3</td><td class="vpi-cell" data-month="2024-06" data-value="119.4">119,4</td><td class="vpi-cell" data-month="2024-07" data-value="119.8">119,8</td><td class="vpi-cell" data-month="2024-08" data-value="119.7">119,7</td><td class="vpi-cell" data-month="2024-09" data-value="119.7">119,7</td><td class="vpi-cell" data-month="2024-10" data-value="120.2">120,2</td><td class="vpi-cell" data-month="2024-11" data-value="119.9">119,9</td><td class="vpi-cell" data-month="2024-12" data-value="120.5">120,5</td><td>119,3</td></tr>
               <tr><th scope="row">2025</th><td class="vpi-cell" data-month="2025-01" data-value="120.3">120,3</td><td class="vpi-cell" data-month="2025-02" data-value="120.8">120,8</td><td class="vpi-cell" data-month="2025-03" data-value="121.2">121,2</td><td class="vpi-cell" data-month="2025-04" data-value="121.7">121,7</td><td class="vpi-cell" data-month="2025-05" data-value="121.8">121,8</td><td class="vpi-cell" data-month="2025-06" data-value="121.8">121,8</td><td class="vpi-cell" data-month="2025-07" data-value="122.2">122,2</td><td class="vpi-cell" data-month="2025-08" data-value="122.3">122,3</td><td class="vpi-cell" data-month="2025-09" data-value="122.6">122,6</td><td class="vpi-cell" data-month="2025-10" data-value="123.0">123,0</td><td class="vpi-cell" data-month="2025-11" data-value="122.7">122,7</td><td class="vpi-cell" data-month="2025-12" data-value="122.7">122,7</td><td>121,9</td></tr>
-              <tr><th scope="row">2026</th><td class="vpi-cell" data-month="2026-01" data-value="122.8">122,8</td><td class="vpi-cell" data-month="2026-02" data-value="123.1">123,1</td><td class="vpi-cell" data-month="2026-03" data-value="124.5">124,5</td><td class="vpi-cell" data-month="2026-04" data-value="125.2">125,2</td><td class="vpi-cell" data-month="2026-05" data-value="125.0">125,0</td><td class="vpi-cell" data-month="2026-06" data-value="124.6">124,6</td><td class="vpi-cell" data-month="2026-07" data-value="125.6">125,6</td><td class="vpi-cell" data-month="2026-08" data-value="125.8">125,8</td><td class="vpi-cell" data-month="2026-09" data-value="126.6">126,6</td><td class="vpi-cell is-latest" data-month="2026-10" data-value="126.5">126,5</td><td>-</td><td>-</td><td>125,0 *</td></tr>
+              <tr><th scope="row">2026</th><td class="vpi-cell" data-month="2026-01" data-value="122.8">122,8</td><td class="vpi-cell" data-month="2026-02" data-value="123.1">123,1</td><td class="vpi-cell" data-month="2026-03" data-value="124.5">124,5</td><td class="vpi-cell" data-month="2026-04" data-value="125.2">125,2</td><td class="vpi-cell" data-month="2026-05" data-value="125.0">125,0</td><td class="vpi-cell" data-month="2026-06" data-value="124.6">124,6</td><td class="vpi-cell" data-month="2026-07" data-value="125.6">125,6</td><td class="vpi-cell" data-month="2026-08" data-value="125.8">125,8</td><td class="vpi-cell" data-month="2026-09" data-value="126.6">126,6</td><td class="vpi-cell" data-month="2026-10" data-value="126.5">126,5</td><td class="vpi-cell is-latest" data-month="2026-11" data-value="125.9">125,9</td><td>-</td><td>125,1 *</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">* Ø 2026: nur Januar bis Oktober. Der November-Wert kommt als vorläufige Zahl am 30. November 2026, der endgültige Mitte Dezember. Quellen: <a href="https://www.destatis.de/DE/Themen/Wirtschaft/Konjunkturindikatoren/Basisdaten/vpi001a.html?view=main%5BPrint%5D" target="_blank" rel="noopener">Destatis, Verbraucherpreisindex</a> (Stand 17. November 2026, Pressemitteilung Nr. 392, korrigiert) · <a href="https://www.gesetze-im-internet.de/bgb/__557b.html" target="_blank" rel="noopener">§ 557b BGB</a>.</p>
+        <p class="table-note">* Ø 2026: nur Januar bis November. Der November-Wert ist endgültig (Pressemitteilung Nr. 429 vom 10. Dezember 2026). Quellen: <a href="https://www.destatis.de/DE/Themen/Wirtschaft/Konjunkturindikatoren/Basisdaten/vpi001a.html?view=main%5BPrint%5D" target="_blank" rel="noopener">Destatis, Verbraucherpreisindex</a> (Stand 10. Dezember 2026, Pressemitteilung Nr. 429) · <a href="https://www.gesetze-im-internet.de/bgb/__557b.html" target="_blank" rel="noopener">§ 557b BGB</a>.</p>
 
         <p class="eyebrow" style="margin-top: 40px;">Index, Staffel oder Vergleich?</p>
         <h2>Welche Miete<br><span>steigt wie?</span></h2>
@@ -366,7 +366,7 @@
           </details>
           <details class="faq-item">
             <summary>Was ist der Verbraucherpreisindex?</summary>
-            <p>Der Preisindex für die Lebenshaltung aller privaten Haushalte in Deutschland, gemessen vom Statistischen Bundesamt (Destatis), Basis 2020 = 100. Er kommt jeden Monat neu. Der neueste endgültige Wert ist Oktober 2026: 126,5. Und nimm nie die Inflationsrate in Prozent, die Formel braucht die Indexpunkte.</p>
+            <p>Der Preisindex für die Lebenshaltung aller privaten Haushalte in Deutschland, gemessen vom Statistischen Bundesamt (Destatis), Basis 2020 = 100. Er kommt jeden Monat neu. Der neueste endgültige Wert ist November 2026: 125,9. Und nimm nie die Inflationsrate in Prozent, die Formel braucht die Indexpunkte.</p>
           </details>
           <details class="faq-item">
             <summary>Was, wenn der Index fällt?</summary>
@@ -381,9 +381,9 @@
 
       <section class="table-section">
         <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2>Woher die Zahlen kommen.</h2></div>
-        <p class="sources-line">Quellen: <a href="https://www.gesetze-im-internet.de/bgb/__557b.html" target="_blank" rel="noopener">§ 557b BGB</a>; <a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_392_611.html" target="_blank" rel="noopener">Destatis, Pressemitteilung Nr. 392 vom 11. November 2026, korrigiert am 17. November 2026</a>; Destatis, GENESIS-Tabelle 61111-0004; BGH, Urteil vom 26. Mai 2021, Az. VIII ZR 42/20; Bundestag, Drucksache 21/6807 (Regierungsentwurf zur Kappungsgrenze). Neuester endgültiger VPI: Oktober 2026 = 126,5 (Basis 2020 = 100).</p>
+        <p class="sources-line">Quellen: <a href="https://www.gesetze-im-internet.de/bgb/__557b.html" target="_blank" rel="noopener">§ 557b BGB</a>; <a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_429_611.html" target="_blank" rel="noopener">Destatis, Pressemitteilung Nr. 429 vom 10. Dezember 2026</a>; Destatis, GENESIS-Tabelle 61111-0004; BGH, Urteil vom 26. Mai 2021, Az. VIII ZR 42/20; Bundestag, Drucksache 21/6807 (Regierungsentwurf zur Kappungsgrenze). Neuester endgültiger VPI: November 2026 = 125,9 (Basis 2020 = 100).</p>
         <p class="table-intro"><strong>Annahmen:</strong> Nur die Nettokaltmiete wird angepasst, Nebenkosten nicht. Die geplante Kappungsgrenze (ein Anstieg über 3 % zählt nur zur Hälfte) ist nur ein Entwurf und noch kein Gesetz. Die Erhöhung gilt ab dem übernächsten Monat nach Zugang der Erklärung.</p>
-        <p class="sources-line">Zuletzt geprüft am 30. November 2026.</p>
+        <p class="sources-line">Zuletzt geprüft am 11. Dezember 2026.</p>
       </section>
       <section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Mehr Rechner</span><h2>Das gibt es noch bei maßklar.</h2></div>

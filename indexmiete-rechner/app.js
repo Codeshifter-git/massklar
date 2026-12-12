@@ -6,8 +6,8 @@
 const STORAGE_KEY = "massklar_indexmiete_v1";
 
 // Verbraucherpreisindex für Deutschland, Basis 2020 = 100.
-// Quelle: Destatis, Stand 17. November 2026 (Pressemitteilung Nr. 392,
-// korrigiert). Neuester endgültiger Wert: Oktober 2026 = 126,5.
+// Quelle: Destatis, Stand 10. Dezember 2026 (Pressemitteilung Nr. 429).
+// Neuester endgültiger Wert: November 2026 = 125,9.
 const VPI = {
   "2021-01": 101.0, "2021-02": 101.6, "2021-03": 102.1, "2021-04": 102.4,
   "2021-05": 102.6, "2021-06": 102.9, "2021-07": 103.4, "2021-08": 103.5,
@@ -26,7 +26,7 @@ const VPI = {
   "2025-09": 122.6, "2025-10": 123.0, "2025-11": 122.7, "2025-12": 122.7,
   "2026-01": 122.8, "2026-02": 123.1, "2026-03": 124.5, "2026-04": 125.2,
   "2026-05": 125.0, "2026-06": 124.6, "2026-07": 125.6, "2026-08": 125.8,
-  "2026-09": 126.6, "2026-10": 126.5
+  "2026-09": 126.6, "2026-10": 126.5, "2026-11": 125.9
 };
 const MONTHS_DE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun",
   "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
@@ -52,7 +52,7 @@ const copyButton = document.getElementById("indexmiete-copy");
 const resetButton = document.getElementById("indexmiete-reset");
 
 const DEFAULTS = {
-  miete: "800", alt: "2025-09", neu: "2026-10",
+  miete: "800", alt: "2025-09", neu: "2026-11",
   eigen: false, altWert: "", neuWert: "", seit: "", zugang: ""
 };
 
@@ -186,7 +186,7 @@ function compute(options) {
   }
   var neu = indexWert(neuSelect, neuWertInput);
   if (neu.error) {
-    if (announceError) markError(neu.input, "Gib bitte einen Index über 0 ein - z. B. 126,5.");
+    if (announceError) markError(neu.input, "Gib bitte einen Index über 0 ein - z. B. 125,9.");
     return;
   }
   var altIdx = alt.value;
