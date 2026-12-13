@@ -1486,8 +1486,8 @@ def build_page(key):
     html = rep(html, '<img src="../assets/massstab-tabelle-1-cm.png"',
                '<img src="../../assets/massstab-tabelle-1-cm.png"')
     # WebMCP-Tool (2026-11-27): gleiches Muster wie der Cookie-Skript.
-    html = rep(html, '<script src="../assets/webmcp.min.js?v=2" defer></script>',
-               '<script src="../../assets/webmcp.min.js?v=2" defer></script>')
+    html = rep(html, '<script src="../assets/webmcp.min.js?v=3" defer></script>',
+               '<script src="../../assets/webmcp.min.js?v=3" defer></script>')
     html = rep(html, '<a class="cookie-banner-link" href="../datenschutz.html">',
                '<a class="cookie-banner-link" href="../../datenschutz.html">')
     # Font preloads are one level deeper on scale pages (template uses ../fonts/).

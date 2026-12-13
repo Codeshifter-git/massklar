@@ -74,19 +74,33 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://massklar-rechner.de/#organization",
       "name": "maßklar",
       "url": "https://massklar-rechner.de/",
       "logo": "https://massklar-rechner.de/assets/logo-mark.svg",
+      "image": "https://massklar-rechner.de/assets/og-image.png",
       "email": "kontakt@massklar-rechner.de",
       "telephone": "+923117893059",
       "description": "Kostenlose Online-Rechner für Alltag, Schule und Arbeit - einfach erklärt, ohne Anmeldung.",
+      "slogan": "Kostenlose Online-Rechner. Einfach, schnell und ohne Anmeldung.",
+      "areaServed": "DE",
+      "knowsLanguage": ["de", "en"],
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Hastle"
+      },
       "sameAs": [
+        "https://de.pinterest.com/massklar/",
+        "https://www.instagram.com/massklarrechner/",
+        "https://www.facebook.com/massklar/",
         "https://github.com/Codeshifter-git"
       ],
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer service",
         "email": "kontakt@massklar-rechner.de",
+        "telephone": "+923117893059",
+        "url": "https://massklar-rechner.de/kontakt.html",
         "availableLanguage": ["de", "en"]
       }
     },
@@ -99,7 +113,9 @@
         "@type": "WebSite",
         "name": "maßklar",
         "url": "https://massklar-rechner.de/"
-      }
+      },
+      "publisher": { "@id": "https://massklar-rechner.de/#organization" },
+      "about": { "@id": "https://massklar-rechner.de/#organization" }
     },
     {
       "@type": "ItemList",
@@ -462,7 +478,7 @@
     </div>
     <script src="assets/nav-overflow.min.js?v=1" defer></script>
     <script src="assets/cookie-consent.min.js?v=3" defer></script>
-    <script src="assets/webmcp.min.js?v=2" defer></script>
+    <script src="assets/webmcp.min.js?v=3" defer></script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
     <script src="/assets/time.js" defer></script>
   </body>
