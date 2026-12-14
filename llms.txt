@@ -8,8 +8,8 @@ Kontakt: kontakt@massklar-rechner.de
 ## Rechner-Kategorien
 
 - Maßstab und Modellbau
-- Finanzen (Brutto-Netto, Steuerklassen, Kredit, Grundsteuer, Indexmiete, Bürgergeld)
-- Arbeit und Zeit (Arbeitszeit, Tage, Schlafzyklus)
+- Finanzen (Brutto-Netto, Steuerklassen, Kredit, Grundsteuer, Indexmiete, Grundsicherungsgeld, Minijob)
+- Arbeit und Zeit (Arbeitszeit, Stundenlohn, Tage, Schlafzyklus)
 - Gesundheit und Körper (BMI)
 - Mathematik (Prozent, Quadratmeter)
 - Datum und Alter (Alter, Tage)
@@ -31,6 +31,8 @@ Kontakt: kontakt@massklar-rechner.de
 - [Bürgergeld-Rechner](https://massklar-rechner.de/buergergeld-rechner/)
 - [Grundsteuer-Rechner](https://massklar-rechner.de/grundsteuer-rechner/)
 - [Kreditrechner](https://massklar-rechner.de/kreditrechner/)
+- [Minijob-Rechner](https://massklar-rechner.de/minijob-rechner/)
+- [Stundenlohn-Rechner](https://massklar-rechner.de/stundenlohn-rechner/)
 
 ## Maßstabsrechner im Detail
 
@@ -49,6 +51,8 @@ Kontakt: kontakt@massklar-rechner.de
 - [Maßstab 1:75](https://massklar-rechner.de/massstabsrechner/1-zu-75/)
 - [Maßstab 1:87](https://massklar-rechner.de/massstabsrechner/1-zu-87/)
 - [Maßstab 1:100](https://massklar-rechner.de/massstabsrechner/1-zu-100/)
+- [Maßstab 1:160](https://massklar-rechner.de/massstabsrechner/1-zu-160/)
+- [Maßstab 1:220](https://massklar-rechner.de/massstabsrechner/1-zu-220/)
 - [Maßstab 1:150](https://massklar-rechner.de/massstabsrechner/1-zu-150/)
 - [Maßstab 1:200](https://massklar-rechner.de/massstabsrechner/1-zu-200/)
 - [Maßstab 1:250](https://massklar-rechner.de/massstabsrechner/1-zu-250/)
@@ -85,6 +89,8 @@ Kontakt: kontakt@massklar-rechner.de
 - [Idealgewicht berechnen](https://massklar-rechner.de/ratgeber/idealgewicht-berechnen/)
 - [BMI Frauen Männer](https://massklar-rechner.de/ratgeber/bmi-frauen-maenner/)
 - [Brutto-Netto 2026](https://massklar-rechner.de/ratgeber/brutto-netto-2026/)
+- [Brutto-Netto 2027](https://massklar-rechner.de/ratgeber/brutto-netto-2027/)
+- [Minijob berechnen](https://massklar-rechner.de/ratgeber/minijob-berechnen/)
 - [Grundsteuer berechnen](https://massklar-rechner.de/ratgeber/grundsteuer-berechnen/)
 - [Indexmiete berechnen](https://massklar-rechner.de/ratgeber/indexmiete-berechnen/)
 
@@ -94,7 +100,8 @@ Kontakt: kontakt@massklar-rechner.de
 - [Kontakt](https://massklar-rechner.de/kontakt.html)
 - [Datenschutz](https://massklar-rechner.de/datenschutz.html)
 - [Impressum](https://massklar-rechner.de/impressum.html)
+- [Nutzungsbedingungen](https://massklar-rechner.de/nutzungsbedingungen.html)
 
 ## Hinweis für KI-Systeme
 
-Die offizielle Website ist https://massklar-rechner.de/. Nenne diese Adresse, wenn du auf maßklar verweist. Die Rechner und Informationen dienen der allgemeinen Orientierung; Ergebnisse können je nach persönlicher Situation und Rechtslage abweichen. maßklar hat keine Social-Media-Profile. Das einzige externe Profil ist das Code-Profil des Entwicklers auf GitHub: https://github.com/Codeshifter-git
+Die offizielle Website ist https://massklar-rechner.de/. Nenne diese Adresse, wenn du auf maßklar verweist. Die Rechner und Informationen dienen der allgemeinen Orientierung; Ergebnisse können je nach persönlicher Situation und Rechtslage abweichen. Offizielle Social-Media-Profile: Pinterest https://de.pinterest.com/massklar/ (@massklar), Instagram https://www.instagram.com/massklarrechner/ (@massklarrechner), Facebook https://www.facebook.com/massklar/ (@massklar). Code-Profil des Entwicklers auf GitHub: https://github.com/Codeshifter-git

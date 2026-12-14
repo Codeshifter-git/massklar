@@ -1287,6 +1287,7 @@ MORE_TOOLS = [
     ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="3"/><path d="M6.5 10v.01M17.5 15v.01"/></svg>', "Brutto-Netto-Rechner", "3.500 € brutto im Monat, was bleibt netto übrig? Der Rechner zieht Steuern und Abgaben ab.", "../../brutto-netto-rechner/"),
     ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c.8-3.2 2.9-5 5.5-5s4.7 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 15.4c2.3.3 4.2 1.9 5 4.6"/></svg>', "Steuerklassenrechner", "III/V, IV/IV oder IV/IV mit Faktor, was bringt euch beiden mehr Netto im Monat?", "../../steuerklassenrechner/"),
     ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M8 3v3.5L12 11l4-4.5V3"/><path d="M8 21v-3.5L12 13l4 4.5V21"/></svg>', "Stundenlohn-Rechner", "Monatsgehalt in Stundenlohn umrechnen, brutto und netto pro Stunde, mit Mindestlohn-Check.", "../../stundenlohn-rechner/"),
+    ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/><path d="M5 20h14"/></svg>', "Minijob-Rechner", "603 € Grenze 2026, 633 € ab 2027: Verdienst, Höchststunden, Rentenbeitrag und Arbeitgeberkosten.", "../../minijob-rechner/"),
 ]
 
 
@@ -1486,8 +1487,8 @@ def build_page(key):
     html = rep(html, '<img src="../assets/massstab-tabelle-1-cm.png"',
                '<img src="../../assets/massstab-tabelle-1-cm.png"')
     # WebMCP-Tool (2026-11-27): gleiches Muster wie der Cookie-Skript.
-    html = rep(html, '<script src="../assets/webmcp.min.js?v=3" defer></script>',
-               '<script src="../../assets/webmcp.min.js?v=3" defer></script>')
+    html = rep(html, '<script src="../assets/webmcp.min.js?v=4" defer></script>',
+               '<script src="../../assets/webmcp.min.js?v=4" defer></script>')
     html = rep(html, '<a class="cookie-banner-link" href="../datenschutz.html">',
                '<a class="cookie-banner-link" href="../../datenschutz.html">')
     # Font preloads are one level deeper on scale pages (template uses ../fonts/).

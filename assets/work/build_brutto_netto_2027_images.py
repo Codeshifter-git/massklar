@@ -34,6 +34,7 @@ PILL = {
     'Beschlossen': ('#dcead9', '#1e4d2b'),
     'Geplant': ('#fdf0d5', '#7a4d00'),
     'Offen': ('#e8e6de', '#4f5f56'),
+    'Bundestag ja': ('#fdf0d5', '#7a4d00'),
 }
 
 # (label lines, value, status) - same 16 rows as the HTML table in #tabelle
@@ -53,7 +54,7 @@ TABLE_A = [
     (['Spitzensteuersatz 42 % ab'], '69.879 \u20ac \u2192 70.601 \u20ac', 'Geplant'),
     (['Pflegebeitrag Kinderlose', '(dein Anteil)'], '2,4 % \u2192 2,7 %', 'Geplant'),
     (['Midijob-Faktor F'], '0,6619 \u2192 noch unbekannt', 'Offen'),
-    (['Regelsatz Grundsicherungsgeld', '(Alleinstehende)'], '563 \u20ac \u2192 noch nicht festgelegt', 'Offen'),
+    (['Regelsatz Grundsicherungsgeld', '(Alleinstehende)'], '563 \u20ac \u2192 563 \u20ac (Nullrunde)', 'Bundestag ja'),
 ]
 
 # (label lines, netto 2026, netto 2027, unterschied) - same 7 rows as #haushalte
@@ -83,7 +84,7 @@ ALT_A = ('Tabelle: Brutto-Netto 2027, beschlossen oder geplant. '
     'Spitzensteuersatz 42 Prozent ab: 69.879 Euro auf 70.601 Euro, geplant. '
     'Pflegebeitrag Kinderlose, dein Anteil: 2,4 Prozent auf 2,7 Prozent, geplant. '
     'Midijob-Faktor F: 0,6619 auf noch unbekannt, offen. '
-    'Regelsatz Grundsicherungsgeld, Alleinstehende: 563 Euro auf noch nicht festgelegt, offen.')
+    'Regelsatz Grundsicherungsgeld, Alleinstehende: 563 Euro auf 563 Euro, Nullrunde, Bundestag beschlossen, Bundesrat am 18. Dezember noch offen.')
 
 ALT_B = ('Tabelle: 7 Haushalte, Netto 2026 und 2027. '
     'Single, 3.500 Euro brutto, Steuerklasse I: 2.333,25 Euro auf 2.334,42 Euro, plus 1,17 Euro. '
@@ -140,7 +141,7 @@ def build_svg(fname, title, subtitle, desc, headers, rows, col_x, height_hint=No
         y += h
         parts.append('')
     footer_y = y + 44
-    parts.append('  <text class="footer" x="64" y="%d">ma\u00dfklar \u00b7 Stand 5. Dezember 2026</text>' % footer_y)
+    parts.append('  <text class="footer" x="64" y="%d">ma\u00dfklar \u00b7 Stand 14. Dezember 2026</text>' % footer_y)
     total_h = footer_y + 28
     out = '\n'.join(parts).replace('{H}', str(total_h)) + '\n'
     path = os.path.join(ASSETS, fname)

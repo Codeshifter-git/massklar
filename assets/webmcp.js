@@ -2,7 +2,7 @@
  *
  * Registers three read-only in-browser tools for AI agents that run
  * inside the browser (WebMCP / navigator.modelContext):
- *   list-calculators    - all 16 free calculators with URLs
+ *   list-calculators    - all 17 free calculators with URLs
  *   search-calculators  - find a calculator by keyword
  *   calculate-scale     - Maßstab conversion (plan <-> real length)
  *
@@ -38,7 +38,8 @@
     { name: 'Schlafzyklus-Rechner', url: 'https://massklar-rechner.de/schlafzyklus-rechner/', description: 'Finde deine Schlafenszeit in 90-Minuten-Schritten - 5 oder 6 Zyklen für 7,5 oder 9 Stunden Schlaf.' },
     { name: 'Quadratmeter-Rechner', url: 'https://massklar-rechner.de/quadratmeter-rechner/', description: 'Länge mal Breite für Zimmer und Grundstücke - mit Verschnitt und Kosten je m².' },
     { name: 'Steuerklassenrechner', url: 'https://massklar-rechner.de/steuerklassenrechner/', description: 'III/V, IV/IV oder IV/IV mit Faktor - vergleiche das Netto für euch beide, mit Faktor und Nachzahlung.' },
-    { name: 'Stundenlohnrechner', url: 'https://massklar-rechner.de/stundenlohn-rechner/', description: 'Monatsgehalt in Stundenlohn umrechnen - und umgekehrt. Brutto und netto pro Stunde, mit Mindestlohn-Check.' }
+    { name: 'Stundenlohnrechner', url: 'https://massklar-rechner.de/stundenlohn-rechner/', description: 'Monatsgehalt in Stundenlohn umrechnen - und umgekehrt. Brutto und netto pro Stunde, mit Mindestlohn-Check.' },
+    { name: 'Minijob-Rechner', url: 'https://massklar-rechner.de/minijob-rechner/', description: 'Minijob-Verdienst und Höchststunden für 2026 und 2027, mit Rentenbeitrag, Arbeitgeberkosten und Mindestlohn-Warnung.' }
   ];
 
   function textResult(text) {

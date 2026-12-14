@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1410" viewBox="0 0 1200 1410" role="img" aria-labelledby="table-title table-desc">
   <title id="table-title">Brutto-Netto 2027: beschlossen oder geplant</title>
-  <desc id="table-desc">Tabelle: Brutto-Netto 2027, beschlossen oder geplant. Mindestlohn je Stunde: 13,90 Euro auf 14,60 Euro, beschlossen. Minijob-Grenze im Monat: 603 Euro auf 633 Euro, beschlossen. Midijob, Übergangsbereich: 603,01 bis 2.000 Euro auf 633,01 bis 2.000 Euro, beschlossen. Beitragsbemessungsgrenze Kranken- und Pflegeversicherung: 5.812,50 Euro auf 6.375 Euro im Monat, beschlossen. Beitragsbemessungsgrenze Renten- und Arbeitslosenversicherung: 8.450 Euro auf 8.850 Euro im Monat, beschlossen. Versicherungspflichtgrenze, Wechsel in die PKV: 77.400 Euro auf 84.150 Euro im Jahr, beschlossen. Zusatzbeitrag Krankenkasse, Durchschnitt: 2,9 Prozent auf 2,9 Prozent, beschlossen. Rentenbeitragssatz: 18,6 Prozent auf 18,6 Prozent, beschlossen. Grundfreibetrag: 12.348 Euro auf 12.564 Euro, geplant. Arbeitnehmer-Pauschbetrag: 1.230 Euro auf 1.430 Euro, geplant. Kindergeld je Kind und Monat: 259 Euro auf 267 Euro, geplant. Kinderfreibetrag, beide Eltern: 9.756 Euro auf 10.056 Euro, geplant. Spitzensteuersatz 42 Prozent ab: 69.879 Euro auf 70.601 Euro, geplant. Pflegebeitrag Kinderlose, dein Anteil: 2,4 Prozent auf 2,7 Prozent, geplant. Midijob-Faktor F: 0,6619 auf noch unbekannt, offen. Regelsatz Grundsicherungsgeld, Alleinstehende: 563 Euro auf noch nicht festgelegt, offen.</desc>
+  <desc id="table-desc">Tabelle: Brutto-Netto 2027, beschlossen oder geplant. Mindestlohn je Stunde: 13,90 Euro auf 14,60 Euro, beschlossen. Minijob-Grenze im Monat: 603 Euro auf 633 Euro, beschlossen. Midijob, Übergangsbereich: 603,01 bis 2.000 Euro auf 633,01 bis 2.000 Euro, beschlossen. Beitragsbemessungsgrenze Kranken- und Pflegeversicherung: 5.812,50 Euro auf 6.375 Euro im Monat, beschlossen. Beitragsbemessungsgrenze Renten- und Arbeitslosenversicherung: 8.450 Euro auf 8.850 Euro im Monat, beschlossen. Versicherungspflichtgrenze, Wechsel in die PKV: 77.400 Euro auf 84.150 Euro im Jahr, beschlossen. Zusatzbeitrag Krankenkasse, Durchschnitt: 2,9 Prozent auf 2,9 Prozent, beschlossen. Rentenbeitragssatz: 18,6 Prozent auf 18,6 Prozent, beschlossen. Grundfreibetrag: 12.348 Euro auf 12.564 Euro, geplant. Arbeitnehmer-Pauschbetrag: 1.230 Euro auf 1.430 Euro, geplant. Kindergeld je Kind und Monat: 259 Euro auf 267 Euro, geplant. Kinderfreibetrag, beide Eltern: 9.756 Euro auf 10.056 Euro, geplant. Spitzensteuersatz 42 Prozent ab: 69.879 Euro auf 70.601 Euro, geplant. Pflegebeitrag Kinderlose, dein Anteil: 2,4 Prozent auf 2,7 Prozent, geplant. Midijob-Faktor F: 0,6619 auf noch unbekannt, offen. Regelsatz Grundsicherungsgeld, Alleinstehende: 563 Euro auf 563 Euro, Nullrunde, Bundestag beschlossen, Bundesrat am 18. Dezember noch offen.</desc>
   <defs><style>
       @font-face { font-family: 'Bitter'; src: url('../fonts/bitter-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
       @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -140,8 +140,8 @@
   <rect x="64" y="1250" width="1072" height="88" fill="#f5f4ed"/>
   <text class="label" x="88" y="1284">Regelsatz Grundsicherungsgeld</text>
   <text class="label" x="88" y="1310">(Alleinstehende)</text>
-  <text class="val" x="560" y="1296">563 € → noch nicht festgelegt</text>
-  <rect x="920" y="1276" width="180" height="36" rx="18" fill="#e8e6de"/>
-  <text class="pill" x="1010" y="1300" fill="#4f5f56" text-anchor="middle">Offen</text>
+  <text class="val" x="560" y="1296">563 € → 563 € (Nullrunde)</text>
+  <rect x="920" y="1276" width="180" height="36" rx="18" fill="#fdf0d5"/>
+  <text class="pill" x="1010" y="1300" fill="#7a4d00" text-anchor="middle">Bundestag ja</text>
 
-  <text class="footer" x="64" y="1382">maßklar · Stand 5. Dezember 2026</text>
+  <text class="footer" x="64" y="1382">maßklar · Stand 14. Dezember 2026</text>
