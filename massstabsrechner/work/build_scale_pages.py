@@ -1662,9 +1662,18 @@ def build_page(key):
             links.append(f'<a class="scale-chip" href="../{slug_of(s)}/">{text}</a>')
     # Related text-links (no cards): the guides for every scale, plus the
     # Modellbau tool + guide for the model scales (12, 16, 24, 35, 72, 87).
+    # Blog guides (Grundriss/Luftlinie/Übungen) included so they are not
+    # starved at 1 inbound link; anchors rotate by scale to stay natural.
+    _rot = SCALES.index(key) % 3
+    _grundriss = ('Grundriss-Maßstab lesen', 'Maßstab im Grundriss', 'Zimmer am Grundriss messen')[_rot]
+    _luftlinie = ('Luftlinie auf der Karte', 'Kartenmaßstab und Luftlinie', 'Entfernung auf der Karte messen')[_rot]
+    _uebungen = ('Maßstab-Übungen mit Lösungen', 'Übungsaufgaben zum Maßstab', 'Maßstab üben wie in der Schule')[_rot]
     related = ('Weiterlesen: <a href="../../ratgeber/was-ist-ein-massstab/">Was ist ein Maßstab?</a> · '
-               '<a href="../../ratgeber/massstab-berechnen/">Maßstab berechnen</a> · '
-               '<a href="../../ratgeber/massstab-technische-zeichnung/">Maßstab in der technischen Zeichnung</a>')
+               '<a href="../../ratgeber/massstab-berechnen/">Maßstabsformel und Beispiele</a> · '
+               '<a href="../../ratgeber/massstab-technische-zeichnung/">Maßstab in der technischen Zeichnung</a> · '
+               f'<a href="../../ratgeber/grundriss-massstab-berechnen/">{_grundriss}</a> · '
+               f'<a href="../../ratgeber/kartenmassstab-luftlinie-berechnen/">{_luftlinie}</a> · '
+               f'<a href="../../ratgeber/massstab-uebungen-mit-loesungen/">{_uebungen}</a>')
     if key in ((1, 12), (1, 16), (1, 24), (1, 35), (1, 72), (1, 87), (1, 160), (1, 220)):
         related += (' · <a href="../modellbau/">Modellbau-Maßstab</a> · '
                     '<a href="../../ratgeber/modellgroesse-berechnen/">Modellgröße berechnen</a>')
@@ -1877,7 +1886,7 @@ def build_page(key):
 
     # --- Fix 2: practice tasks in this scale's own world ---
     practice_intro, practice_list = practice_tasks(key, factor, label, on)
-    html = rep(html, '<p class="table-intro">Vier Aufgaben zum Üben. Tipp auf die Aufgabe, dann siehst du die Lösung.</p>',
+    html = rep(html, '<p class="table-intro">Vier Aufgaben zum Üben. Tipp auf die Aufgabe, dann siehst du die Lösung. Mehr Stoff gibt es bei den <a href="../ratgeber/massstab-uebungen-mit-loesungen/">Maßstab-Übungen mit Lösungen zum Ausdrucken</a>.</p>',
                f'<p class="table-intro">{practice_intro}</p>')
     practice_old = re.search(
         r'(<section class="practice-section" id="ueben">.*?<div class="faq-list">\n)(.*?)(\n        </div>\n      </section>)',
