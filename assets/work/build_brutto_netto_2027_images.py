@@ -143,6 +143,7 @@ def build_svg(fname, title, subtitle, desc, headers, rows, col_x, height_hint=No
     footer_y = y + 44
     parts.append('  <text class="footer" x="64" y="%d">ma\u00dfklar \u00b7 Stand 14. Dezember 2026</text>' % footer_y)
     total_h = footer_y + 28
+    parts.append('</svg>')
     out = '\n'.join(parts).replace('{H}', str(total_h)) + '\n'
     path = os.path.join(ASSETS, fname)
     with open(path, 'w', encoding='utf-8') as f:

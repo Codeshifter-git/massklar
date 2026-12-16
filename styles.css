@@ -47,6 +47,9 @@
   --orange: #e79a62;
   --orange-dark: #d9824a;
   --orange-light: #eda878; /* same accent, lighter - for text on dark green (passes contrast) */
+  --orange-light-hover: #f6c79e; /* hover partner for --orange-light on dark green */
+  --orange-text: #a45319; /* same orange hue, darkened for link text on light backgrounds: 4.97:1 on paper, 4.60:1 on the darkest tint (#eaece3) - WCAG AA. --orange itself is 2.07:1 on paper, decorative use only. */
+  --orange-text-hover: #8c4513; /* hover partner for --orange-text: 6.40:1 on paper */
   --mono: "DM Mono", monospace;
   --sans: "DM Sans", sans-serif;
   --display: "Bitter", serif;
@@ -61,10 +64,16 @@ main { animation: page-in .5s ease both; }
 @keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 a { color: inherit; text-decoration: none; }
 /* Email addresses in page content stand out: orange + underlined. */
-main a[href^="mailto:"] { color: var(--orange); text-decoration: underline; }
-/* In-text links: orange + underlined so they read as links (before: inherited colour, no underline, invisible). Deliberately low specificity so designed components keep their own link styles (tool cards, scale lists, category cards, aside links). */
-main p a, main li a, main td a { color: var(--orange); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-main p a:hover, main li a:hover, main td a:hover { color: var(--orange-dark); }
+main a[href^="mailto:"] { color: var(--orange-text); text-decoration: underline; }
+/* In-text links: orange + underlined so they read as links (before: inherited colour, no underline, invisible). Deliberately low specificity so designed components keep their own link styles (tool cards, scale lists, category cards, aside links). Colour is --orange-text, not --orange: the brand orange is 2.07:1 on paper and fails WCAG AA for text. */
+main p a, main li a, main td a { color: var(--orange-text); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+main p a:hover, main li a:hover, main td a:hover, main a[href^="mailto:"]:hover { color: var(--orange-text-hover); text-decoration-thickness: 2px; }
+main p a:focus-visible, main li a:focus-visible, main td a:focus-visible, main a[href^="mailto:"]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+/* Same links on the dark green sections: the darkened orange would be 2.13:1 there, so they flip to the light orange (5.81:1 on --green-dark, 5.09:1 on the #21483c cards). */
+.guide-section p a, .guide-section li a, .guide-section td a, .guide-section a[href^="mailto:"],
+.why-section p a, .why-section li a, .why-section td a, .why-section a[href^="mailto:"] { color: var(--orange-light); }
+.guide-section p a:hover, .guide-section li a:hover, .guide-section td a:hover, .guide-section a[href^="mailto:"]:hover,
+.why-section p a:hover, .why-section li a:hover, .why-section td a:hover, .why-section a[href^="mailto:"]:hover { color: var(--orange-light-hover); }
 button, input, select { font: inherit; }
 button, a, select { -webkit-tap-highlight-color: transparent; }
 

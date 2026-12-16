@@ -1482,10 +1482,10 @@ def build_page(key):
     # Maßstab-Figuren (Chart + Tabelle, 2026-11-30): ohne diese Reps zeigen
     # die Bilder auf massstabsrechner/assets/ - das gibt es nicht (404 auf
     # allen Skalen-Seiten, gefunden im QA 2026-11-30).
-    html = rep(html, '<img src="../assets/massstab-1-cm-auf-dem-plan.png"',
-               '<img src="../../assets/massstab-1-cm-auf-dem-plan.png"')
-    html = rep(html, '<img src="../assets/massstab-tabelle-1-cm.png"',
-               '<img src="../../assets/massstab-tabelle-1-cm.png"')
+    html = rep(html, '<img src="../assets/massstab-1-cm-auf-dem-plan.svg"',
+               '<img src="../../assets/massstab-1-cm-auf-dem-plan.svg"')
+    html = rep(html, '<img src="../assets/massstab-tabelle-1-cm.svg"',
+               '<img src="../../assets/massstab-tabelle-1-cm.svg"')
     # WebMCP-Tool (2026-11-27): gleiches Muster wie der Cookie-Skript.
     html = rep(html, '<script src="../assets/webmcp.min.js?v=4" defer></script>',
                '<script src="../../assets/webmcp.min.js?v=4" defer></script>')
