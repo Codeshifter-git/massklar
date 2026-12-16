@@ -1290,6 +1290,14 @@ MORE_TOOLS = [
     ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/><path d="M5 20h14"/></svg>', "Minijob-Rechner", "603 € Grenze 2026, 633 € ab 2027: Verdienst, Höchststunden, Rentenbeitrag und Arbeitgeberkosten.", "../../minijob-rechner/"),
 ]
 
+# Link-density trim (2026-12-16): scale pages carried 101-103 links.
+# More-tools grid keeps only the 6 most relevant cards (Minijob kept so its
+# inbound count from scale pages survives); full list lives on the homepage.
+_MORE_KEEP = {"../", "../modellbau/", "../../quadratmeter-rechner/",
+              "../../prozentrechner/", "../../tage-rechner/", "../../minijob-rechner/"}
+MORE_TOOLS = [e for e in MORE_TOOLS if e[3] in _MORE_KEEP]
+assert len(MORE_TOOLS) == 6, MORE_TOOLS
+
 
 def fmt_de(n):
     """Mimic Intl.NumberFormat('de-DE', {maximumSignificantDigits: 8})."""
@@ -1653,8 +1661,14 @@ def build_page(key):
                '      </section>\n\n' + wofuer + diagram + '      <section class="quick-examples" id="beispiele">')
 
     # --- "Alle Maßstäbe" section -> "Andere Maßstäbe" (same list, siblings) ---
+    # Link-density trim (2026-12-16): only the 12 nearest scales as chips
+    # (was all 34 siblings); the hub linked in the intro lists every scale.
+    _kf = key[1] / key[0]
+    _near = sorted((s for s in SCALES if s != key),
+                   key=lambda s: max((s[1] / s[0]) / _kf, _kf / (s[1] / s[0])))[:12]
+    _show = [s for s in SCALES if s == key or s in _near]
     links = []
-    for s in SCALES:
+    for s in _show:
         text = f"Maßstab {label_de_of(s)}"
         if s == key:
             links.append(f'<span class="scale-chip" aria-current="page">{text}</span>')
@@ -1678,7 +1692,7 @@ def build_page(key):
         related += (' · <a href="../modellbau/">Modellbau-Maßstab</a> · '
                     '<a href="../../ratgeber/modellgroesse-berechnen/">Modellgröße berechnen</a>')
     other = (f'      <section class="scale-links-section" id="massstaebe">\n'
-             f'        <div class="section-heading"><p class="eyebrow">Alle Maßstäbe</p><h2>Andere Maßstäbe.</h2></div>\n'
+             f'        <div class="section-heading"><p class="eyebrow">Nahe Maßstäbe</p><h2>Andere Maßstäbe.</h2></div>\n'
              f'        <p class="table-intro">Jeder Maßstab hat seine eigene Seite, mit Rechner, Längentabelle und einem Beispiel aus der Praxis. Zurück zum <a href="../">Maßstabsrechner</a>, oder schau dir die <a href="#anleitung">Formeln und Beispiele</a> an.</p>\n'
              f'        <div class="scale-carousel">\n'
              f'          <button class="scale-carousel-btn scale-carousel-prev" type="button" aria-label="Vorherige Maßstäbe">‹</button>\n'
