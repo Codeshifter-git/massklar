@@ -89,9 +89,11 @@ function clearFieldStates() {
   for (const id of ["drawing-field", "real-field", "scale-field"]) markField(id, "");
 }
 function fail(message, badKey) {
-  errorMessage.textContent = message;
-  errorMessage.hidden = false;
-  resultPanel.hidden = true;
+  if (errorMessage) {
+    errorMessage.textContent = message;
+    errorMessage.hidden = false;
+  }
+  if (resultPanel) resultPanel.hidden = true;
   clearFieldStates();
   if (badKey === "drawing") markField("drawing-field", "invalid");
   if (badKey === "real") markField("real-field", "invalid");
@@ -110,23 +112,23 @@ function readPositive(input, key) {
 function setTarget(next, { save = true } = {}) {
   target = next;
   const index = ["real", "drawing", "scale"].indexOf(next);
-  segmented.dataset.active = String(index);
+  if (segmented) segmented.dataset.active = String(index);
   segButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.target === next)));
   const disabledField = next === "real" ? "real-field" : next === "drawing" ? "drawing-field" : "scale-field";
   for (const id of ["drawing-field", "real-field", "scale-field"]) {
     const field = document.querySelector(`#${id}`);
     const disabled = id === disabledField;
-    field.querySelectorAll("input").forEach((input) => {
+    field?.querySelectorAll("input").forEach((input) => {
       input.disabled = disabled;
       input.required = !disabled;
     });
   }
-  calculateButton.textContent = ` ${next === "scale" ? "Maßstab" : next === "drawing" ? "Länge auf dem Plan" : "Echte Länge"} berechnen `;
+  if (calculateButton) calculateButton.textContent = ` ${next === "scale" ? "Maßstab" : next === "drawing" ? "Länge auf dem Plan" : "Echte Länge"} berechnen `;
   const arrow = document.createElement("span");
   arrow.setAttribute("aria-hidden", "true");
   arrow.innerHTML = '<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>';
-  calculateButton.append(arrow);
-  errorMessage.hidden = true;
+  calculateButton?.append(arrow);
+  if (errorMessage) errorMessage.hidden = true;
   if (save) saveState();
 }
 
@@ -148,6 +150,10 @@ function updateShareURL() {
       r: realInput.value, u: realUnit.value,
       m: scaleInput.value,
     });
+    // Keep ?lang= : this runs before lang.js init reads it, so dropping
+    // it here would silently cancel an English link (?lang=en&t=...).
+    const lang = new URLSearchParams(location.search).get("lang");
+    if (lang === "en" || lang === "de") params.set("lang", lang);
     history.replaceState(null, "", `${location.pathname}?${params}`);
   } catch { /* ignore */ }
 }
@@ -183,7 +189,7 @@ function loadState() {
 
 function calculate(event, silent = false) {
   if (event) event.preventDefault();
-  errorMessage.hidden = true;
+  if (errorMessage) errorMessage.hidden = true;
   try {
     const drawingMeters = target === "drawing" ? null : readPositive(drawingInput, "drawing");
     const realMeters = target === "real" ? null : readPositive(realInput, "real");
@@ -222,26 +228,26 @@ function calculate(event, silent = false) {
       scaleInput.value = String(Number((real / drawing).toPrecision(8)));
     }
 
-    resultValue.textContent = value;
-    resultContext.textContent = context;
-    resultFormula.textContent = formula;
+    if (resultValue) resultValue.textContent = value;
+    if (resultContext) resultContext.textContent = context;
+    if (resultFormula) resultFormula.textContent = formula;
     if (alsoMeters !== undefined) {
-      resultAlso.textContent = `Das sind auch: ${alsoInOtherUnits(alsoMeters, alsoUnit)}`;
-      resultAlso.hidden = false;
+      if (resultAlso) resultAlso.textContent = `Das sind auch: ${alsoInOtherUnits(alsoMeters, alsoUnit)}`;
+      if (resultAlso) resultAlso.hidden = false;
     } else {
-      resultAlso.hidden = true;
+      if (resultAlso) resultAlso.hidden = true;
     }
-    resultPanel.hidden = false;
-    copyButton.disabled = false;
+    if (resultPanel) resultPanel.hidden = false;
+    if (copyButton) copyButton.disabled = false;
     clearFieldStates();
     if (target !== "real") markField("real-field", "valid");
     if (target !== "drawing") markField("drawing-field", "valid");
     if (target !== "scale") markField("scale-field", "valid");
     // Subtle flash on change so a live update is visible, not silent.
     if (value !== lastValue) {
-      resultPanel.classList.remove("flash");
-      void resultPanel.offsetWidth;
-      resultPanel.classList.add("flash");
+      resultPanel?.classList.remove("flash");
+      void resultPanel?.offsetWidth;
+      resultPanel?.classList.add("flash");
       lastValue = value;
     }
     saveState();
@@ -251,7 +257,11 @@ function calculate(event, silent = false) {
     // Silent while typing: clearing a field mid-typing (e.g. "4" -> "12")
     // must not flash the error or hide the last good result. The error
     // only shows on submit (button / Enter).
-    if (silent) { errorMessage.hidden = true; copyButton.disabled = true; return; }
+    if (silent) {
+      if (errorMessage) errorMessage.hidden = true;
+      if (copyButton) copyButton.disabled = true;
+      return;
+    }
     fail(error.message, error.fieldKey);
   }
 }
@@ -269,19 +279,19 @@ function resetCalculator() {
 
 // Live auto-calc. The button stays
 // as an explicit confirmation for keyboard / screen-reader users.
-form.addEventListener("submit", (event) => {
+form?.addEventListener("submit", (event) => {
   // A double tap must not submit twice.
   const now = Date.now();
   if (now - lastSubmitAt < 250) { event.preventDefault(); return; }
   lastSubmitAt = now;
   calculate(event);
 });
-for (const el of [drawingInput, drawingUnit, realInput, realUnit, scaleInput]) {
+for (const el of [drawingInput, drawingUnit, realInput, realUnit, scaleInput].filter(Boolean)) {
   el.addEventListener("input", () => calculate(null, true));
   el.addEventListener("change", () => calculate(null, true));
 }
 // Keep the focused field visible above the mobile keyboard.
-for (const el of [drawingInput, realInput, scaleInput]) {
+for (const el of [drawingInput, realInput, scaleInput].filter(Boolean)) {
   el.addEventListener("focus", () => el.scrollIntoView({ block: "nearest", behavior: "smooth" }));
 }
 segButtons.forEach((button) => {
@@ -300,7 +310,7 @@ document.querySelectorAll(".example-card").forEach((card) => {
     realUnit.value = card.dataset.realUnit;
     realInput.value = "";
     calculate();
-    document.querySelector("#rechner").scrollIntoView({ behavior: "smooth" });
+    document.querySelector("#rechner")?.scrollIntoView({ behavior: "smooth" });
   });
 });
 // Table rows fill the calculator with that scale (1 cm, real unit per row).
@@ -313,7 +323,7 @@ document.querySelectorAll(".scale-row").forEach((row) => {
     realUnit.value = row.dataset.realUnit;
     realInput.value = "";
     calculate();
-    document.querySelector("#rechner").scrollIntoView({ behavior: "smooth" });
+    document.querySelector("#rechner")?.scrollIntoView({ behavior: "smooth" });
   });
 });
 // Preset chips above the form: one tap sets a common scale.
@@ -336,6 +346,7 @@ function formatRealLength(realCm) {
   return `${format(realCm)} cm`;
 }
 function renderLengthTable() {
+  if (!lengthTableScale) return;
   const scale = parseGermanNumber(scaleInput.value);
   if (!Number.isFinite(scale) || scale <= 0) return; // keep the last good table
   lengthTableScale.textContent = `1:${format(scale)}`;
@@ -353,7 +364,7 @@ function renderLengthTable() {
       drawingUnit.value = "cm";
       realInput.value = "";
       calculate();
-      document.querySelector("#rechner").scrollIntoView({ behavior: "smooth" });
+      document.querySelector("#rechner")?.scrollIntoView({ behavior: "smooth" });
     });
   });
 }
@@ -369,6 +380,7 @@ const compareValue = document.querySelector("#compare-result-value");
 const compareContext = document.querySelector("#compare-result-context");
 const compareFormula = document.querySelector("#compare-result-formula");
 function compareScales(silent = false) {
+  if (!compareLength || !compareError || !comparePanel) return;
   compareError.hidden = true;
   const length = parseGermanNumber(compareLength.value);
   const scaleA = parseGermanNumber(compareScaleA.value);
@@ -391,7 +403,7 @@ function compareScales(silent = false) {
   compareFormula.textContent = `${format(length)} ${unit} × (${format(scaleA)} ÷ ${format(scaleB)}) = ${resultText}`;
   comparePanel.hidden = false;
 }
-for (const el of [compareLength, compareUnit, compareScaleA, compareScaleB]) {
+for (const el of [compareLength, compareUnit, compareScaleA, compareScaleB].filter(Boolean)) {
   el.addEventListener("input", () => compareScales(true));
   el.addEventListener("change", () => compareScales(true));
 }
@@ -400,8 +412,8 @@ document.querySelector("#compare-form")?.addEventListener("submit", (event) => {
   compareScales();
 });
 compareScales();
-document.querySelector("#reset-button").addEventListener("click", resetCalculator);
-copyButton.addEventListener("click", async (event) => {
+document.querySelector("#reset-button")?.addEventListener("click", resetCalculator);
+copyButton?.addEventListener("click", async (event) => {
   try {
     await navigator.clipboard.writeText(`${resultValue.textContent} - ${resultContext.textContent}`);
     // Fill-then-confirm: button fills green, then restores.
@@ -412,8 +424,10 @@ copyButton.addEventListener("click", async (event) => {
       copyButton.innerHTML = 'Ergebnis kopieren <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9 H20 V20 H9 Z M5 15 H4 V4 H15 V5"/></svg>';
     }, 1600);
   } catch {
-    errorMessage.textContent = "Kopieren geht in diesem Browser leider nicht. Markiere das Ergebnis und kopiere es selbst.";
-    errorMessage.hidden = false;
+    if (errorMessage) {
+      errorMessage.textContent = "Kopieren geht in diesem Browser leider nicht. Markiere das Ergebnis und kopiere es selbst.";
+      errorMessage.hidden = false;
+    }
   }
 });
 // Flächen-Rechner: Plan-Fläche × Maßstabszahl² = echte Fläche.
@@ -433,6 +447,7 @@ function formatArea(m2, unit) {
   return `${format(m2 / areaInM2[unit])} ${areaLabels[unit]}`;
 }
 function calculateArea(silent = false) {
+  if (!areaPlan || !areaScale || !areaError || !areaPanel) return;
   areaError.hidden = true;
   const plan = parseGermanNumber(areaPlan.value);
   const scale = parseGermanNumber(areaScale.value);
@@ -460,11 +475,11 @@ function calculateArea(silent = false) {
   areaReal.value = String(Number((realM2 / areaInM2[areaRealUnit.value]).toPrecision(8)));
   areaPanel.hidden = false;
 }
-for (const el of [areaPlan, areaPlanUnit, areaScale, areaRealUnit]) {
+for (const el of [areaPlan, areaPlanUnit, areaScale, areaRealUnit].filter(Boolean)) {
   el.addEventListener("input", () => calculateArea(true));
   el.addEventListener("change", () => calculateArea(true));
 }
-document.querySelector("#area-form").addEventListener("submit", (event) => {
+document.querySelector("#area-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
   calculateArea();
 });
@@ -479,6 +494,7 @@ const rulerTicks = document.querySelector("#ruler-ticks");
 const rulerNote = document.querySelector("#ruler-note");
 const rulerReset = document.querySelector("#ruler-reset");
 function renderRuler(pxPer10cm) {
+  if (!rulerCalLine || !rulerNote || !rulerTicks) return;
   const pxPerCm = pxPer10cm / 10;
   rulerCalLine.style.width = `${pxPer10cm}px`;
   rulerNote.textContent = `Kalibriert: 1 cm sind ${format(pxPerCm)} Pixel auf deinem Bildschirm.`;
@@ -514,7 +530,7 @@ if (rulerSlider) loadRuler();
 
 // Link teilen: kopiert die Adresse mit den eingetippten Werten.
 const shareButton = document.querySelector("#share-button");
-shareButton.addEventListener("click", async () => {
+shareButton?.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(location.href);
     shareButton.classList.add("copied");
@@ -524,12 +540,15 @@ shareButton.addEventListener("click", async () => {
       shareButton.innerHTML = 'Link teilen <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>';
     }, 1600);
   } catch {
-    errorMessage.textContent = "Kopieren geht in diesem Browser leider nicht. Kopiere die Adresse oben aus der Adressleiste.";
-    errorMessage.hidden = false;
+    if (errorMessage) {
+      errorMessage.textContent = "Kopieren geht in diesem Browser leider nicht. Kopiere die Adresse oben aus der Adressleiste.";
+      errorMessage.hidden = false;
+    }
   }
 });
-document.querySelector("#print-button").addEventListener("click", () => window.print());
-document.querySelector("#current-year").textContent = new Date().getFullYear();
+document.querySelector("#print-button")?.addEventListener("click", () => window.print());
+const currentYear = document.querySelector("#current-year");
+if (currentYear) currentYear.textContent = new Date().getFullYear();
 if (!loadFromURL() && !loadState()) {
   setTarget("real", { save: false });
   // Fresh visitor: default the result unit to the scale, so 1:1 shows cm
