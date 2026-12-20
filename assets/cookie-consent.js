@@ -1,20 +1,25 @@
-/* Cookie-Einstellungen für maßklar (2026-11-27).
+/* Cookie-Einstellungen für maßklar (2026-11-27, Consent-Gating 2026-12-20).
  *
  * Was das hier tut: Es zeigt den Cookie-Banner, bis der Besucher
  * "Alle akzeptieren" oder "Ablehnen" tippt, und merkt sich die Auswahl
  * im localStorage (Schlüssel "massklar-cookie-consent").
  *
+ * Statistik gibt es, aber nur mit Zustimmung: Jede Seite enthält zwei
+ * inerte Platzhalter (<script type="text/plain" data-consent-tracker
+ * data-src="...">), die der Browser weder lädt noch ausführt -
+ * Cloudflare Web Analytics (beacon.min.js) und assets/time.js
+ * (anonyme Besuchsdauer). Erst wenn die Auswahl "accepted" ist
+ * (gespeichert oder gerade getippt), lädt loadTrackers() sie als
+ * echte Skripte nach. Bei "rejected" oder noch keiner Auswahl wird
+ * kein Tracker geladen. Werbung gibt es im Moment nicht.
+ * Ehrliche Grenze: Wer erst akzeptiert und dann über
+ * "Cookie-Einstellungen" zurücksetzt und ablehnt, stoppt das Laden
+ * ab dem nächsten Seitenaufruf - schon geladene Skripte lassen sich
+ * in derselben Seite nicht wieder entladen.
+ *
  * Der Banner gleitet von unten herein und wieder heraus (CSS-Übergang
  * in styles.css, Klasse "cookie-banner--visible"); wer "weniger
  * Bewegung" eingestellt hat, bekommt keine Animation.
- *
- * Ehrlich ist das so: Die Seite setzt im Moment KEINE Cookies für
- * Werbung oder Statistik und lädt KEINE Tracker. Was sie nutzt, ist
- * lokaler Speicher, damit die Rechner Eingaben merken - und diese
- * Auswahl hier. "Ablehnen" heißt: keine optionalen Cookies. Es gibt
- * im Moment keine optionalen Cookies, also ändert "Ablehnen" heute
- * nichts am Rechner - die Auswahl ist trotzdem gespeichert, damit
- * der Banner nicht bei jedem Besuch wieder auftaucht.
  *
  * Hook für später (Werbung):
  *   window.massklarConsent ist "accepted", "rejected" oder null
@@ -27,7 +32,6 @@
  *   CMP (Funding Choices) - das ersetzt diesen Banner, liest aber
  *   dieselbe Frage ("akzeptieren oder ablehnen"). Dann muss auch die
  *   Datenschutzerklärung für Google/Cookies neu geschrieben werden.
- *   Bis dahin wird hier KEIN Werbe- oder Analyse-Code geladen.
  */
 (function () {
   'use strict';
@@ -100,10 +104,31 @@
     setTimeout(finish, 400);
   }
 
+  var trackersLoaded = false;
+  function loadTrackers() {
+    // Nur bei "accepted" aufgerufen: aus den inerten Platzhaltern
+    // echte Skripte machen. data-src ist der relative Pfad von der
+    // Seite aus (assets/time.js, ../assets/time.js, ...), damit das
+    // auch unter einem Unterpfad (GitHub Pages) stimmt.
+    if (trackersLoaded) return;
+    trackersLoaded = true;
+    var nodes = document.querySelectorAll('script[data-consent-tracker][data-src]');
+    for (var i = 0; i < nodes.length; i++) {
+      var s = document.createElement('script');
+      var type = nodes[i].getAttribute('data-tracker-type');
+      if (type) s.type = type; else s.defer = true;
+      var cf = nodes[i].getAttribute('data-cf-beacon');
+      if (cf) s.setAttribute('data-cf-beacon', cf);
+      s.src = nodes[i].getAttribute('data-src');
+      document.body.appendChild(s);
+    }
+  }
+
   function choose(value) {
     memory = value;
     storeSet(value);
     announce(value);
+    if (value === 'accepted') loadTrackers();
     hide();
   }
 
@@ -142,5 +167,6 @@
     reject: function () { choose('rejected'); },
     reset: reset
   };
+  if (window.massklarConsent === 'accepted') loadTrackers();
   if (window.massklarConsent === null) show();
 })();

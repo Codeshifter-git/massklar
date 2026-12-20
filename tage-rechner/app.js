@@ -62,8 +62,11 @@ function parseDate(value) {
   if (!value) return null;
   const parts = value.split("-");
   if (parts.length !== 3) return null;
-  const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-  return Number.isNaN(d.getTime()) ? null : d;
+  const y = Number(parts[0]), mo = Number(parts[1]), da = Number(parts[2]);
+  const d = new Date(y, mo - 1, da);
+  // 31.02. darf nicht still zum 03.03. werden.
+  if (Number.isNaN(d.getTime()) || d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== da) return null;
+  return d;
 }
 
 function toISODate(d) {
@@ -92,8 +95,9 @@ function addDays(d, n) {
 }
 
 function addMonthsClamped(d, m) {
-  const y = d.getFullYear() + Math.floor((d.getMonth() + m) / 12);
-  const mo = (d.getMonth() + m) % 12;
+  const total = d.getFullYear() * 12 + d.getMonth() + m;
+  const y = Math.floor(total / 12);
+  const mo = total - y * 12;
   const last = new Date(y, mo + 1, 0).getDate();
   return new Date(y, mo, Math.min(d.getDate(), last));
 }
@@ -102,12 +106,17 @@ function addMonthsClamped(d, m) {
    Start + Jahre + Monate + Tage wieder genau das Enddatum ergibt.
    (31.01. → 01.03. ist 0 Jahre, 1 Monat, 1 Tag.) */
 function calendarDiff(a, b) {
-  let years = 0;
-  let cur = new Date(a.getFullYear(), a.getMonth(), a.getDate());
-  while (utcMs(addMonthsClamped(cur, 12)) <= utcMs(b)) { cur = addMonthsClamped(cur, 12); years += 1; }
-  let months = 0;
-  while (utcMs(addMonthsClamped(cur, 1)) <= utcMs(b)) { cur = addMonthsClamped(cur, 1); months += 1; }
-  return { years: years, months: months, days: daysBetween(cur, b) };
+  // Verankert am Startdatum, nicht Monat für Monat weitergeklemmt:
+  // 31.01. -> 31.03. ist genau 2 Monate (nicht 2 Monate + 3 Tage Drift
+  // über den 28.02.).
+  let totalMonths = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
+  if (utcMs(addMonthsClamped(a, totalMonths)) > utcMs(b)) totalMonths -= 1;
+  const anchor = addMonthsClamped(a, totalMonths);
+  return {
+    years: Math.floor(totalMonths / 12),
+    months: totalMonths % 12,
+    days: daysBetween(anchor, b)
+  };
 }
 
 function plural(n, one, many) {
@@ -133,7 +142,8 @@ function calText(c) {
 /* Feiertage aus dem Textfeld: eine Zeile = ein Datum (TT.MM.JJJJ oder JJJJ-MM-TT). */
 function parseHolidays(text) {
   const set = {};
-  let count = 0;
+  const invalid = [];
+  let duplicates = 0;
   text.split(/\n/).forEach(function (line) {
     const t = line.trim();
     if (!t) return;
@@ -142,12 +152,17 @@ function parseHolidays(text) {
     const iso = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
     if (de) d = new Date(Number(de[3]), Number(de[2]) - 1, Number(de[1]));
     else if (iso) d = new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
-    if (d && !Number.isNaN(d.getTime())) {
-      set[toISODate(d)] = true;
-      count += 1;
-    }
+    // Ungültige Daten (31.02.) melden statt still zu verschieben/ignorieren.
+    const valid = d && !Number.isNaN(d.getTime())
+      && d.getDate() === Number(de ? de[1] : iso[3])
+      && d.getMonth() === Number(de ? de[2] : iso[2]) - 1
+      && d.getFullYear() === Number(de ? de[3] : iso[1]);
+    if (!valid) { invalid.push(t); return; }
+    const key = toISODate(d);
+    if (set[key]) duplicates += 1;
+    set[key] = true;
   });
-  return { set: set, count: count };
+  return { set: set, count: Object.keys(set).length, invalid: invalid, duplicates: duplicates };
 }
 
 /* Arbeitstage (Mo–Fr) im Zeitraum - Feiertage aus dem Set abgezogen.
@@ -169,20 +184,22 @@ function countWorkdays(from, to, inclusive, holidaySet) {
 }
 
 function markError(input, message) {
-  if (input) input.closest(".field").classList.add("has-error");
+  if (input) { const f = input.closest(".field"); if (f) f.classList.add("has-error"); }
   errorEl.textContent = message;
   errorEl.hidden = false;
   resultPanel.hidden = true;
+  copyButton.disabled = true;
 }
 
 function clearError() {
-  [startInput, endInput, plusStartInput, plusDaysInput, targetInput].forEach(function (input) {
+  [startInput, endInput, plusStartInput, plusDaysInput, targetInput, holidaysInput].forEach(function (input) {
     const field = input.closest(".field");
     if (field) field.classList.remove("has-error");
   });
   errorEl.textContent = "";
   errorEl.hidden = true;
   resultPanel.hidden = false;
+  copyButton.disabled = false;
 }
 
 function showResult(value, context, also, extraLines, formula) {
@@ -202,11 +219,11 @@ function computeZwischen(options) {
   const start = parseDate(startInput.value);
   const end = parseDate(endInput.value);
   if (!start) {
-    if (announceError) markError(startInput, "Gib bitte ein Startdatum ein - tippe es ein oder nimm den Kalender.");
+    resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(startInput, "Gib bitte ein Startdatum ein - tippe es ein oder nimm den Kalender.");
     return;
   }
   if (!end) {
-    if (announceError) markError(endInput, "Gib bitte ein Enddatum ein - tippe es ein oder nimm den Kalender.");
+    resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(endInput, "Gib bitte ein Enddatum ein - tippe es ein oder nimm den Kalender.");
     return;
   }
   clearError();
@@ -218,6 +235,11 @@ function computeZwischen(options) {
   const inclusive = inclusiveInput.checked;
   const workdaysOn = workdaysInput.checked;
   const holidays = parseHolidays(holidaysInput.value);
+  if (workdaysOn && holidays.invalid.length > 0) {
+    resultPanel.hidden = true; copyButton.disabled = true;
+    resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(holidaysInput, "Diese Feiertage verstehe ich nicht: " + holidays.invalid.join(", ") + " - bitte als TT.MM.JJJJ, eine Zeile je Datum.");
+    return;
+  }
   const cal = calendarDiff(a, b);
   const hours = days * 24;
   const sign = reversed ? "−" : "";
@@ -291,17 +313,19 @@ function computePlus(options) {
   const announceError = options && options.announceError;
   const start = parseDate(plusStartInput.value);
   if (!start) {
-    if (announceError) markError(plusStartInput, "Gib bitte ein Startdatum ein - tippe es ein oder nimm den Kalender.");
+    resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(plusStartInput, "Gib bitte ein Startdatum ein - tippe es ein oder nimm den Kalender.");
     return;
   }
-  const raw = plusDaysInput.value.trim().replace(/\s/g, "").replace(",", ".");
-  const days = Number(raw);
+  // "1.000" Tage = tausend, nicht 1: Tausenderpunkte lesen, Minuszeichen auch.
+  let raw = plusDaysInput.value.trim().replace(/\s/g, "").replace(/\u2212/g, "-");
+  if (/^-?\d{1,3}(\.\d{3})+$/.test(raw)) raw = raw.replace(/\./g, "");
+  const days = Number(raw.replace(",", "."));
   if (raw === "" || Number.isNaN(days) || !Number.isInteger(days)) {
-    if (announceError) markError(plusDaysInput, "Gib bitte ganze Tage ein - z. B. 90 oder −14.");
+    resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(plusDaysInput, "Gib bitte ganze Tage ein - z. B. 90 oder −14.");
     return;
   }
   if (Math.abs(days) > 36500) {
-    if (announceError) markError(plusDaysInput, "Bis zu 100 Jahre sind möglich - bitte weniger Tage eingeben.");
+    resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(plusDaysInput, "Bis zu 100 Jahre sind möglich - bitte weniger Tage eingeben.");
     return;
   }
   clearError();
@@ -332,7 +356,7 @@ function computeBis(options) {
   const announceError = options && options.announceError;
   const target = parseDate(targetInput.value);
   if (!target) {
-    if (announceError) markError(targetInput, "Gib bitte ein Zieldatum ein - tippe es ein oder nimm den Kalender.");
+    resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(targetInput, "Gib bitte ein Zieldatum ein - tippe es ein oder nimm den Kalender.");
     return;
   }
   clearError();
@@ -454,9 +478,11 @@ function updateHolidayBox() {
   holidayBox.hidden = !workdaysInput.checked;
   if (workdaysInput.checked) {
     const parsed = parseHolidays(holidaysInput.value);
-    holidayCount.textContent = parsed.count > 0
-      ? parsed.count + " Feiertage eingetragen - sie werden bei den Arbeitstagen abgezogen."
-      : "Feiertage werden nur bei „Nur Arbeitstage“ abgezogen.";
+    holidayCount.textContent = parsed.invalid.length > 0
+      ? "Nicht verstanden: " + parsed.invalid.join(", ") + " - bitte als TT.MM.JJJJ, eine Zeile je Datum."
+      : parsed.count > 0
+        ? parsed.count + " Feiertage eingetragen" + (parsed.duplicates > 0 ? " (" + parsed.duplicates + " doppelt, nur einmal gezählt)" : "") + " - sie werden bei den Arbeitstagen abgezogen."
+        : "Feiertage werden nur bei „Nur Arbeitstage“ abgezogen.";
   }
 }
 

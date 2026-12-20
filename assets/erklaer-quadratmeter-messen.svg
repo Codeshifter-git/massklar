@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Zimmer messen in drei Schritten: Länge 4,5 Meter, Breite 3,2 Meter, Fläche 14,4 Quadratmeter">
+<title>Zimmer messen in drei Schritten: Länge 4,5 Meter, Breite 3,2 Meter, Fläche 14,4 Quadratmeter</title>
+<rect width="800" height="520" fill="#fffefa"/>
+<style>text{font-family:'DM Sans',Arial,sans-serif;fill:#1d2925} .h{font-family:Bitter,Georgia,serif;font-weight:700} .hand{font-family:'Comic Sans MS',cursive;fill:#a45319} .mut{fill:#5a6a62} .light{fill:#fffefa} .lime{fill:#d7ed7b}</style>
+
+<text x="48" y="64" font-size="30" class="h">So misst du ein Zimmer richtig</text>
+<text x="320" y="112" font-size="24" text-anchor="middle">1. Länge messen: 4,5 m</text>
+<rect x="96" y="136" width="448" height="240" fill="#fffefa" stroke="#245c48" stroke-width="5"/>
+<rect x="96" y="136" width="448" height="28" fill="#d7ed7b"/>
+<rect x="96" y="136" width="28" height="240" fill="#e79a62"/>
+<text x="576" y="240" font-size="24">2. Breite:</text>
+<text x="576" y="284" font-size="24">3,2 m</text>
+<text x="336" y="248" font-size="36" class="h" text-anchor="middle">4,5 × 3,2</text>
+<text x="336" y="304" font-size="36" class="h" text-anchor="middle">= 14,4 m²</text>
+<text x="48" y="440" font-size="23">3. Immer in Metern rechnen, nicht in Zentimetern.</text>
+<text x="752" y="492" font-size="24" class="hand" text-anchor="end" transform="rotate(-2 752 492)">Meter, nicht cm!</text></svg>

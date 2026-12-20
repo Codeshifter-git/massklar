@@ -23,6 +23,15 @@ const resultPanel = document.querySelector("#result-panel");
 const calculateButton = document.querySelector(".calculate-button");
 const copyButton = document.querySelector("#copy-button");
 const formatNumber = new Intl.NumberFormat("de-DE", { maximumSignificantDigits: 8 });
+// Deutsche Zahl: "25.000" = 25000 (Tausenderpunkt), "2,5" = 2.5.
+function parseGermanNumber(text) {
+  const raw = String(text == null ? "" : text).trim().replace(/\s/g, "").replace(/\u2212/g, "-");
+  if (raw === "") return NaN;
+  if (raw.indexOf(",") !== -1) return Number(raw.replace(/\./g, "").replace(",", "."));
+  if (/^-?\d{1,3}(\.\d{3})+$/.test(raw)) return Number(raw.replace(/\./g, ""));
+  return Number(raw);
+}
+
 
 let target = "drawing";
 let lastSubmitAt = 0;
@@ -42,7 +51,15 @@ const formatModelNumber = {
   km: new Intl.NumberFormat("de-DE", { maximumFractionDigits: 3 }),
 };
 function formatModel(meters, preferredUnit) {
-  return `${formatModelNumber[preferredUnit].format(meters / unitInMeters[preferredUnit])} ${preferredUnit}`;
+  const v = meters / unitInMeters[preferredUnit];
+  // Kleine Werte nicht auf "0 cm" runden: unter 0,05 mit mehr Stellen.
+  if (v !== 0 && Math.abs(v) < 0.05) {
+    return `${new Intl.NumberFormat("de-DE", { maximumSignificantDigits: 3 }).format(v)} ${preferredUnit}`;
+  }
+  return `${formatModelNumber[preferredUnit].format(v)} ${preferredUnit}`;
+}
+function formatScaleLabel(denominator) {
+  return denominator >= 1 ? `1:${format(denominator)}` : `${format(1 / denominator)}:1`;
 }
 function formatScale(drawingMeters, realMeters) {
   const ratio = drawingMeters / realMeters;
@@ -85,7 +102,7 @@ function fail(message, badKey) {
   if (badKey === "scale") markField("scale-field", "invalid");
 }
 function readPositive(input, key) {
-  const value = Number(input.value);
+  const value = parseGermanNumber(input.value);
   if (!input.value.trim() || !Number.isFinite(value) || value <= 0) {
     const err = new Error(friendlyError(key));
     err.fieldKey = key;
@@ -96,8 +113,9 @@ function readPositive(input, key) {
 
 function markPreset(scaleDenominator) {
   presetButtons.forEach((b) => {
-    b.classList.toggle("is-active",
-      Number(b.dataset.scale) === scaleDenominator);
+    const on = Number(b.dataset.scale) === scaleDenominator;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-pressed", String(on));
   });
 }
 
@@ -164,7 +182,7 @@ function calculate(event, silent = false) {
       const real = drawing * scaleDenominator;
       if (!Number.isFinite(real)) throw new Error("Das Ergebnis ist zu groß. Schau dir deine Zahlen noch einmal an.");
       value = formatModel(real, realUnit.value);
-      context = `${format(drawingMeters)} ${drawingUnit.value} im Modell sind bei 1:${format(scaleDenominator)} in echt ${value} lang.`;
+      context = `${format(drawingMeters)} ${drawingUnit.value} im Modell sind bei ${formatScaleLabel(scaleDenominator)} in echt ${value} lang.`;
       formula = `${format(drawingMeters)} ${drawingUnit.value} × ${format(scaleDenominator)} = ${formatModel(real, drawingUnit.value)}`;
       alsoMeters = real; alsoUnit = realUnit.value;
       // Auf 8 signifikante Stellen runden: sonst zeigen die Felder
@@ -175,7 +193,7 @@ function calculate(event, silent = false) {
       const drawing = real / scaleDenominator;
       if (!Number.isFinite(drawing)) throw new Error("Das Ergebnis ist zu groß. Schau dir deine Zahlen noch einmal an.");
       value = formatModel(drawing, drawingUnit.value);
-      context = `${format(realMeters)} ${realUnit.value} in echt sind bei 1:${format(scaleDenominator)} im Modell ${value} lang.`;
+      context = `${format(realMeters)} ${realUnit.value} in echt sind bei ${formatScaleLabel(scaleDenominator)} im Modell ${value} lang.`;
       formula = `${format(realMeters)} ${realUnit.value} ÷ ${format(scaleDenominator)} = ${formatModel(drawing, drawingUnit.value)}`;
       alsoMeters = drawing; alsoUnit = drawingUnit.value;
       drawingInput.value = String(Number((drawing / unitInMeters[drawingUnit.value]).toPrecision(8)));
@@ -200,16 +218,17 @@ function calculate(event, silent = false) {
       resultAlso.hidden = true;
     }
     const shownScale = target === "scale"
-      ? Number(scaleInput.value) : scaleDenominator;
+      ? parseGermanNumber(scaleInput.value) : scaleDenominator;
     if (Number.isFinite(shownScale) && shownScale > 0) {
       resultScaleNote.textContent =
-        `Bei 1:${format(shownScale)}: Flächen ×${format(shownScale)}², Volumen und Gewicht ×${format(shownScale)}³.`;
+        `Bei ${formatScaleLabel(shownScale)}: Flächen ×${format(shownScale)}², Volumen und Gewicht ×${format(shownScale)}³.`;
       resultScaleNote.hidden = false;
       markPreset(shownScale);
     } else {
       resultScaleNote.hidden = true;
     }
     resultPanel.hidden = false;
+    copyButton.disabled = false;
     clearFieldStates();
     if (target !== "real") markField("real-field", "valid");
     if (target !== "drawing") markField("drawing-field", "valid");
@@ -226,7 +245,7 @@ function calculate(event, silent = false) {
     // Silent while typing: clearing a field mid-typing (e.g. "4" -> "12")
     // must not flash the error or hide the last good result. The error
     // only shows on submit (button / Enter).
-    if (silent) { errorMessage.hidden = true; return; }
+    if (silent) { errorMessage.hidden = true; copyButton.disabled = true; return; }
     fail(error.message, error.fieldKey);
   }
 }
@@ -268,6 +287,9 @@ segButtons.forEach((button) => {
 // Nenngröße presets: one tap sets the scale, the calculator does the rest.
 presetButtons.forEach((button) => {
   button.addEventListener("click", () => {
+    // Im Maßstab-Modus ist das Maßstab-Feld das Ergebnis: erst auf
+    // Modell-Länge schalten, sonst überschreibt die Rechnung das Preset.
+    if (target === "scale") setTarget("drawing", { save: false });
     scaleInput.value = button.dataset.scale;
     calculate();
     document.querySelector("#rechner").scrollIntoView({ behavior: "smooth" });
@@ -308,11 +330,11 @@ const shipFormula = document.querySelector("#ship-result-formula");
 const formatKn = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 });
 function shipCalc(silent = false) {
   shipError.hidden = true;
-  const speed = Number(shipSpeed.value);
-  const scale = Number(shipScale.value);
+  const speed = parseGermanNumber(shipSpeed.value);
+  const scale = parseGermanNumber(shipScale.value);
   if (!shipSpeed.value.trim() || !Number.isFinite(speed) || speed <= 0
     || !shipScale.value.trim() || !Number.isFinite(scale) || scale <= 0) {
-    if (silent) { shipError.hidden = true; return; }
+    if (silent) { shipError.hidden = true; shipPanel.hidden = true; return; }
     shipError.textContent = "Bitte überall eine Zahl größer als 0 eintippen.";
     shipError.hidden = false;
     shipPanel.hidden = true;
@@ -321,7 +343,7 @@ function shipCalc(silent = false) {
   const result = speed / Math.sqrt(scale);
   const resultText = `${formatKn.format(result)} kn`;
   shipValue.textContent = resultText;
-  shipContext.textContent = `${formatKn.format(speed)} Knoten in echt sind bei 1:${format(scale)} im Modell ${resultText}.`;
+  shipContext.textContent = `${formatKn.format(speed)} Knoten in echt sind bei ${formatScaleLabel(scale)} im Modell ${resultText}.`;
   shipFormula.textContent = `${formatKn.format(speed)} kn ÷ √${format(scale)} = ${resultText}`;
   shipPanel.hidden = false;
 }
@@ -347,14 +369,14 @@ const compareContext = document.querySelector("#compare-result-context");
 const compareFormula = document.querySelector("#compare-result-formula");
 function compareScales(silent = false) {
   compareError.hidden = true;
-  const length = Number(compareLength.value);
-  const scaleA = Number(compareScaleA.value);
-  const scaleB = Number(compareScaleB.value);
+  const length = parseGermanNumber(compareLength.value);
+  const scaleA = parseGermanNumber(compareScaleA.value);
+  const scaleB = parseGermanNumber(compareScaleB.value);
   if (!compareLength.value.trim() || !Number.isFinite(length) || length <= 0
     || !compareScaleA.value.trim() || !Number.isFinite(scaleA) || scaleA <= 0
     || !compareScaleB.value.trim() || !Number.isFinite(scaleB) || scaleB <= 0) {
     // Same as the main calculator: no error flash while typing.
-    if (silent) { compareError.hidden = true; return; }
+    if (silent) { compareError.hidden = true; comparePanel.hidden = true; return; }
     compareError.textContent = "Bitte überall eine Zahl größer als 0 eintippen.";
     compareError.hidden = false;
     comparePanel.hidden = true;
@@ -364,7 +386,7 @@ function compareScales(silent = false) {
   const unit = compareUnit.value;
   const resultText = formatModel(result * unitInMeters[unit], unit);
   compareValue.textContent = resultText;
-  compareContext.textContent = `${format(length)} ${unit} auf dem Plan mit 1:${format(scaleA)} sind im Maßstab 1:${format(scaleB)} ${resultText} lang.`;
+  compareContext.textContent = `${format(length)} ${unit} auf dem Plan mit ${formatScaleLabel(scaleA)} sind im Maßstab ${formatScaleLabel(scaleB)} ${resultText} lang.`;
   compareFormula.textContent = `${format(length)} ${unit} × (${format(scaleA)} ÷ ${format(scaleB)}) = ${resultText}`;
   comparePanel.hidden = false;
 }

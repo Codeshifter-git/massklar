@@ -35,8 +35,6 @@
         setTimeout(hide, 2500);
       })();
     </script>
-    <link rel="preload" href="../../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
       /* Loading skeleton - inline so it paints before the stylesheet arrives.
          Shown by the <head> script adding .is-loading to <html>; hidden by default. */
@@ -61,18 +59,41 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=38">
+    <link rel="stylesheet" href="../../styles.min.css?v=78">
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "BMI Frauen Männer: gleiche Zahl, anderer Körper",
-        "description": "Ist der BMI bei Frauen und Männern gleich? Die Formel ja, die Deutung nein. Mit Tabelle, Alter, Taillenumfang und Beispielen.",
-        "inLanguage": "de",
-        "author": { "@type": "Organization", "name": "maßklar", "url": "https://massklar-rechner.de/", "logo": "https://massklar-rechner.de/assets/logo-mark.svg" },
-        "datePublished": "2026-11-30",
-        "dateModified": "2026-11-30"
-      }
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "BMI Frauen Männer: gleiche Zahl, anderer Körper",
+  "description": "Ist der BMI bei Frauen und Männern gleich? Die Formel ja, die Deutung nein. Mit Tabelle, Alter, Taillenumfang und Beispielen.",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Person",
+    "name": "Hastle",
+    "alternateName": "Hastle",
+    "description": "BSCS-Student",
+    "url": "https://massklar-rechner.de/ueber-massklar.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://massklar-rechner.de/#organization",
+    "name": "maßklar",
+    "url": "https://massklar-rechner.de/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://massklar-rechner.de/assets/logo-mark.svg"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-12-20",
+  "image": [
+    "https://massklar-rechner.de/assets/guide-hero-bmi-frauen-maenner.webp"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://massklar-rechner.de/ratgeber/bmi-frauen-maenner/"
+  }
+}
     </script>
       <script type="application/ld+json">
 {
@@ -178,7 +199,8 @@
 }
     </script>
   </head>
-  <body>
+  <body class="guide-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
     <div class="page-skeleton" id="page-skeleton" aria-hidden="true">
       <div class="sk-inner">
         <div class="sk-brand"><span class="sk-mark">mk</span></div>
@@ -198,7 +220,7 @@
       </div>
     </div>
     <header class="site-header">
-      <a class="brand" href="../../" aria-label="Maßklar Startseite"><img class="brand-img" src="../../assets/logo-mark.svg" width="30" height="30" alt="">
+      <a class="brand" href="../../" aria-label="Maßklar Startseite"><img loading="lazy" decoding="async" class="brand-img" src="../../assets/logo-mark.svg" width="30" height="30" alt="">
         <span>Maßklar<span class="brand-period">.</span></span>
       </a>
       <nav class="top-nav" aria-label="Hauptnavigation">
@@ -207,17 +229,22 @@
         <a href="../../#ratgeber">Ratgeber</a>
         <a href="../../ueber-massklar.html">Was ist maßklar?</a>
       </nav>
-      <a class="header-cta" href="../../bmi-rechner/">Zum Rechner <span aria-hidden="true">↗</span></a>
+      <div class="lang-toggle" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="false">En</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="de" class="is-active" aria-pressed="true">De</button></div>
+      <a class="header-cta" href="../../bmi-rechner/">Zum Rechner <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
     </header>
 
-    <main>
+    <main id="inhalt" tabindex="-1">
       <section class="hero">
         <div class="hero-copy">
+          <nav class="guide-breadcrumb" aria-label="Brotkrumen"><a href="../../">Start</a><span aria-hidden="true">/</span><a href="../">Ratgeber</a></nav>
           <p class="eyebrow"><span class="eyebrow-dot"></span> Ratgeber · BMI</p>
           <h1>BMI Frauen Männer.<br><span>Gleiche Zahl, anderer Körper.</span></h1>
+
+          <p class="sources-line">Von Hastle · Veröffentlicht am 30. November 2026 · Aktualisiert am 20. Dezember 2026</p>
+          <figure class="guide-hero-figure"><img src="../../assets/guide-hero-bmi-frauen-maenner.webp" srcset="../../assets/guide-hero-bmi-frauen-maenner-800.webp 800w, ../../assets/guide-hero-bmi-frauen-maenner.webp 1200w" sizes="(max-width: 860px) 92vw, 800px" width="1200" height="675" alt="Waage auf Badezimmerfliesen, ein Maßband hängt über der Kante des Waschbeckens" loading="eager" fetchpriority="high"><figcaption>Die Waage wartet schon. Die Zahl allein sagt noch nichts über dich.</figcaption></figure>
           <p class="hero-description">Nein, die Formel ist für Frauen und Männer gleich und die WHO-Tabelle auch. Was anders ist: der Körper hinter der Zahl. Bei gleichem BMI haben Frauen im Schnitt mehr Körperfett und weniger Muskeln als Männer. Darum liest sich dieselbe Zahl bei einer Frau anders als bei einem Mann.</p>
-          <p class="sources-line">Veröffentlicht am 30. November 2026 · Aktualisiert am 30. November 2026</p>
-          <a class="text-link" href="#rechnen">Zur Formel <span aria-hidden="true">↓</span></a>
+
+          <a class="text-link" href="#rechnen">Zur Formel <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 V20 M6 14 L12 20 L18 14"/></svg></span></a>
         </div>
         <div class="hero-visual" aria-label="Illustration: ein Mann, 1,80 m und 80 kg, hat einen BMI von 24,7">
           <div class="map-card">
@@ -229,36 +256,11 @@
             </div>
             <div class="map-scale"><span>18,5</span><span class="scale-line"></span><span>24,9</span></div>
           </div>
-          <div class="floating-note"><span class="note-icon">↗</span><span><strong>80 kg</strong><small>bei 1,80 m</small></span><span class="note-equals">=</span><span><strong>24,7</strong><small>Normalgewicht</small></span></div>
+          <div class="floating-note"><span class="note-icon"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span><span><strong>80 kg</strong><small>bei 1,80 m</small></span><span class="note-equals">=</span><span><strong>24,7</strong><small>Normalgewicht</small></span></div>
           <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
           <span class="hero-index">Ratgeber 09 / 14</span>
-          <a class="overview-btn overview-btn-hero" href="#ueberblick">
-            <span>
-              <span class="overview-btn-title">Überblick</span>
-              <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-            </span>
-            <span class="overview-chevron" aria-hidden="true">↓</span>
-          </a>
         </div>
       </section>
-      <section class="overview-section" id="ueberblick" aria-label="Überblick">
-        <div class="overview-card">
-          <div class="overview-card-head">
-            <span class="overview-btn-title">Überblick</span>
-            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </div>
-          <div class="overview-card-body">
-                  <p>Nein, die Formel ist für Frauen und Männer gleich und die WHO-Tabelle auch. Was anders ist: der Körper hinter der Zahl. Bei gleichem BMI haben Frauen im Schnitt mehr Körperfett als Männer.</p>
-                  <ul>
-                    <li><strong>Formel:</strong> BMI = Gewicht in kg ÷ (Größe in m × Größe in m), für beide Geschlechter gleich.</li>
-                    <li><strong>Unterschied:</strong> Frauen haben bei gleichem BMI mehr Fett und weniger Muskeln, deshalb kann der gleiche Wert anders aussehen.</li>
-                    <li><strong>Merke:</strong> Der BMI ist ein Richtwert, nicht ein Urteil, der Bauchumfang sagt oft mehr über das Risiko aus.</li>
-                  </ul>
-          </div>
-        </div>
-        <script>(function(){var c=document.querySelector('.overview-card');if(!c){return;}if(!('IntersectionObserver' in window)){c.classList.add('shine');return;}var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){c.classList.add('shine');o.disconnect();}},{threshold:0.35});o.observe(c);})();</script>
-      </section>
-
 
       <section class="guide-section" id="rechnen">
         <div class="guide-intro">
@@ -454,13 +456,13 @@
       </section>
 
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2>Das Wichtigste in Kürze.</h2></div>
+<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2 id="fazit">Fazit</h2></div>
         <p class="table-intro">Der BMI ist Gewicht geteilt durch Größe mal Größe, und Formel wie WHO-Grenzen sind für Frauen und Männer gleich: Normalgewicht heißt 18,5 bis 24,9. Der Unterschied liegt im Körper dahinter, bei gleichem BMI haben Frauen im Schnitt mehr Körperfett und weniger Muskeln als Männer.</p>
 <p class="table-intro">Die Alters-Tabelle des National Research Council trennt ebenfalls nicht nach Geschlecht, und getrennte Tabellen anderer Seiten haben keine klare Quelle. Der Taillenumfang ist das Maß, das wirklich nach Geschlecht trennt: erhöhtes Risiko ab 80 cm bei Frauen und ab 94 cm bei Männern.</p>
       </section>
 
       <section class="faq-section">
-        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2>Fragst du dich<br>das auch?</h2></div>
+        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2 id="fragst-du-dich-das-auch">Fragst du dich<br>das auch?</h2></div>
         <div class="faq-list">
           <details><summary>Ist der BMI bei Frauen anders als bei Männern?</summary><p>Nein, die Formel ist für beide gleich, und auch die WHO-Grenzen sind gleich: Normalgewicht heißt 18,5 bis 24,9, für Frauen wie für Männer. Anders ist nur, was hinter der Zahl steckt: Bei gleichem BMI haben Frauen im Schnitt mehr Körperfett und weniger Muskeln als Männer.</p></details>
           <details><summary>Welcher BMI ist normal für eine Frau?</summary><p>Nach der WHO ist 18,5 bis 24,9 normal, für Frauen wie für Männer. Die DGE nennt für Frauen 19 bis 24 als Normalwert, das ist eine deutsche Variante, keine WHO-Regel. Ab 25 beginnt Übergewicht, ab 30 Adipositas.</p></details>
@@ -471,27 +473,32 @@
       </section>
 
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen</span><h2>Woher die Zahlen kommen.</h2></div>
-        <p class="sources-line">Quellen: <a href="https://publications.iarc.who.int/download/Handbook6-1.pdf" target="_blank" rel="noopener">WHO - BMI-Grenzen, für Frauen und Männer gleich</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4780070/table/table1-2048004016633371/" target="_blank" rel="noopener">BMI- und Taillenumfang-Grenzen (Tabelle)</a>, <a href="https://www.hirslanden.ch/de/corporate/fuer-alle-folgen-des-lebens/orthopaedie-sportmedizin/bmi-rechner.html" target="_blank" rel="noopener">Hirslanden - Alters-Tabelle des National Research Council</a>, <a href="https://de.wikipedia.org/wiki/Body-Mass-Index" target="_blank" rel="noopener">Wikipedia - DGE-Variante (Frauen 19–24, Männer 20–25)</a>, <a href="https://derfitness.guru/koerperfettanteil/" target="_blank" rel="noopener">Gallagher u.&nbsp;a. 2000 - Körperfett-Anteile</a>, <a href="https://getanomalie.com/de/ratgeber/bmi-frauen-ab-50" target="_blank" rel="noopener">Menopause - letzte Periode im Schnitt mit 51 Jahren</a>, <a href="https://contacal.com/de/blog/bmi-fuer-frauen" target="_blank" rel="noopener">Contacal - Schwangerschaft und Normalgewichts-Adipositas</a>.</p>
+        <div class="quick-title"><span class="eyebrow">Quellen</span><h2 id="quellen">Quellen</h2></div>
+        <p class="sources-line">Quellen: <a href="https://publications.iarc.who.int/download/Handbook6-1.pdf" target="_blank" rel="noopener">WHO - BMI-Grenzen, für Frauen und Männer gleich</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4780070/table/table1-2048004016633371/" target="_blank" rel="noopener">BMI- und Taillenumfang-Grenzen (Tabelle)</a>.</p>
         <p class="table-intro"><strong>Was hier anders ist:</strong> Zwei Dinge, die andere Seiten so nicht sagen: Erstens trennt die Alters-Tabelle des National Research Council nicht nach Geschlecht, getrennte Tabellen anderer Seiten haben keine klare Quelle. Zweitens stammen die Körperfett-Werte von Gallagher u.&nbsp;a. (2000), nicht von der WHO, auch wenn manche Seiten sie der WHO zuschreiben.</p>
       </section>
 
+      <section class="author-card guide-author" aria-label="Über den Autor"><div class="author-avatar" aria-hidden="true">H</div><div>
+<h3>Hastle</h3>
+<p>Ich baue maßklar allein. Kein großes Team. Keine versteckten Kosten. Jeden Rechner prüfe ich mit Beispielen, die ich von Hand nachrechne.</p>
+<p>Ein falscher Rechner ist schlimmer als gar keiner. Findest du einen Fehler, schreib mir an <a href="mailto:kontakt@massklar-rechner.de">kontakt@massklar-rechner.de</a>. Dann fixe ich ihn. <span class="author-sign">- Hastle</span></p>
+</div></section>
       <section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Weiterrechnen</span><h2>Das gibt es noch bei maßklar.</h2></div>
         <div class="tool-grid">
-          <a class="tool-card" href="../../bmi-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3"/><path d="M5 20c1.2-3.5 3.8-5 7-5s5.8 1.5 7 5"/></svg></span><span class="tool-text"><span class="tool-title">BMI-Rechner</span><span class="tool-desc">Gewicht und Größe eintippen, BMI sofort sehen, mit Tabelle, Alter und Taillenumfang.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../idealgewicht-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span><span class="tool-text"><span class="tool-title">Idealgewicht berechnen</span><span class="tool-desc">Was ist dein Idealgewicht und was steckt hinter der Zahl? Der Ratgeber dazu.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Anteile in Prozent ausrechnen, zum Beispiel, was dein Körperfettanteil in Kilo heißt.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../../bmi-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3"/><path d="M5 20c1.2-3.5 3.8-5 7-5s5.8 1.5 7 5"/></svg></span><span class="tool-text"><span class="tool-title">BMI-Rechner</span><span class="tool-desc">Gewicht und Größe eintippen, BMI sofort sehen, mit Tabelle, Alter und Taillenumfang.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../idealgewicht-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span><span class="tool-text"><span class="tool-title">Idealgewicht berechnen</span><span class="tool-desc">Was ist dein Idealgewicht und was steckt hinter der Zahl? Der Ratgeber dazu.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Anteile in Prozent ausrechnen, zum Beispiel, was dein Körperfettanteil in Kilo heißt.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
         </div>
-        <p class="more-tools-link"><a href="../../">Alle Rechner ansehen <span aria-hidden="true">→</span></a></p>
-        <p class="more-tools-link"><a href="../../ratgeber/">Alle Ratgeber ansehen <span aria-hidden="true">→</span></a></p>
+        <p class="more-tools-link"><a href="../../">Alle Rechner ansehen <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 H20 M14 6 L20 12 L14 18"/></svg></span></a></p>
+        <p class="more-tools-link"><a href="../../ratgeber/">Alle Ratgeber ansehen <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 H20 M14 6 L20 12 L14 18"/></svg></span></a></p>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="footer-main">
         <div class="footer-brand-col">
-          <a class="brand footer-brand" href="../../"><img class="brand-img" src="../../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
+          <a class="brand footer-brand" href="../../"><img loading="lazy" decoding="async" class="brand-img" src="../../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
           <p>BMI Frauen Männer. Einfach, schnell und ohne Mathe-Stress. Ein Produkt von Hastle.</p>
           <a class="footer-mail" href="mailto:kontakt@massklar-rechner.de">&#9993; kontakt@massklar-rechner.de</a>
         </div>
@@ -531,13 +538,13 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="current-year"></span> maßklar · Einfach rechnen. Klar verstehen.</span>
+        <span>© <span id="current-year"></span><span class="footer-hastle">Ein Hastle-Produkt</span> maßklar · Einfach rechnen. Klar verstehen.</span>
         
       </div>
       <p class="footer-note">Hinweis: Die Rechner und Informationen auf maßklar-rechner.de dienen nur der allgemeinen Orientierung. Die Ergebnisse können je nach persönlicher Situation und Rechtslage abweichen und ersetzen keine professionelle Steuer-, Rechts-, Finanz- oder medizinische Beratung.</p>
     </footer>
     <script>document.querySelector("#current-year").textContent = new Date().getFullYear();</script>
-    <button class="back-to-top" type="button" id="back-to-top" aria-label="Nach oben scrollen"><span aria-hidden="true">↑</span></button>
+    <button class="back-to-top" type="button" id="back-to-top" aria-label="Nach oben scrollen"><span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 V4 M6 10 L12 4 L18 10"/></svg></span></button>
     <script>
     // Back to top (2026-11-25): fixed button, appears after 500 px of scroll.
     (function () {
@@ -566,16 +573,89 @@
     })();
     </script>
     <div class="cookie-banner" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie-Hinweis" hidden>
-      <p class="cookie-banner-text">Wir nutzen Cookies nur, wenn sie nötig sind - zum Beispiel, damit die Rechner deine Eingaben merken und diese Auswahl hier gespeichert wird. Werbung gibt es im Moment nicht. Wir messen nur anonym, wie lange eine Seite offen ist, ohne Cookies und ohne persönliche Daten. <a class="cookie-banner-link" href="../../datenschutz.html">Mehr in der Datenschutzerklärung</a></p>
+      <p class="cookie-banner-text">Anonyme Statistik nur mit deiner Zustimmung. Ohne sie laden keine Tracker. <a class="cookie-banner-link" href="../../datenschutz.html">Datenschutz</a></p>
       <div class="cookie-banner-actions">
         <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Alle akzeptieren</button>
         <button type="button" class="cookie-btn cookie-btn-reject" data-cookie-reject>Ablehnen</button>
       </div>
     </div>
     <script src="../../assets/nav-overflow.min.js?v=1" defer></script>
-    <script src="../../assets/cookie-consent.min.js?v=3" defer></script>
+    <script src="../../assets/cookie-consent.min.js?v=4" defer></script>
     <script src="../../assets/webmcp.min.js?v=4" defer></script>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
-    <script src="/assets/time.js" defer></script>
+    <!-- Statistik erst nach Zustimmung: cookie-consent.js laedt diese beiden Skripte nur bei "accepted" -->
+    <script type="text/plain" data-consent-tracker data-tracker-type="module" data-src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script>
+    <script type="text/plain" data-consent-tracker data-src="../../assets/time.js"></script>
+<div class="lang-toggle lang-fab" role="group" aria-label="Sprache / Language"><span class="lang-fab-globe" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span><button type="button" data-lang="en" aria-pressed="false">En</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="de" class="is-active" aria-pressed="true">De</button></div>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: BMI Frauen Männer. Gleiche Zahl, anderer Körper.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">BMI Frauen Männer. Gleiche Zahl, anderer Körper.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Ratgeber</span>
+  <p class="overview-summary">Nein, die Formel ist für Frauen und Männer gleich und die WHO-Tabelle auch. Was anders ist: der Körper hinter der Zahl. Bei gleichem BMI haben Frauen im Schnitt mehr Körperfett und weniger Muskeln als Männer.</p>
+  <p class="overview-meta">Von Hastle · Veröffentlicht am 30. November 2026 · Aktualisiert am 20. Dezember 2026</p>
+  <p class="overview-meta">Erklärung mit Beispielen, Fazit und Fragen.</p>
+  <ul class="overview-chips"><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#rechnen">So rechnest du den BMI.</a></li><li><a href="#beispiele">Eine Frau, ein Mann - und dieselbe Zahl.</a></li><li><a href="#tabelle">Eine Tabelle für beide.</a></li><li><a href="#koerperfett">Gleiche Zahl, anderer Körper.</a></li><li><a href="#alter">BMI nach Alter: die Tabelle für beide.</a></li><li><a href="#wechseljahre">BMI ab 50 und in den Wechseljahren: was sich ändert.</a></li><li><a href="#taille">Der Taillenumfang: 80/88 cm bei Frauen, 94/102 cm bei Männern.</a></li><li><a href="#alternativen">Was es noch gibt - kurz.</a></li><li><a href="#grenzen">Wann der BMI täuscht.</a></li><li><a href="#ueben">Rechne selbst - drei Aufgaben.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragst du dich das auch?</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../../bmi-rechner/">BMI-Rechner</a></li><li><a href="../idealgewicht-berechnen/">Idealgewicht berechnen</a></li><li><a href="../../prozentrechner/">Prozentrechner</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill: ease-in-out open/close animation
+   (2026-12-20), Esc, focus back to pill, in-page links close the
+   panel so the section is visible. The panel stays rendered with
+   visibility:hidden when closed so the CSS transition runs both
+   ways; [hidden] is dropped on first open and visibility plus
+   aria-expanded carry the state after that. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  var isOpen = false;
+  function setOpen(open) {
+    isOpen = open;
+    if (open) panel.hidden = false;
+    panel.classList.toggle('is-open', open);
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+    if (!open && panel.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+  }
+  pill.addEventListener('click', function () { setOpen(!isOpen); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (isOpen && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+    <script src="../../assets/lang.js?v=3" defer></script>
   </body>
 </html>

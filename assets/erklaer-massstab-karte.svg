@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Karte mit Strecke A bis B, 4 Zentimeter bei Maßstab 1 zu 25000 sind 1 Kilometer in echt">
+<title>Karte mit Strecke A bis B, 4 Zentimeter bei Maßstab 1 zu 25000 sind 1 Kilometer in echt</title>
+<rect width="800" height="520" fill="#fffefa"/>
+<style>text{font-family:'DM Sans',Arial,sans-serif;fill:#1d2925} .h{font-family:Bitter,Georgia,serif;font-weight:700} .hand{font-family:'Comic Sans MS',cursive;fill:#a45319} .mut{fill:#5a6a62} .light{fill:#fffefa} .lime{fill:#d7ed7b}</style>
+
+<text x="48" y="64" font-size="30" class="h">Auf der Karte klein. In echt groß.</text>
+<rect x="48" y="104" width="312" height="248" rx="14" fill="#eef3e4" stroke="#245c48" stroke-width="3"/>
+<path d="M96 304 C170 232 238 268 312 160" fill="none" stroke="#e79a62" stroke-width="7" stroke-dasharray="12 8"/>
+<circle cx="96" cy="304" r="12" fill="#245c48"/><circle cx="312" cy="160" r="12" fill="#b34035"/>
+<text x="96" y="340" font-size="20" text-anchor="middle">A</text>
+<text x="312" y="136" font-size="20" text-anchor="middle">B</text>
+<rect x="72" y="384" width="120" height="18" fill="#d7ed7b" stroke="#245c48" stroke-width="2"/>
+<rect x="192" y="384" width="120" height="18" fill="#245c48"/>
+<text x="72" y="428" font-size="19" text-anchor="middle">0</text>
+<text x="192" y="428" font-size="19" text-anchor="middle">1 km</text>
+<text x="312" y="428" font-size="19" text-anchor="middle">2 km</text>
+<text x="424" y="152" font-size="24">Du misst:</text>
+<text x="424" y="204" font-size="40" class="h">4 cm</text>
+<text x="424" y="268" font-size="24">Maßstab 1:25.000 heißt:</text>
+<text x="424" y="324" font-size="36" class="h">4 × 250 m = 1 km</text>
+<text x="752" y="484" font-size="24" class="hand" text-anchor="end" transform="rotate(-2 752 484)">erst messen, dann mal nehmen!</text></svg>

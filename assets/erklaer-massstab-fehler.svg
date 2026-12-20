@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Häufiger Fehler: Bei Flächen muss die Maßstabszahl mal sich selbst genommen werden, 100 mal 100">
+<title>Häufiger Fehler: Bei Flächen muss die Maßstabszahl mal sich selbst genommen werden, 100 mal 100</title>
+<rect width="800" height="520" fill="#fffefa"/>
+<style>text{font-family:'DM Sans',Arial,sans-serif;fill:#1d2925} .h{font-family:Bitter,Georgia,serif;font-weight:700} .hand{font-family:'Comic Sans MS',cursive;fill:#a45319} .mut{fill:#5a6a62} .light{fill:#fffefa} .lime{fill:#d7ed7b}</style>
+
+<text x="48" y="64" font-size="30" class="h">Der Fehler, den fast jeder macht</text>
+<rect x="72" y="128" width="144" height="144" fill="#eef3e4" stroke="#245c48" stroke-width="3"/>
+<text x="144" y="312" font-size="21" text-anchor="middle">Plan: 1 cm × 1 cm</text>
+<text x="288" y="216" font-size="40" text-anchor="middle">1:100</text>
+<rect x="400" y="104" width="288" height="288" fill="#f7e8d8" stroke="#b34035" stroke-width="3"/>
+<path d="M400 200 H688 M400 296 H688 M496 104 V392 M592 104 V392" stroke="#e79a62" stroke-width="2"/>
+<text x="544" y="432" font-size="24" text-anchor="middle">In echt: 1 m × 1 m = 1 m²</text>
+<text x="48" y="384" font-size="24" fill="#b34035">Nicht nur × 100!</text>
+<text x="48" y="428" font-size="24">Fläche: 100 × 100</text>
+<text x="752" y="492" font-size="24" class="hand" text-anchor="end" transform="rotate(-2 752 492)">Quadrat nicht vergessen</text></svg>

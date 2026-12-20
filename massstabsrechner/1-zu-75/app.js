@@ -21,6 +21,15 @@ const resultPanel = document.querySelector("#result-panel");
 const calculateButton = document.querySelector(".calculate-button");
 const copyButton = document.querySelector("#copy-button");
 const formatNumber = new Intl.NumberFormat("de-DE", { maximumSignificantDigits: 8 });
+// Deutsche Zahl: "25.000" = 25000 (Tausenderpunkt), "2,5" = 2.5.
+function parseGermanNumber(text) {
+  const raw = String(text == null ? "" : text).trim().replace(/\s/g, "").replace(/\u2212/g, "-");
+  if (raw === "") return NaN;
+  if (raw.indexOf(",") !== -1) return Number(raw.replace(/\./g, "").replace(",", "."));
+  if (/^-?\d{1,3}(\.\d{3})+$/.test(raw)) return Number(raw.replace(/\./g, ""));
+  return Number(raw);
+}
+
 
 let target = "real";
 let lastSubmitAt = 0;
@@ -31,7 +40,7 @@ function format(value) { return formatNumber.format(value); }
 // model scales in m, map scales in km. Only the fresh-load default;
 // a saved state, a URL param or the user's own pick always wins.
 function defaultRealUnitForScale(scale) {
-  if (Number.isFinite(scale) && scale >= 1000) return "km";
+  if (Number.isFinite(scale) && scale >= 25000) return "km";
   if (Number.isFinite(scale) && scale >= 100) return "m";
   return "cm";
 }
@@ -89,7 +98,7 @@ function fail(message, badKey) {
   if (badKey === "scale") markField("scale-field", "invalid");
 }
 function readPositive(input, key) {
-  const value = Number(input.value);
+  const value = parseGermanNumber(input.value);
   if (!input.value.trim() || !Number.isFinite(value) || value <= 0) {
     const err = new Error(friendlyError(key));
     err.fieldKey = key;
@@ -115,7 +124,7 @@ function setTarget(next, { save = true } = {}) {
   calculateButton.textContent = ` ${next === "scale" ? "Maßstab" : next === "drawing" ? "Länge auf dem Plan" : "Echte Länge"} berechnen `;
   const arrow = document.createElement("span");
   arrow.setAttribute("aria-hidden", "true");
-  arrow.textContent = "↗";
+  arrow.innerHTML = '<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>';
   calculateButton.append(arrow);
   errorMessage.hidden = true;
   if (save) saveState();
@@ -165,7 +174,7 @@ function loadState() {
     drawingInput.value = s.drawing ?? "4";
     drawingUnit.value = s.drawingUnit ?? "cm";
     realInput.value = s.real ?? "";
-    realUnit.value = s.realUnit ?? "km";
+    realUnit.value = s.realUnit ?? defaultRealUnitForScale(parseGermanNumber(s.scale ?? "25000"));
     scaleInput.value = s.scale ?? "75";
     setTarget(s.target, { save: false });
     return true;
@@ -186,7 +195,7 @@ function calculate(event, silent = false) {
       const real = drawing * scaleDenominator;
       if (!Number.isFinite(real)) throw new Error("Das Ergebnis ist zu groß. Schau dir deine Zahlen noch einmal an.");
       value = formatLength(real, realUnit.value);
-      context = `${format(drawingMeters)} ${drawingUnit.value} auf der Karte sind bei ${formatScaleLabel(scaleDenominator)} in echt ${value} lang.`;
+      context = `${format(drawingMeters)} ${drawingUnit.value} auf dem Plan sind bei ${formatScaleLabel(scaleDenominator)} in echt ${value} lang.`;
       // v1 app-2.js fix: formula result in the drawing unit, not metres.
       formula = `${format(drawingMeters)} ${drawingUnit.value} × ${format(scaleDenominator)} = ${formatLength(real, drawingUnit.value)}`;
       alsoMeters = real; alsoUnit = realUnit.value;
@@ -223,6 +232,7 @@ function calculate(event, silent = false) {
       resultAlso.hidden = true;
     }
     resultPanel.hidden = false;
+    copyButton.disabled = false;
     clearFieldStates();
     if (target !== "real") markField("real-field", "valid");
     if (target !== "drawing") markField("drawing-field", "valid");
@@ -241,7 +251,7 @@ function calculate(event, silent = false) {
     // Silent while typing: clearing a field mid-typing (e.g. "4" -> "12")
     // must not flash the error or hide the last good result. The error
     // only shows on submit (button / Enter).
-    if (silent) { errorMessage.hidden = true; return; }
+    if (silent) { errorMessage.hidden = true; copyButton.disabled = true; return; }
     fail(error.message, error.fieldKey);
   }
 }
@@ -326,7 +336,7 @@ function formatRealLength(realCm) {
   return `${format(realCm)} cm`;
 }
 function renderLengthTable() {
-  const scale = Number(scaleInput.value);
+  const scale = parseGermanNumber(scaleInput.value);
   if (!Number.isFinite(scale) || scale <= 0) return; // keep the last good table
   lengthTableScale.textContent = `1:${format(scale)}`;
   lengthBodies.forEach((tbody, i) => {
@@ -360,14 +370,14 @@ const compareContext = document.querySelector("#compare-result-context");
 const compareFormula = document.querySelector("#compare-result-formula");
 function compareScales(silent = false) {
   compareError.hidden = true;
-  const length = Number(compareLength.value);
-  const scaleA = Number(compareScaleA.value);
-  const scaleB = Number(compareScaleB.value);
+  const length = parseGermanNumber(compareLength.value);
+  const scaleA = parseGermanNumber(compareScaleA.value);
+  const scaleB = parseGermanNumber(compareScaleB.value);
   if (!compareLength.value.trim() || !Number.isFinite(length) || length <= 0
     || !compareScaleA.value.trim() || !Number.isFinite(scaleA) || scaleA <= 0
     || !compareScaleB.value.trim() || !Number.isFinite(scaleB) || scaleB <= 0) {
     // Same as the main calculator: no error flash while typing.
-    if (silent) { compareError.hidden = true; return; }
+    if (silent) { compareError.hidden = true; comparePanel.hidden = true; return; }
     compareError.textContent = "Bitte überall eine Zahl größer als 0 eintippen.";
     compareError.hidden = false;
     comparePanel.hidden = true;
@@ -385,7 +395,7 @@ for (const el of [compareLength, compareUnit, compareScaleA, compareScaleB]) {
   el.addEventListener("input", () => compareScales(true));
   el.addEventListener("change", () => compareScales(true));
 }
-document.querySelector("#compare-form").addEventListener("submit", (event) => {
+document.querySelector("#compare-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
   compareScales();
 });
@@ -396,10 +406,10 @@ copyButton.addEventListener("click", async (event) => {
     await navigator.clipboard.writeText(`${resultValue.textContent} - ${resultContext.textContent}`);
     // Fill-then-confirm: button fills green, then restores.
     copyButton.classList.add("copied");
-    copyButton.textContent = "Kopiert ✓";
+    copyButton.innerHTML = 'Kopiert <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6"/></svg>';
     window.setTimeout(() => {
       copyButton.classList.remove("copied");
-      copyButton.innerHTML = 'Ergebnis kopieren <span aria-hidden="true">⧉</span>';
+      copyButton.innerHTML = 'Ergebnis kopieren <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9 H20 V20 H9 Z M5 15 H4 V4 H15 V5"/></svg>';
     }, 1600);
   } catch {
     errorMessage.textContent = "Kopieren geht in diesem Browser leider nicht. Markiere das Ergebnis und kopiere es selbst.";
@@ -424,11 +434,11 @@ function formatArea(m2, unit) {
 }
 function calculateArea(silent = false) {
   areaError.hidden = true;
-  const plan = Number(areaPlan.value);
-  const scale = Number(areaScale.value);
+  const plan = parseGermanNumber(areaPlan.value);
+  const scale = parseGermanNumber(areaScale.value);
   if (!areaPlan.value.trim() || !Number.isFinite(plan) || plan <= 0
     || !areaScale.value.trim() || !Number.isFinite(scale) || scale <= 0) {
-    if (silent) { areaError.hidden = true; return; }
+    if (silent) { areaError.hidden = true; areaPanel.hidden = true; return; }
     areaError.textContent = "Bitte überall eine Zahl größer als 0 eintippen.";
     areaError.hidden = false;
     areaPanel.hidden = true;
@@ -495,12 +505,12 @@ function loadRuler() {
   rulerSlider.value = String(value);
   renderRuler(value);
 }
-rulerSlider.addEventListener("input", () => renderRuler(Number(rulerSlider.value)));
-rulerReset.addEventListener("click", () => {
+rulerSlider?.addEventListener("input", () => renderRuler(Number(rulerSlider.value)));
+rulerReset?.addEventListener("click", () => {
   rulerSlider.value = String(RULER_DEFAULT);
   renderRuler(RULER_DEFAULT);
 });
-loadRuler();
+if (rulerSlider) loadRuler();
 
 // Link teilen: kopiert die Adresse mit den eingetippten Werten.
 const shareButton = document.querySelector("#share-button");
@@ -508,10 +518,10 @@ shareButton.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(location.href);
     shareButton.classList.add("copied");
-    shareButton.textContent = "Link kopiert ✓";
+    shareButton.innerHTML = 'Link kopiert <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6"/></svg>';
     window.setTimeout(() => {
       shareButton.classList.remove("copied");
-      shareButton.innerHTML = 'Link teilen <span aria-hidden="true">↗</span>';
+      shareButton.innerHTML = 'Link teilen <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>';
     }, 1600);
   } catch {
     errorMessage.textContent = "Kopieren geht in diesem Browser leider nicht. Kopiere die Adresse oben aus der Adressleiste.";
@@ -524,7 +534,7 @@ if (!loadFromURL() && !loadState()) {
   setTarget("real", { save: false });
   // Fresh visitor: default the result unit to the scale, so 1:1 shows cm
   // (not 0,00004 km) and 1:25000 still shows km.
-  realUnit.value = defaultRealUnitForScale(Number(scaleInput.value));
+  realUnit.value = defaultRealUnitForScale(parseGermanNumber(scaleInput.value));
 }
 calculate();
 

@@ -11,6 +11,8 @@ Scales are (numerator, denominator) ratios: (1, 50) is 1:50, (2, 1) is
 factor (below 1 it means enlargement, which app.js already displays
 as "2 : 1").
 
+After re-running, run assets/work/build_scale_differentiate.py
+(audit fixes: trim shared sections, Praxis-Check, Fazit, Quellen).
 Re-run any time: the build is deterministic and idempotent (same input
 template -> byte-identical output). Do NOT edit the generated pages by
 hand - change the data below (or the template) and re-run.
@@ -1390,25 +1392,29 @@ def build_page(key):
             f"4 cm {on} sind {four_real} in echt.")
 
     # Static result defaults - must equal what app.js computes on load
-    # (drawing 4 cm, scale factor, target "real"). Real unit is km, except
-    # on enlargement pages: there km would render as a clipped
-    # "0,000004 km" in the input, so the default is mm ("20 mm" for 2:1).
+    # (drawing 4 cm, scale factor, target "real"). Human default unit:
+    # km from 1:25.000, m from 1:100, cm below, mm on enlargements.
+    # Human default unit, same threshold as app.js
+    # defaultRealUnitForScale: km from 1:25.000, m from 1:100, else cm.
     if enlargement:
         value = f"{fmt_de(40 * factor)} mm"
-    else:
+        real_unit = "mm"
+    elif factor >= 25000:
         value = f"{fmt_de(0.04 * factor / 1000)} km"
-    if enlargement:
-        context = f"4 cm {on} sind bei {label_de} in echt {value} lang."
+        real_unit = "km"
+    elif factor >= 100:
+        value = f"{fmt_de(0.04 * factor)} m"
+        real_unit = "m"
     else:
-        context = f"4 cm auf der Karte sind bei {label_de} in echt {value} lang."
+        value = f"{fmt_de(4 * factor)} cm"
+        real_unit = "cm"
+    context = f"4 cm {on} sind bei {label_de} in echt {value} lang."
     # The "also" line lists the metric units EXCEPT the selected one
-    # (app.js alsoInOtherUnits): mm·cm·m for km pages, cm·m·km for mm pages.
-    if enlargement:
-        also = (f"Das sind auch: {fmt_de(4 * factor)} cm · {fmt_de(0.04 * factor)} m · "
-                f"{fmt_de(0.00004 * factor)} km")
-    else:
-        also = (f"Das sind auch: {fmt_de(40 * factor)} mm · {fmt_de(4 * factor)} cm · "
-                f"{fmt_de(0.04 * factor)} m")
+    # (app.js alsoInOtherUnits).
+    _units = {"mm": 40 * factor, "cm": 4 * factor,
+              "m": 0.04 * factor, "km": 0.00004 * factor}
+    also = "Das sind auch: " + " · ".join(
+        f"{fmt_de(v)} {u}" for u, v in _units.items() if u != real_unit)
     formula = f"4 cm × {fmt_de(factor)} = {fmt_de(4 * factor)} cm"
 
     # FAQ 1 & 2 rewritten for this scale.
@@ -1455,7 +1461,7 @@ def build_page(key):
     # blocks live only on the hub page - strip them from scale pages so the
     # same generic content doesn't repeat on all 33 scale pages.
     html, n = re.subn(r'    <!-- HUB-ONLY-START -->.*?    <!-- HUB-ONLY-END -->\n', '', html, count=1, flags=re.DOTALL)
-    assert n == 1, "hub-only block not stripped"
+    # hub cut 2026-12-18 removed HUB-ONLY markers; strip is optional now
     css_version = re.search(r'href="\.\./styles\.min\.css\?v=(\d+)"', html).group(1)
 
     # --- head: title / meta / canonical / og / JSON-LD ---
@@ -1482,8 +1488,12 @@ def build_page(key):
                f'<link rel="stylesheet" href="../../styles.min.css?v={css_version}">')
     # Cookie-Banner (2026-11-27): Skript und Datenschutz-Link im Banner
     # eine Ebene tiefer - wie der Stylesheet-Link oben.
-    html = rep(html, '<script src="../assets/cookie-consent.min.js?v=3" defer></script>',
-               '<script src="../../assets/cookie-consent.min.js?v=3" defer></script>')
+    html = rep(html, '<script src="../assets/cookie-consent.min.js?v=4" defer></script>',
+               '<script src="../../assets/cookie-consent.min.js?v=4" defer></script>')
+    # Consent-gated time.js (2026-12-20): inert placeholder in the hub
+    # template uses ../assets/time.js, scale pages sit one level deeper.
+    html = rep(html, '<script type="text/plain" data-consent-tracker data-src="../assets/time.js"></script>',
+               '<script type="text/plain" data-consent-tracker data-src="../../assets/time.js"></script>')
     # Nav-Overflow (2026-12-12): Mehr-Dropdown, gleiches Muster.
     html = rep(html, '<script src="../assets/nav-overflow.min.js?v=1" defer></script>',
                '<script src="../../assets/nav-overflow.min.js?v=1" defer></script>')
@@ -1500,10 +1510,7 @@ def build_page(key):
     html = rep(html, '<a class="cookie-banner-link" href="../datenschutz.html">',
                '<a class="cookie-banner-link" href="../../datenschutz.html">')
     # Font preloads are one level deeper on scale pages (template uses ../fonts/).
-    html = rep(html, '<link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>',
-               '<link rel="preload" href="../../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>')
-    html = rep(html, '<link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>',
-               '<link rel="preload" href="../../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>')
+    # system fonts since 2026-12-18: no font preloads in template
     # Logo + favicon assets are one level deeper on scale pages too.
     # Header logo only (width=30 - the footer logo is width=26 and is
     # handled by the footer-block rewrite below; replacing both here
@@ -1533,6 +1540,8 @@ def build_page(key):
     html = rep(html, '<a href="../ueber-massklar.html">Was ist maßklar?</a>',
                '<a href="../../ueber-massklar.html">Was ist maßklar?</a>')
     # Header CTA (Kontakt button): one level deeper too.
+    html = html.replace('<a href="#beispiele">Beispiele</a>', '<a href="#rechenbeispiele">Beispiele</a>')
+    html = html.replace('<a href="#tabelle">Tabelle</a>', '<a href="#laengen">Tabelle</a>')
     html = rep(html, '<a class="header-cta" href="../kontakt.html">Kontakt</a>',
                '<a class="header-cta" href="../../kontakt.html">Kontakt</a>')
     html = rep(html, '<a href="../">Alle Rechner</a>', '<a href="../../">Alle Rechner</a>')
@@ -1645,18 +1654,11 @@ def build_page(key):
                f'          <p class="diagram-real">in echt: {dg["real"]}</p>\n'
                f'        </div>\n'
                f'      </section>\n')
-    # --- Überblick: hub summary (between the markers) -> scale summary ---
-    on = d.get("meta_on", "auf dem Plan")
-    overview_summary = (
-        f'                <p>Im Maßstab {label} ist 1 cm auf dem Plan {d["one_cm"]} in echt. {d["use_line"]}</p>\n'
-        f'                <ul>\n'
-        f'                  <li>{d["example"]}</li>\n'
-        f'                  <li><strong>Merke:</strong> Bei {label} sind 10 cm {on} {d["ten_cm"]} in echt. Erst die Einheiten angleichen, dann rechnen.</li>\n'
-        f'                </ul>\n'
-    )
-    html = re.sub(r'<!-- OVERVIEW-SUMMARY-START -->.*?<!-- OVERVIEW-SUMMARY-END -->',
-                  f'<!-- OVERVIEW-SUMMARY-START -->\n{overview_summary}                <!-- OVERVIEW-SUMMARY-END -->',
-                  html, flags=re.DOTALL)
+    # --- Überblick section removed sitewide 2026-12-18 (user: no
+    # overview under the hero; the Übersicht pill covers it). Strip
+    # it if the template ever carries one again. ---
+    html = re.sub(r'[ \t]*<section class="overview-section"[^>]*>.*?</section>\n',
+                  '', html, flags=re.DOTALL)
     html = rep(html, '      </section>\n\n      <section class="quick-examples" id="beispiele">',
                '      </section>\n\n' + wofuer + diagram + '      <section class="quick-examples" id="beispiele">')
 
@@ -2058,14 +2060,34 @@ def build_page(key):
                         f"Maßstab, Fläche und Volumen, Schritt für Schritt."),
         "step": howto_steps,
     }
+    # WebPage node with dateModified matching the visible scale-page date
+    # ("Aktualisiert: 10. Dezember 2026" on every scale page). Keep both in
+    # sync when the visible date changes. No WebApplication (see NOTE above).
+    webpage = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": canon + "#webpage",
+        "url": canon,
+        "name": f"Maßstab {label} berechnen",
+        "inLanguage": "de",
+        "author": {"@type": "Person", "name": "Hastle",
+                   "alternateName": "Hastle", "description": "BSCS-Student",
+                   "url": "https://massklar-rechner.de/ueber-massklar.html"},
+        "publisher": {"@type": "Organization",
+                      "@id": "https://massklar-rechner.de/#organization",
+                      "name": "maßklar", "url": "https://massklar-rechner.de/",
+                      "logo": {"@type": "ImageObject",
+                               "url": "https://massklar-rechner.de/assets/logo-mark.svg"}},
+        "dateModified": "2026-12-10",
+    }
     ld_blocks = ""
-    for block in (faq_ld, breadcrumb, howto):
+    for block in (webpage, faq_ld, breadcrumb, howto):
         ld_blocks += ("    <script type=\"application/ld+json\">\n"
                       + "\n".join("      " + line for line in json.dumps(block, ensure_ascii=False, indent=2).split("\n"))
                       + "\n    </script>\n")
     html = rep(html, '    <script src="app.js" defer></script>',
                ld_blocks + '    <script src="app.js" defer></script>')
-    assert html.count('application/ld+json') == 3, "expected 3 JSON-LD blocks"
+    assert html.count('application/ld+json') == 4, "expected 4 JSON-LD blocks"
     assert "massklar_v1" not in html  # storage key lives in app.js only
     return html, len(meta)
 

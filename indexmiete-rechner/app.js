@@ -77,8 +77,7 @@ function parseGerman(text) {
   } else if (hasComma) {
     raw = raw.replace(",", ".");
   } else if (hasDot) {
-    var parts = raw.split(".");
-    if (parts.length === 2 && parts[1].length === 3) raw = parts[0] + parts[1];
+    if (/^-?\d{1,3}(\.\d{3})+$/.test(raw)) raw = raw.replace(/\./g, "");
   }
   var n = Number(raw);
   return Number.isFinite(n) ? n : { error: true };
@@ -139,6 +138,7 @@ function markError(input, message) {
   errorEl.textContent = message;
   errorEl.hidden = false;
   resultPanel.hidden = true;
+  copyButton.disabled = true;
 }
 
 function clearError() {
@@ -148,6 +148,7 @@ function clearError() {
   errorEl.textContent = "";
   errorEl.hidden = true;
   resultPanel.hidden = false;
+  copyButton.disabled = false;
 }
 
 function showResult(value, context, also, extraLines, formula) {
@@ -162,12 +163,13 @@ function showResult(value, context, also, extraLines, formula) {
 
 function indexWert(selectEl, wertInput) {
   if (eigenBox.checked) {
+    // Eigene Werte: BEIDE Felder müssen gefüllt sein - sonst würde still
+    // ein eigener mit einem Tabellenwert gemischt.
     var raw = (wertInput.value || "").trim();
-    if (raw !== "") {
-      var n = parseGerman(raw);
-      if (!n || n.error || n <= 0) return { error: true, input: wertInput };
-      return { value: n, eigen: true };
-    }
+    if (raw === "") return { error: true, input: wertInput };
+    var n = parseGerman(raw);
+    if (!n || n.error || n <= 0) return { error: true, input: wertInput };
+    return { value: n, eigen: true };
   }
   return { value: VPI[selectEl.value], eigen: false };
 }
@@ -176,17 +178,20 @@ function compute(options) {
   var announceError = options && options.announceError;
   var miete = parseGerman(mieteInput.value);
   if (!miete || miete.error || miete <= 0) {
+    resultPanel.hidden = true; copyButton.disabled = true;
     if (announceError) markError(mieteInput, "Gib bitte die Nettokaltmiete als Zahl ein - z. B. 800 oder 1.200,50.");
     return;
   }
   var alt = indexWert(altSelect, altWertInput);
   if (alt.error) {
-    if (announceError) markError(alt.input, "Gib bitte einen Index über 0 ein - z. B. 122,6.");
+    resultPanel.hidden = true; copyButton.disabled = true;
+    if (announceError) markError(alt.input, "Eigene Indexwerte: Bitte BEIDE Felder ausfüllen, alter und neuer Index über 0 - z. B. 122,6.");
     return;
   }
   var neu = indexWert(neuSelect, neuWertInput);
   if (neu.error) {
-    if (announceError) markError(neu.input, "Gib bitte einen Index über 0 ein - z. B. 125,9.");
+    resultPanel.hidden = true; copyButton.disabled = true;
+    if (announceError) markError(neu.input, "Eigene Indexwerte: Bitte BEIDE Felder ausfüllen, alter und neuer Index über 0 - z. B. 125,9.");
     return;
   }
   var altIdx = alt.value;
@@ -208,9 +213,13 @@ function compute(options) {
     context = "Von " + fmtMoney.format(miete) + " € auf " + fmtMoney.format(neuMiete) +
       " €: Die Miete sinkt um " + fmtMoney.format(-deltaM) + " € im Monat - das sind " +
       fmtMoney.format(-deltaY) + " € im Jahr. Als Mieter kannst du die Senkung verlangen.";
-  } else {
+  } else if (punkte === 0) {
     context = "Die Miete bleibt gleich: Der Index ist unverändert - " +
       fmtMoney.format(miete) + " € bleiben " + fmtMoney.format(miete) + " €.";
+  } else {
+    context = "Die Miete bleibt auf den Cent gleich: Der Index ändert sich nur um " +
+      punkteStr + " Punkte (" + pctStr + ") - gerundet bleiben " +
+      fmtMoney.format(miete) + " € bei " + fmtMoney.format(neuMiete) + " €.";
   }
 
   var extra = [];
@@ -225,10 +234,14 @@ function compute(options) {
     var heute = new Date();
     heute.setHours(12, 0, 0, 0);
     if (zugang) {
-      if (zugang < sperrEnde) {
+      // Entscheidend ist nicht der Zugang, sondern ab wann die neue Miete
+      // gilt: Erklären darf man schon vor Sperrjahr-Ende, wirksam werden
+      // darf sie erst danach (§ 557b Abs. 2 BGB).
+      if (wirksamAb(zugang) < sperrEnde) {
         extra.push("Achtung: Die Erklärung kam am " + fmtDate.format(zugang) +
-          " an - aber die Miete muss bis zum " + fmtDate.format(sperrEnde) +
-          " unverändert bleiben. Schick die Erklärung erst danach neu.");
+          " an und würde ab " + fmtDate.format(wirksamAb(zugang)) +
+          " gelten - aber die Miete muss bis zum " + fmtDate.format(sperrEnde) +
+          " unverändert bleiben. So ist die Erhöhung zu früh wirksam.");
       } else {
         extra.push("Sperrjahr eingehalten: Die Miete gilt seit " + fmtDate.format(seit) +
           ", das Jahr war am " + fmtDate.format(sperrEnde) + " um.");

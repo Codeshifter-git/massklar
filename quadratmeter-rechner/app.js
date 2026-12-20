@@ -137,7 +137,17 @@ function parseGerman(text) {
 }
 
 function escAttr(s) {
-  return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function escHtml(s) {
+  return escAttr(s).replace(/'/g, "&#39;");
+}
+/* Kleine Flächen nicht auf 0 m² runden. */
+function fmtNum(v) {
+  if (v !== 0 && Math.abs(v) < 0.01) {
+    return new Intl.NumberFormat("de-DE", { maximumSignificantDigits: 3 }).format(v);
+  }
+  return fmtArea.format(v);
 }
 
 /* Fläche in m² - alle Maße kommen schon in Metern an (cm ÷ 100). */
@@ -154,7 +164,7 @@ function shapeArea(shape, v) {
 }
 
 function shapeFormula(shape, v, area) {
-  var a = fmtArea.format(area) + " m²";
+  var a = fmtNum(area) + " m²";
   if (shape === "rechteck") return fmtArea.format(v.laenge) + " m × " + fmtArea.format(v.breite) + " m = " + a;
   if (shape === "quadrat") return fmtArea.format(v.seite) + " m × " + fmtArea.format(v.seite) + " m = " + a;
   if (shape === "kreis") {
@@ -168,7 +178,7 @@ function shapeFormula(shape, v, area) {
 }
 
 function shapeContext(shape, v, area) {
-  var a = fmtArea.format(area) + " m²";
+  var a = fmtNum(area) + " m²";
   if (shape === "rechteck") return "Ein Zimmer mit " + fmtArea.format(v.laenge) + " m × " + fmtArea.format(v.breite) + " m hat " + a + ".";
   if (shape === "quadrat") return "Ein Quadrat mit " + fmtArea.format(v.seite) + " m Seitenlänge hat " + a + ".";
   if (shape === "kreis") {
@@ -245,6 +255,7 @@ function markError(input, message) {
   errorEl.textContent = message;
   errorEl.hidden = false;
   resultPanel.hidden = true;
+  copyButton.disabled = true;
 }
 
 function clearError() {
@@ -254,6 +265,7 @@ function clearError() {
   errorEl.textContent = "";
   errorEl.hidden = true;
   resultPanel.hidden = false;
+  copyButton.disabled = false;
 }
 
 function showResult(value, context, also, extraLines, formula) {
@@ -280,6 +292,7 @@ function compute(options) {
   var announceError = options && options.announceError;
   var main = readShape(currentShape, mainInput, mainUnit, mainArt);
   if (main.error) {
+    resultPanel.hidden = true; copyButton.disabled = true;
     if (announceError) markError(main.input, "Gib bitte die " + main.label + " als Zahl ein - z. B. 4,5.");
     return;
   }
@@ -294,6 +307,7 @@ function compute(options) {
   for (var i = 0; i < rowEls.length; i++) {
     var row = readRow(rowEls[i]);
     if (row.error) {
+      resultPanel.hidden = true; copyButton.disabled = true;
       if (announceError) markError(row.input, "Gib bitte die " + row.label + " als Zahl ein - z. B. 4,5.");
       return;
     }
@@ -303,6 +317,7 @@ function compute(options) {
   var total = 0;
   rooms.forEach(function (r) { total += r.area; });
   if (!Number.isFinite(total) || total <= 0 || total > 1e12) {
+    resultPanel.hidden = true; copyButton.disabled = true;
     if (announceError) markError(null, "Das Ergebnis ist zu groß. Prüfe deine Eingaben.");
     return;
   }
@@ -310,7 +325,7 @@ function compute(options) {
   var extra = [];
   if (rooms.length > 1) {
     extra.push(rooms.map(function (r) {
-      return r.name + ": " + fmtArea.format(r.area) + " m² (" + Math.round(r.area / total * 100) + " %)";
+      return escHtml(r.name) + ": " + fmtNum(r.area) + " m² (" + Math.round(r.area / total * 100) + " %)";
     }).join(" · "));
   }
   if (woflvBox.checked) {
@@ -323,7 +338,8 @@ function compute(options) {
     var verschnitt;
     if (verschnittSelect.value === "eigene") {
       var eigen = parseGerman(verschnittEigenInput.value);
-      if (!eigen || eigen.error || eigen < 0 || eigen > 100) {
+      if (eigen === null || eigen.error || eigen < 0 || eigen > 100) {
+        resultPanel.hidden = true; copyButton.disabled = true;
         if (announceError) markError(verschnittEigenInput, "Gib bitte den Verschnitt als Zahl ein - z. B. 12.");
         return;
       }
@@ -338,6 +354,7 @@ function compute(options) {
     if (preisRaw !== "") {
       var preis = parseGerman(preisRaw);
       if (!preis || preis.error || preis <= 0) {
+        resultPanel.hidden = true; copyButton.disabled = true;
         if (announceError) markError(preisInput, "Gib bitte den Preis je m² als Zahl ein - z. B. 39,90.");
         return;
       }
@@ -347,6 +364,7 @@ function compute(options) {
     if (paketRaw !== "") {
       var paket = parseGerman(paketRaw);
       if (!paket || paket.error || paket <= 0) {
+        resultPanel.hidden = true; copyButton.disabled = true;
         if (announceError) markError(paketInput, "Gib bitte den Paketinhalt als Zahl ein - z. B. 2.");
         return;
       }
@@ -361,13 +379,13 @@ function compute(options) {
     context = shapeContext(currentShape, main.values, rooms[0].area);
     formula = shapeFormula(currentShape, main.values, rooms[0].area);
   } else {
-    context = rooms.length + " Räume zusammen: " + fmtArea.format(total) + " m² Grundfläche.";
-    formula = rooms.map(function (r) { return fmtArea.format(r.area); }).join(" + ") + " = " + fmtArea.format(total) + " m²";
+    context = rooms.length + " Räume zusammen: " + fmtNum(total) + " m² Grundfläche.";
+    formula = rooms.map(function (r) { return fmtNum(r.area); }).join(" + ") + " = " + fmtNum(total) + " m²";
   }
 
   clearError();
   showResult(
-    fmtArea.format(total) + " m²",
+    fmtNum(total) + " m²",
     context,
     "Das sind auch: " + fmtCm2.format(total * 10000) + " cm² · " + fmtHa.format(total / 10000) + " ha",
     extra,

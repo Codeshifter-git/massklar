@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img">
+<rect width="800" height="520" fill="#f7f5ee"/>
+<text x="64" y="72" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#22301f">Idealgewicht ist ein Bereich</text>
+<rect x="64" y="150" width="560" height="52" rx="10" fill="#cfe0cb"/><text x="344" y="184" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="600" fill="#22301f"><tspan x="344" dy="0">Unterer Wert</tspan></text><rect x="64" y="246" width="400" height="52" rx="10" fill="#cfe0cb"/><text x="264" y="280" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="600" fill="#22301f"><tspan x="264" dy="0">Wohlfühlbereich</tspan></text><rect x="64" y="342" width="250" height="52" rx="10" fill="#2e6b34"/><text x="189" y="376" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="600" fill="#ffffff"><tspan x="189" dy="0">Oberer Wert</tspan></text>
+<text x="400" y="450" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#4a5a46"><tspan x="400" dy="0">Es gibt nicht die eine richtige Zahl. Ein Bereich ist</tspan><tspan x="400" dy="25">ehrlicher als ein Punkt.</tspan></text>
+</svg>

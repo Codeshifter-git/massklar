@@ -121,7 +121,9 @@ function tilgungsplan(betrag, jahreszins, monate, sonder) {
       extra = Math.min(sonder, rest);
       rest -= extra;
     }
-    rows.push({ monat: m, rate: zinsen + tilgung, zinsen: zinsen, tilgung: tilgung + extra, rest: rest });
+    // Rate = Zinsen + Tilgung inkl. Sondertilgung, sonst geht die
+    // Tabellen-Summe nicht auf die Gesamtkosten auf.
+    rows.push({ monat: m, rate: zinsen + tilgung + extra, zinsen: zinsen, tilgung: tilgung + extra, sonder: extra, rest: rest });
   }
   return { rate: rate, rows: rows, monate: m, gesamtZinsen: gesamtZinsen, gesamt: betrag + gesamtZinsen };
 }
@@ -139,6 +141,7 @@ function markError(input, message) {
   errorEl.textContent = message;
   errorEl.hidden = false;
   resultPanel.hidden = true;
+  copyButton.disabled = true;
 }
 
 function clearError() {
@@ -148,6 +151,7 @@ function clearError() {
   errorEl.textContent = "";
   errorEl.hidden = true;
   resultPanel.hidden = false;
+  copyButton.disabled = false;
 }
 
 function showResult(label, value, context, also, extraLines, formula) {
@@ -193,17 +197,17 @@ tilgungToggle.addEventListener("click", function () {
 
 function compute(options) {
   const zins = parseDeutsch(zinsInput.value);
-  if (zins === null || zins <= 0) {
-    if (options && options.announceError) markError(zinsInput, "Gib bitte den effektiven Jahreszins ein - z. B. 5,99. Er steht im Angebot der Bank.");
+  if (zins === null || zins < 0) {
+    resultPanel.hidden = true; copyButton.disabled = true; if (options && options.announceError) markError(zinsInput, "Gib bitte den effektiven Jahreszins ein - z. B. 5,99, oder 0 für einen zinslosen Kredit. Er steht im Angebot der Bank.");
     return;
   }
   if (zins > 30) {
-    if (options && options.announceError) markError(zinsInput, "Der Zins ist zu hoch für einen Ratenkredit - prüfe bitte deine Eingabe.");
+    resultPanel.hidden = true; copyButton.disabled = true; if (options && options.announceError) markError(zinsInput, "Der Zins ist zu hoch für einen Ratenkredit - prüfe bitte deine Eingabe.");
     return;
   }
   const laufzeitRaw = parseDeutsch(laufzeitInput.value);
-  if (laufzeitRaw === null || laufzeitRaw < 6 || laufzeitRaw > 120 || Math.floor(laufzeitRaw) !== laufzeitRaw) {
-    if (options && options.announceError) markError(laufzeitInput, "Gib bitte die Laufzeit in Monaten ein - zwischen 6 und 120 Monaten.");
+  if (laufzeitRaw === null || laufzeitRaw < 1 || laufzeitRaw > 120 || Math.floor(laufzeitRaw) !== laufzeitRaw) {
+    resultPanel.hidden = true; copyButton.disabled = true; if (options && options.announceError) markError(laufzeitInput, "Gib bitte die Laufzeit in Monaten ein - zwischen 1 und 120 Monaten.");
     return;
   }
   const laufzeit = laufzeitRaw;
@@ -213,27 +217,27 @@ function compute(options) {
   if (modus === "rate") {
     const betrag = parseDeutsch(betragInput.value);
     if (betrag === null || betrag <= 0) {
-      if (options && options.announceError) markError(betragInput, "Gib bitte deinen Kreditbetrag ein - z. B. 10.000.");
+      resultPanel.hidden = true; copyButton.disabled = true; if (options && options.announceError) markError(betragInput, "Gib bitte deinen Kreditbetrag ein - z. B. 10.000.");
       return;
     }
     if (betrag > 10000000) {
-      if (options && options.announceError) markError(betragInput, "Der Betrag ist zu groß - prüfe bitte deine Eingabe.");
+      resultPanel.hidden = true; copyButton.disabled = true; if (options && options.announceError) markError(betragInput, "Der Betrag ist zu groß - prüfe bitte deine Eingabe.");
       return;
     }
     const sonder = parseDeutsch(sonderInput.value);
     if (sonder === null || sonder < 0) {
-      if (options && options.announceError) markError(sonderInput, "Gib bitte die Sondertilgung im Jahr ein - oder 0 für keine.");
+      resultPanel.hidden = true; copyButton.disabled = true; if (options && options.announceError) markError(sonderInput, "Gib bitte die Sondertilgung im Jahr ein - oder 0 für keine.");
       return;
     }
     if (sonder > betrag) {
-      if (options && options.announceError) markError(sonderInput, "Die Sondertilgung ist größer als der Kreditbetrag - prüfe bitte deine Eingabe.");
+      resultPanel.hidden = true; copyButton.disabled = true; if (options && options.announceError) markError(sonderInput, "Die Sondertilgung ist größer als der Kreditbetrag - prüfe bitte deine Eingabe.");
       return;
     }
     clearError();
     const ohne = tilgungsplan(betrag, zins, laufzeit, 0);
     plan = tilgungsplan(betrag, zins, laufzeit, sonder);
     planBeschreibung = fmtInt.format(betrag) + " €, " + fmtPct2.format(zins) + " %, " + laufzeit + " Monate" +
-      (sonder > 0 ? ", " + euro(sonder, false) + " € Sondertilgung im Jahr" : "");
+      (sonder > 0 ? ", " + euro(sonder, false) + " Sondertilgung im Jahr" : "");
     const zinsAnteil = plan.gesamtZinsen / betrag * 100;
     const extra = [
       ["Monatsrate", euro(plan.rate, true)],
@@ -258,31 +262,37 @@ function compute(options) {
       also = "Mit Sondertilgung: " + plan.monate + " statt " + laufzeit + " Monate, " +
         euro(gespart, true) + " Zinsen gespart.";
     }
+    if (sonder > 0 && plan.monate >= laufzeit) {
+      also = "Die Sondertilgung verkürzt hier nichts: Sie wird erst am Ende von Monat 12 gezahlt" +
+        (laufzeit <= 12 ? ", der Kredit ist dann schon fertig." : " und spart in dieser Laufzeit keine Zeit.");
+    }
     showResult(
       "DEINE MONATSRATE (RICHTWERT)",
       euro(plan.rate, true),
       context,
       also,
       extra,
-      "Monatszins = (1 + " + fmtPct2.format(zins) + " %)^(1/12) − 1 = " +
-        fmt6.format(i * 100) + " % · Rate = " + fmtInt.format(betrag) + " € × " +
-        fmt6.format(i * 100) + " % × " + fmt6.format(f) + " ÷ " + fmt6.format(f - 1) +
-        " = " + euro(plan.rate, true)
+      zins === 0
+        ? "Rate = " + fmtInt.format(betrag) + " € ÷ " + laufzeit + " Monate = " + euro(plan.rate, true) + " (0 % Zinsen)"
+        : "Monatszins = (1 + " + fmtPct2.format(zins) + " %)^(1/12) − 1 = " +
+          fmt6.format(i * 100) + " % · Rate = " + fmtInt.format(betrag) + " € × " +
+          fmt6.format(i * 100) + " % × " + fmt6.format(f) + " ÷ " + fmt6.format(f - 1) +
+          " = " + euro(plan.rate, true)
     );
     renderTilgung();
   } else {
     const netto = parseDeutsch(nettoInput.value);
     if (netto === null || netto <= 0) {
-      if (options && options.announceError) markError(nettoInput, "Gib bitte dein Nettoeinkommen im Monat ein - z. B. 2.500.");
+      resultPanel.hidden = true; copyButton.disabled = true; if (options && options.announceError) markError(nettoInput, "Gib bitte dein Nettoeinkommen im Monat ein - z. B. 2.500.");
       return;
     }
     const ausgaben = parseDeutsch(ausgabenInput.value);
     if (ausgaben === null || ausgaben < 0) {
-      if (options && options.announceError) markError(ausgabenInput, "Gib bitte deine festen Ausgaben im Monat ein - oder 0.");
+      resultPanel.hidden = true; copyButton.disabled = true; if (options && options.announceError) markError(ausgabenInput, "Gib bitte deine festen Ausgaben im Monat ein - oder 0.");
       return;
     }
     if (ausgaben >= netto) {
-      if (options && options.announceError) markError(ausgabenInput, "Deine Ausgaben sind so hoch wie dein Netto oder höher - da bleibt nichts für eine Rate. Prüfe bitte deine Zahlen.");
+      resultPanel.hidden = true; copyButton.disabled = true; if (options && options.announceError) markError(ausgabenInput, "Deine Ausgaben sind so hoch wie dein Netto oder höher - da bleibt nichts für eine Rate. Prüfe bitte deine Zahlen.");
       return;
     }
     clearError();
@@ -305,8 +315,10 @@ function compute(options) {
         ["Max. Kreditbetrag", euro(max, true)],
         ["Zinsen dabei", euro(plan.gesamtZinsen, true)]
       ],
-      "Max. Betrag = " + euro(frei, false) + " × " + fmt6.format((f - 1) / (i * f)) +
-        " = " + euro(max, true)
+      zins === 0
+        ? "Max. Betrag = " + euro(frei, false) + " × " + laufzeit + " Monate = " + euro(max, true) + " (0 % Zinsen)"
+        : "Max. Betrag = " + euro(frei, false) + " × " + fmt6.format((f - 1) / (i * f)) +
+          " = " + euro(max, true)
     );
     renderTilgung();
   }

@@ -231,6 +231,17 @@ function midijobAN(ae, kinder, kvz, sachsen, rvPflichtig) {
 
 function svSum(sv) { return round2(sv.kv + sv.pv + sv.rv + sv.av); }
 
+/* Minijob (bis 603 €): keine Lohnsteuer/SV für den Arbeitnehmer, aber
+   Rentenbeitrag, wenn nicht befreit: 18,6 % von max(Brutto, 175 €)
+   Mindestbasis minus 15 % Arbeitgeberanteil - nie mehr als das Brutto,
+   die Auszahlung wird nie negativ. */
+function minijobRv(monat, rvPflichtig) {
+  if (!rvPflichtig || monat <= 0) return 0;
+  const raw = 0.186 * Math.max(monat, 175) - 0.15 * monat;
+  return round2(Math.min(monat, Math.max(0, raw)));
+}
+
+
 /* Ein Fall komplett durchrechnen (Monatswerte, auf Cent gerundet).
    Die Aufschlüsselung geht immer exakt auf: Netto = Brutto − alle Abzüge. */
 function berechnen(state) {
@@ -239,10 +250,11 @@ function berechnen(state) {
   const monat = state.zeitraum === "jahr" ? state.brutto / 12 : state.brutto;
   const jahresbrutto = state.zeitraum === "jahr" ? state.brutto : state.brutto * 12;
   if (monat <= P.MIDI_G) {
+    const rv = minijobRv(monat, state.rvPflichtig);
     return {
       monat: round2(monat), jahresbrutto: round2(jahresbrutto),
-      lst: 0, soli: 0, ki: 0, sv: { kv: 0, pv: 0, rv: 0, av: 0 },
-      svNormal: null, netto: round2(monat), isMinijob: true, isMidijob: false
+      lst: 0, soli: 0, ki: 0, sv: { kv: 0, pv: 0, rv: rv, av: 0 },
+      svNormal: null, netto: round2(monat - rv), isMinijob: true, isMidijob: false
     };
   }
   const lst = round2(lohnsteuerJahr(jahresbrutto, state.stkl, state.kinder, kvz, sachsen, state.rvPflichtig) / 12);
@@ -286,8 +298,11 @@ function applyState(s) {
   bruttoHint.textContent = s.zeitraum === "jahr"
     ? "Dein Brutto im Jahr - so wie es auf deinem Arbeitsvertrag steht. Der Rechner teilt es durch 12."
     : "Dein Brutto im Monat - so wie es auf deinem Arbeitsvertrag oder deiner Lohnabrechnung steht.";
-  stklSelect.value = s.stkl;
-  bundeslandSelect.value = s.bundesland;
+  stklSelect.value = s.stkl || DEFAULTS.stkl;
+  // Beispiele tragen kein Bundesland: aktuelles behalten statt "" zu setzen
+  // (sonst kippen Sachsen-Pflege und Kirchensteuer-Satz still um).
+  const bl = s.bundesland || bundeslandSelect.value || DEFAULTS.bundesland;
+  bundeslandSelect.value = Array.prototype.some.call(bundeslandSelect.options, o => o.value === bl) ? bl : DEFAULTS.bundesland;
   kinderSelect.value = String(s.kinder);
   kvzInput.value = s.kvz;
   kircheSelect.value = s.kirche;
@@ -296,8 +311,8 @@ function applyState(s) {
 }
 
 function showError(msg) {
-  if (msg) { errorEl.textContent = msg; errorEl.hidden = false; }
-  else { errorEl.textContent = ""; errorEl.hidden = true; }
+  if (msg) { errorEl.textContent = msg; errorEl.hidden = false; resultPanel.hidden = true; copyButton.disabled = true; }
+  else { errorEl.textContent = ""; errorEl.hidden = true; resultPanel.hidden = false; copyButton.disabled = false; }
 }
 
 function extraRow(label, value, total) {
@@ -322,7 +337,9 @@ function render() {
 
   resultValue.textContent = euro(r.netto, true);
   if (r.isMinijob) {
-    resultContext.textContent = euro(r.monat) + " brutto im Monat: Minijob - keine Abgaben für dich, dein Brutto ist dein Netto.";
+    resultContext.textContent = r.sv.rv > 0
+      ? euro(r.monat) + " brutto im Monat: Minijob - keine Lohnsteuer, nur " + euro(r.sv.rv, true) + " Rentenbeitrag gehen ab (außer du bist davon befreit)."
+      : euro(r.monat) + " brutto im Monat: Minijob ohne Rentenbeitrag - dein Brutto ist dein Netto.";
   } else if (r.isMidijob) {
     const normal = r.svNormal ? svSum(r.svNormal) : 0;
     resultContext.textContent = euro(r.monat) + " brutto, Steuerklasse " + s.stkl + ", " + kinderText + ", " + kircheText + ": Midijob - nur " + euro(svGesamt, true) + " Sozialabgaben statt " + euro(normal, true) + ".";

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img">
+<rect width="800" height="520" fill="#f7f5ee"/>
+<text x="64" y="72" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#22301f">Schreib uns einfach</text>
+<circle cx="400" cy="255" r="105" fill="#ffffff" stroke="#2e6b34" stroke-width="3"/><g transform="translate(310,165) scale(7.5)" fill="none" stroke="#2e6b34" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g><text x="400" y="405" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#22301f">Hastle</text>
+<text x="400" y="450" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#4a5a46"><tspan x="400" dy="0">Fehler gefunden oder Idee im Kopf? Eine E-Mail reicht, wir</tspan><tspan x="400" dy="25">lesen sie.</tspan></text>
+</svg>

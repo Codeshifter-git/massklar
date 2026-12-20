@@ -19,6 +19,7 @@ const resultFormula = document.getElementById("result-formula");
 const scaleMarker = document.getElementById("scale-marker");
 const whoTable = document.getElementById("who-table");
 const copyButton = document.getElementById("bmi-copy");
+const resultPanel = document.getElementById("bmi-result");
 const resetButton = document.getElementById("bmi-reset");
 
 const DEFAULTS = { height: "175", weight: "70", age: "", waist: "" };
@@ -63,6 +64,8 @@ function markError(input, message) {
   if (input) input.closest(".field").classList.add("has-error");
   errorEl.textContent = message;
   errorEl.hidden = false;
+  resultPanel.hidden = true;
+  copyButton.disabled = true;
 }
 
 function clearError() {
@@ -71,6 +74,8 @@ function clearError() {
   });
   errorEl.textContent = "";
   errorEl.hidden = true;
+  resultPanel.hidden = false;
+  copyButton.disabled = false;
 }
 
 function compute(options) {
@@ -81,27 +86,34 @@ function compute(options) {
   const waist = parseDE(waistInput.value);
 
   if (Number.isNaN(height)) {
+    resultPanel.hidden = true; copyButton.disabled = true;
     if (announceError) markError(heightInput, "Gib bitte deine Größe ein - in Zentimetern, z. B. 175.");
     return;
   }
   if (height < 100 || height > 250) {
+    resultPanel.hidden = true; copyButton.disabled = true;
     if (announceError) markError(heightInput, "Die Größe liegt zwischen 100 und 250 cm - hast du Zentimeter eingegeben? (z. B. 175, nicht 1,75)");
     return;
   }
   if (Number.isNaN(weight)) {
+    resultPanel.hidden = true; copyButton.disabled = true;
     if (announceError) markError(weightInput, "Gib bitte dein Gewicht ein - in Kilo, z. B. 70.");
     return;
   }
   if (weight < 20 || weight > 500) {
+    resultPanel.hidden = true; copyButton.disabled = true;
     if (announceError) markError(weightInput, "Das Gewicht liegt zwischen 20 und 500 kg - hast du Kilo eingegeben?");
     return;
   }
-  if (!Number.isNaN(age) && (age < 1 || age > 120)) {
-    if (announceError) markError(ageInput, "Das Alter liegt zwischen 1 und 120 Jahren.");
+  // Optionale Felder: leer ist ok, Unsinn nicht - nicht still ignorieren.
+  if (ageInput.value.trim() !== "" && (Number.isNaN(age) || !Number.isInteger(age) || age < 1 || age > 120)) {
+    if (announceError) markError(ageInput, "Das Alter bitte als ganze Zahl zwischen 1 und 120 Jahren eingeben - oder leer lassen.");
+    else { resultPanel.hidden = true; copyButton.disabled = true; }
     return;
   }
-  if (!Number.isNaN(waist) && (waist < 30 || waist > 250)) {
-    if (announceError) markError(waistInput, "Der Taillenumfang liegt zwischen 30 und 250 cm.");
+  if (waistInput.value.trim() !== "" && (Number.isNaN(waist) || waist < 30 || waist > 250)) {
+    if (announceError) markError(waistInput, "Den Taillenumfang bitte als Zahl zwischen 30 und 250 cm eingeben - oder leer lassen.");
+    else { resultPanel.hidden = true; copyButton.disabled = true; }
     return;
   }
 
@@ -110,32 +122,41 @@ function compute(options) {
   const meters = height / 100;
   const bmi = round1(weight / (meters * meters));
   const cat = categoryOf(bmi);
-  const lo = round1(18.5 * meters * meters);
-  const hi = round1(24.9 * meters * meters);
+  const loExact = 18.5 * meters * meters;
+  const hiExact = 25 * meters * meters; // Normalgewicht ist BMI < 25
+  const lo = round1(loExact);
+  const hi = round1(hiExact);
   const ideal = round1(21.7 * meters * meters);
 
   resultValue.textContent = fmt1(bmi);
   resultContext.textContent =
     "Bei " + fmtNum(height) + " cm und " + fmtNum(weight) + " kg ist dein BMI " + fmt1(bmi) + " - " + cat.name + ".";
   resultAlso.textContent =
-    "Normalgewicht: " + fmt1(lo) + " – " + fmt1(hi) + " kg · Idealgewicht: " + fmt1(ideal) + " kg";
+    "Normalgewicht: ab " + fmt1(lo) + " bis unter " + fmt1(hi) + " kg · Idealgewicht: " + fmt1(ideal) + " kg";
 
   const extraLines = [];
-  if (weight < lo) {
-    extraLines.push(fmt1(lo - weight) + " kg unter dem Normalgewicht.");
-  } else if (weight > hi) {
-    extraLines.push(fmt1(weight - hi) + " kg über dem Normalgewicht.");
+  const fmtDiff = function (d) {
+    return d < 0.05
+      ? new Intl.NumberFormat("de-DE", { maximumSignificantDigits: 2 }).format(d)
+      : fmt1(d);
+  };
+  if (weight < loExact) {
+    extraLines.push(fmtDiff(loExact - weight) + " kg unter dem Normalgewicht.");
+  } else if (weight >= hiExact) {
+    extraLines.push(weight - hiExact < 0.05 ? "Knapp über dem Normalgewicht (Grenze: unter " + fmt1(hi) + " kg)." : fmtDiff(weight - hiExact) + " kg über dem Normalgewicht.");
   } else {
     extraLines.push("Du bist im Normalbereich.");
   }
   if (!Number.isNaN(waist)) {
     const whtr = waist / height;
     const whtrText = "Taille ÷ Größe = " + fmt2(whtr) + " - " +
-      (whtr < 0.5 ? "kleiner als die halbe Größe." : "größer als die halbe Größe.");
+      (whtr < 0.5 ? "kleiner als die halbe Größe."
+        : whtr > 0.5 ? "größer als die halbe Größe."
+        : "genau die halbe Größe.");
     extraLines.push(whtrText);
   }
-  if (!Number.isNaN(age) && age < 18) {
-    extraLines.push("Achtung: Unter 18 Jahren gilt diese Tabelle nicht - Kinder und Jugendliche brauchen Perzentilkurven.");
+  if (!Number.isNaN(age) && age < 20) {
+    extraLines.push("Achtung: Diese Tabelle gilt für Erwachsene ab 20 Jahren - darunter zählen Perzentilkurven, nicht diese Grenzen.");
   }
   if (!Number.isNaN(age) && age >= 65) {
     extraLines.push("Hinweis ab 65: Ein BMI von etwa 25 bis 30 gilt in diesem Alter oft als günstig (Stiftung Gesundheitswissen).");

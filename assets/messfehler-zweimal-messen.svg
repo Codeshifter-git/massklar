@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Zweimal messen, einmal schneiden">
+<rect width="800" height="520" fill="#fffefa"/>
+<text x="400" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#193f34">Zweimal messen, einmal schneiden</text>
+<rect x="96" y="160" width="608" height="72" rx="8" fill="#e8c39a" stroke="#193f34" stroke-width="3"/>
+<rect x="96" y="128" width="608" height="24" fill="#f4d35e" stroke="#193f34" stroke-width="2"/>
+<text x="400" y="146" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#193f34">1. Messung: 80,0 cm</text>
+<rect x="96" y="264" width="608" height="24" fill="#f4d35e" stroke="#193f34" stroke-width="2"/>
+<text x="400" y="282" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#193f34">2. Messung: 80,0 cm</text>
+<text x="400" y="360" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#1d7a4f">Gleich? Dann schneiden.</text>
+<text x="400" y="472" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#4f5f56">Stimmen die Maße nicht überein, misst du ein drittes Mal.</text>
+</svg>

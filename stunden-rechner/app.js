@@ -139,6 +139,7 @@ function markError(input, message) {
   errorEl.textContent = message;
   errorEl.hidden = false;
   resultPanel.hidden = true;
+  copyButton.disabled = true;
 }
 
 function clearError() {
@@ -148,6 +149,7 @@ function clearError() {
   errorEl.textContent = "";
   errorEl.hidden = true;
   resultPanel.hidden = false;
+  copyButton.disabled = false;
 }
 
 function showResult(value, context, also, extraLines, formula) {
@@ -170,11 +172,11 @@ function computeVonbis(options) {
   const start = parseClock(startInput.value);
   const end = parseClock(endInput.value);
   if (start === null) {
-    if (announceError) markError(startInput, "Gib bitte eine Startzeit ein - z. B. 08:30.");
+    resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(startInput, "Gib bitte eine Startzeit ein - z. B. 08:30.");
     return;
   }
   if (end === null) {
-    if (announceError) markError(endInput, "Gib bitte eine Endzeit ein - z. B. 17:15.");
+    resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(endInput, "Gib bitte eine Endzeit ein - z. B. 17:15.");
     return;
   }
   const pauseRaw = (pauseInput.value || "").trim().replace(/\s/g, "").replace(",", ".");
@@ -182,22 +184,23 @@ function computeVonbis(options) {
   if (pauseRaw !== "") {
     const p = Number(pauseRaw);
     if (!Number.isFinite(p) || p < 0 || !Number.isInteger(p)) {
-      if (announceError) markError(pauseInput, "Gib die Pause bitte in ganzen Minuten ein - z. B. 45 oder 0.");
+      resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(pauseInput, "Gib die Pause bitte in ganzen Minuten ein - z. B. 45 oder 0.");
       return;
     }
     if (p > 600) {
-      if (announceError) markError(pauseInput, "Mehr als 10 Stunden Pause? Bitte weniger eingeben.");
+      resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(pauseInput, "Mehr als 10 Stunden Pause? Bitte weniger eingeben.");
       return;
     }
     pause = p;
   }
   let diff = end - start;
   const nacht = nachtInput.checked;
+  const ueberMitternacht = nacht && diff <= 0;
   if (diff <= 0) {
     if (nacht) {
       diff += 24 * 60;
     } else {
-      if (announceError) {
+      resultPanel.hidden = true; copyButton.disabled = true; if (announceError) {
         markError(endInput, "Die Endzeit liegt vor der Startzeit. Geht die Schicht über Mitternacht? Dann hak „Nachtschicht“ an.");
       }
       return;
@@ -206,16 +209,17 @@ function computeVonbis(options) {
   const brutto = diff;
   const netto = brutto - pause;
   if (netto < 0) {
-    if (announceError) markError(pauseInput, "Die Pause ist länger als die Arbeitszeit - bitte weniger Pause eingeben.");
+    resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(pauseInput, "Die Pause ist länger als die Arbeitszeit - bitte weniger Pause eingeben.");
     return;
   }
   if (netto === 0) {
-    if (announceError) markError(pauseInput, "Mit dieser Pause bleibt keine Arbeitszeit übrig.");
+    resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(pauseInput, "Mit dieser Pause bleibt keine Arbeitszeit übrig.");
     return;
   }
   clearError();
   const extra = [];
-  if (nacht) extra.push("Nachtschicht: über Mitternacht gerechnet.");
+  if (ueberMitternacht) extra.push("Nachtschicht: über Mitternacht gerechnet.");
+  else if (nacht) extra.push("Nachtschicht angehakt, aber die Endzeit liegt am selben Tag - normal gerechnet.");
   const startS = clockShort(start);
   const endS = clockShort(end);
   showResult(
@@ -225,7 +229,7 @@ function computeVonbis(options) {
     "Brutto " + fmtHM(brutto) + " · " + fmtDez(netto) + " Dezimalstunden · " +
       fmtInt.format(netto) + " Minuten · " + fmtInd(netto) + " Industrieminuten",
     extra,
-    nacht
+    ueberMitternacht
       ? startS + " bis " + endS + " (+24 h) − " + fmtHM(pause) + " Pause = " + fmtHM(netto)
       : endS + " − " + startS + " − " + fmtHM(pause) + " = " + fmtHM(netto)
   );
@@ -241,6 +245,7 @@ function computeListe(options) {
   const parts = [];
   let sum = 0;
   let any = false;
+  let firstError = null;
   listInputs.forEach(function (input, i) {
     const row = listRows[i];
     const hint = row.querySelector(".trap-hint");
@@ -253,9 +258,11 @@ function computeListe(options) {
       hint.hidden = true;
     }
     if (!parsed) return;
-    if (parsed.error) {
-      if (announceError) {
-        markError(input, "„" + input.value + "“ verstehe ich nicht - schreib z. B. 7:45 oder 7,75.");
+    if (parsed.error || parsed.minutes > 24 * 60) {
+      if (!firstError) {
+        firstError = { input: input, message: parsed.error
+          ? "„" + input.value + "“ verstehe ich nicht - schreib z. B. 7:45 oder 7,75."
+          : "„" + input.value + "“ ist mehr als ein Tag (24:00) - bitte die Zeit für diesen einen Tag eintragen." };
       }
       return;
     }
@@ -263,16 +270,22 @@ function computeListe(options) {
     sum += parsed.minutes;
     parts.push(fmtHM(parsed.minutes));
   });
+  if (firstError) {
+    resultPanel.hidden = true; copyButton.disabled = true;
+    resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(firstError.input, firstError.message);
+    return;
+  }
   if (!any) {
-    if (announceError) markError(listInputs[0], "Trag bitte mindestens eine Zeit ein - z. B. 7:45.");
+    resultPanel.hidden = true; copyButton.disabled = true;
+    resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(listInputs[0], "Trag bitte mindestens eine Zeit ein - z. B. 7:45.");
     return;
   }
   const sollRaw = sollInput.value;
   let soll = null;
   if (sollRaw.trim() !== "") {
     const s = parseDecimal(sollRaw);
-    if (!s || s.error || s < 0 || s > 168) {
-      if (announceError) markError(sollInput, "Gib das Soll bitte in Stunden ein - z. B. 40 oder 38,5.");
+    if (s === null || s.error || s < 0 || s > 168) {
+      resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(sollInput, "Gib das Soll bitte in Stunden ein - z. B. 40 oder 38,5.");
       return;
     }
     soll = Math.round(s * 60);
@@ -281,8 +294,8 @@ function computeListe(options) {
   let satz = null;
   if (satzRaw.trim() !== "") {
     const s = parseDecimal(satzRaw);
-    if (!s || s.error || s < 0 || s > 1000) {
-      if (announceError) markError(satzInput, "Gib den Stundensatz bitte als Zahl ein - z. B. 25 oder 18,50.");
+    if (s === null || s.error || s < 0 || s > 1000) {
+      resultPanel.hidden = true; copyButton.disabled = true; if (announceError) markError(satzInput, "Gib den Stundensatz bitte als Zahl ein - z. B. 25 oder 18,50.");
       return;
     }
     satz = s;
@@ -388,8 +401,14 @@ function restore() {
     if (typeof saved.nacht === "boolean") nachtInput.checked = saved.nacht;
     if (Array.isArray(saved.list)) {
       saved.list.forEach(function (v, i) {
-        if (typeof v === "string" && listInputs[i]) listInputs[i].value = v;
+        if (typeof v === "string" && listInputs[i]) {
+          listInputs[i].value = v;
+          // Zeilen mit gespeichertem Wert zeigen - sonst zählen sie
+          // unsichtbar mit.
+          if (v.trim() !== "" && listRows[i]) listRows[i].hidden = false;
+        }
       });
+      addRowButton.hidden = listRows.every(function (row) { return !row.hidden; });
     }
     if (typeof saved.soll === "string") sollInput.value = saved.soll;
     if (typeof saved.satz === "string") satzInput.value = saved.satz;
@@ -495,16 +514,13 @@ function syncUmFromMinutes() {
 umHmInput.addEventListener("input", function () {
   const raw = umHmInput.value.trim().replace(/\s/g, "");
   if (raw === "") return;
-  let parsed = parseDuration(raw);
-  if (!parsed || parsed.error) {
-    // Im Uhren-Feld heißt "7,45" auch 7:45 - Komma wie Doppelpunkt lesen.
-    const clocky = raw.match(/^(\d{1,3})[,.](\d{2})$/);
-    if (clocky && Number(clocky[2]) <= 59) {
-      parsed = { minutes: Number(clocky[1]) * 60 + Number(clocky[2]), trap: null };
-    } else {
-      return;
-    }
-  }
+  // Im Uhren-Feld heißt "7,45" 7:45 - Komma wie Doppelpunkt lesen,
+  // BEVOR die Dezimal-Lesart (7,45 = 7:27) zuschlägt.
+  const clocky = raw.match(/^(\d{1,3})[,.](\d{2})$/);
+  let parsed = (clocky && Number(clocky[2]) <= 59)
+    ? { minutes: Number(clocky[1]) * 60 + Number(clocky[2]), trap: null }
+    : parseDuration(raw);
+  if (!parsed || parsed.error) return;
   umMinutes = parsed.minutes;
   umDezInput.value = fmtDez(umMinutes);
   umMinInput.value = String(umMinutes);

@@ -35,8 +35,6 @@
         setTimeout(hide, 2500);
       })();
     </script>
-    <link rel="preload" href="../../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
       /* Loading skeleton - inline so it paints before the stylesheet arrives.
          Shown by the <head> script adding .is-loading to <html>; hidden by default. */
@@ -61,18 +59,41 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=38">
+    <link rel="stylesheet" href="../../styles.min.css?v=78">
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "Wie berechnet man Prozent? Einfach erklärt",
-        "description": "Prozent berechnen, ganz ohne Mathe-Stress: die 3 Formeln für Prozentwert, Prozentsatz und Grundwert - mit Beispielen, Rabatt und Dreisatz.",
-        "inLanguage": "de",
-        "author": { "@type": "Organization", "name": "maßklar", "url": "https://massklar-rechner.de/", "logo": "https://massklar-rechner.de/assets/logo-mark.svg" },
-        "datePublished": "2026-11-27",
-        "dateModified": "2026-12-13"
-      }
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Wie berechnet man Prozent? Einfach erklärt",
+  "description": "Prozent berechnen, ganz ohne Mathe-Stress: die 3 Formeln für Prozentwert, Prozentsatz und Grundwert - mit Beispielen, Rabatt und Dreisatz.",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Person",
+    "name": "Hastle",
+    "alternateName": "Hastle",
+    "description": "BSCS-Student",
+    "url": "https://massklar-rechner.de/ueber-massklar.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://massklar-rechner.de/#organization",
+    "name": "maßklar",
+    "url": "https://massklar-rechner.de/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://massklar-rechner.de/assets/logo-mark.svg"
+    }
+  },
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-12-13",
+  "image": [
+    "https://massklar-rechner.de/assets/guide-hero-prozent-berechnen.webp"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://massklar-rechner.de/ratgeber/prozent-berechnen/"
+  }
+}
     </script>
       <script type="application/ld+json">
 {
@@ -202,7 +223,8 @@
 }
     </script>
   </head>
-  <body>
+  <body class="guide-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
     <div class="page-skeleton" id="page-skeleton" aria-hidden="true">
       <div class="sk-inner">
         <div class="sk-brand"><span class="sk-mark">mk</span></div>
@@ -222,7 +244,7 @@
       </div>
     </div>
     <header class="site-header">
-      <a class="brand" href="../../" aria-label="Maßklar Startseite"><img class="brand-img" src="../../assets/logo-mark.svg" width="30" height="30" alt="">
+      <a class="brand" href="../../" aria-label="Maßklar Startseite"><img loading="lazy" decoding="async" class="brand-img" src="../../assets/logo-mark.svg" width="30" height="30" alt="">
         <span>Maßklar<span class="brand-period">.</span></span>
       </a>
       <nav class="top-nav" aria-label="Hauptnavigation">
@@ -231,17 +253,22 @@
         <a href="../../#ratgeber">Ratgeber</a>
         <a href="../../ueber-massklar.html">Was ist maßklar?</a>
       </nav>
-      <a class="header-cta" href="../../prozentrechner/">Zum Rechner <span aria-hidden="true">↗</span></a>
+      <div class="lang-toggle" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="false">En</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="de" class="is-active" aria-pressed="true">De</button></div>
+      <a class="header-cta" href="../../prozentrechner/">Zum Rechner <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
     </header>
 
-    <main>
+    <main id="inhalt" tabindex="-1">
       <section class="hero">
         <div class="hero-copy">
+          <nav class="guide-breadcrumb" aria-label="Brotkrumen"><a href="../../">Start</a><span aria-hidden="true">/</span><a href="../">Ratgeber</a></nav>
           <p class="eyebrow"><span class="eyebrow-dot"></span> Ratgeber · Prozent</p>
           <h1>Wie berechnet man Prozent?<br><span>Die 3 Formeln, einfach erklärt.</span></h1>
+
+          <p class="sources-line">Von Hastle · Veröffentlicht am 27. November 2026 · Aktualisiert am 13. Dezember 2026</p>
+          <figure class="guide-hero-figure"><img src="../../assets/guide-hero-prozent-berechnen.webp" srcset="../../assets/guide-hero-prozent-berechnen-800.webp 800w, ../../assets/guide-hero-prozent-berechnen.webp 1200w" sizes="(max-width: 860px) 92vw, 800px" width="1200" height="675" alt="Hand hält zwei leere Preisschilder an einer Kleiderstange, andere Hand rechnet mit dem Handy" loading="eager" fetchpriority="high"><figcaption>30 Prozent Rabatt klingt groß. Rechne nach, was du wirklich sparst.</figcaption></figure>
           <p class="hero-description">Im Schaufenster steht 30 % Rabatt, die Jacke kostet 89,90 €. Du zahlst 62,93 €, denn 30 % von 89,90 € sind 26,97 €. Prozent heißt einfach: von hundert. <strong>Jede Aufgabe ist eine von drei Fragen.</strong> So geht Prozent berechnen.</p>
-          <p class="sources-line">Von <a href="../../ueber-massklar.html">Hastle</a> · Veröffentlicht am 27. November 2026 · Aktualisiert am 13. Dezember 2026</p>
-          <a class="text-link" href="#formeln">Zu den Formeln <span aria-hidden="true">↓</span></a>
+
+          <a class="text-link" href="#formeln">Zu den Formeln <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 V20 M6 14 L12 20 L18 14"/></svg></span></a>
         </div>
         <div class="hero-visual" aria-label="Illustration: 20 Prozent von 250 Euro sind 50 Euro">
           <div class="map-card">
@@ -253,36 +280,11 @@
             </div>
             <div class="map-scale"><span>0</span><span class="scale-line"></span><span>100 %</span></div>
           </div>
-          <div class="floating-note"><span class="note-icon">↗</span><span><strong>20 %</strong><small>von 250 €</small></span><span class="note-equals">=</span><span><strong>50 €</strong><small>Prozentwert</small></span></div>
+          <div class="floating-note"><span class="note-icon"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span><span><strong>20 %</strong><small>von 250 €</small></span><span class="note-equals">=</span><span><strong>50 €</strong><small>Prozentwert</small></span></div>
           <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
           <span class="hero-index">Ratgeber · Prozent</span>
-          <a class="overview-btn overview-btn-hero" href="#ueberblick">
-            <span>
-              <span class="overview-btn-title">Überblick</span>
-              <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-            </span>
-            <span class="overview-chevron" aria-hidden="true">↓</span>
-          </a>
         </div>
       </section>
-      <section class="overview-section" id="ueberblick" aria-label="Überblick">
-        <div class="overview-card">
-          <div class="overview-card-head">
-            <span class="overview-btn-title">Überblick</span>
-            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </div>
-          <div class="overview-card-body">
-                  <p>Im Laden steht 30 % Rabatt auf der Jacke für 89,90 €. Du zahlst 62,93 €. Hinter jeder Prozentaufgabe stecken nur drei Größen, und zwei davon kennst du immer.</p>
-                  <ul>
-                    <li><strong>Prozentwert:</strong> Wie viel sind 20 % von 250 €? Antwort: 50 €.</li>
-                    <li><strong>Prozentsatz:</strong> Wie viel Prozent sind 15 von 60? Antwort: 25 %.</li>
-                    <li><strong>Grundwert:</strong> 30 % sind 24 €, wie viel sind 100 %? Antwort: 80 €.</li>
-                  </ul>
-          </div>
-        </div>
-        <script>(function(){var c=document.querySelector('.overview-card');if(!c){return;}if(!('IntersectionObserver' in window)){c.classList.add('shine');return;}var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){c.classList.add('shine');o.disconnect();}},{threshold:0.35});o.observe(c);})();</script>
-      </section>
-
 
       <section class="guide-section" id="formeln">
         <div class="guide-intro">
@@ -414,7 +416,7 @@
       </section>
 
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2>Das Wichtigste in Kürze.</h2></div>
+<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2 id="fazit">Fazit</h2></div>
         <p class="table-intro">Prozent heißt: von hundert. Es gibt drei Fragen, Prozentwert, Prozentsatz und Grundwert, und für jede eine Formel.</p>
         <p class="table-intro">Beim Rabatt rechnest du den Preis mal 0,70 statt erst abzuziehen. Bei einer Erhöhung mal 1,05. Und Prozent sind nicht Prozentpunkte.</p>
         <p class="table-intro">Für alles andere gibt es den <a href="../../prozentrechner/">Prozentrechner</a>: Zahlen eintippen, Rechenweg sehen, fertig.</p>
@@ -423,7 +425,7 @@
             <p class="table-intro">Prozent taucht auch beim Kredit auf, als Zins: Der <a href="../../kreditrechner/">Kreditrechner zeigt Rate, Zinsen und Gesamtkosten</a> auf einen Blick.</p>
 
       <section class="faq-section">
-        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2>Fragst du dich<br>das auch?</h2></div>
+        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2 id="fragst-du-dich-das-auch">Fragst du dich<br>das auch?</h2></div>
         <div class="faq-list">
           <details><summary>Wie berechnet man den Prozentwert?</summary><p>Grundwert mal Prozentsatz durch 100: 20 % von 250 € sind 250 × 20 ÷ 100 = 50 €.</p></details>
           <details><summary>Wie berechnet man den Prozentsatz?</summary><p>Prozentwert durch Grundwert mal 100: 15 von 60 sind 15 ÷ 60 × 100 = 25 %.</p></details>
@@ -437,27 +439,32 @@
       </section>
 
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen</span><h2>Woher die Zahlen kommen.</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen</span><h2 id="quellen">Quellen</h2></div>
         <p class="sources-line">Quellen: Die drei Formeln und der Dreisatz sind Schulstoff der Prozentrechnung. Für Rabatt-Werbung gilt <a href="https://www.gesetze-im-internet.de/pangv_2022/__11.html" target="_blank" rel="noopener">§ 11 Preisangabenverordnung</a>: Wer mit einem Rabatt wirbt, muss den niedrigsten Preis der letzten 30 Tage nennen.</p>
         <p class="table-intro">Alle Beispiele auf dieser Seite sind nachgerechnet. Die Ergebnisse kannst du mit dem Prozentrechner prüfen.</p>
       </section>
 
+      <section class="author-card guide-author" aria-label="Über den Autor"><div class="author-avatar" aria-hidden="true">H</div><div>
+<h3>Hastle</h3>
+<p>Ich baue maßklar allein. Kein großes Team. Keine versteckten Kosten. Jeden Rechner prüfe ich mit Beispielen, die ich von Hand nachrechne.</p>
+<p>Ein falscher Rechner ist schlimmer als gar keiner. Findest du einen Fehler, schreib mir an <a href="mailto:kontakt@massklar-rechner.de">kontakt@massklar-rechner.de</a>. Dann fixe ich ihn. <span class="author-sign">- Hastle</span></p>
+</div></section>
       <section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Weiterrechnen</span><h2>Das gibt es noch bei maßklar.</h2></div>
         <div class="tool-grid">
-          <a class="tool-card" href="../../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../../brutto-netto-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="3"/><path d="M6.5 10v.01M17.5 15v.01"/></svg></span><span class="tool-text"><span class="tool-title">Brutto-Netto-Rechner</span><span class="tool-desc">3.500 € brutto im Monat, was bleibt netto übrig? Der Rechner zieht Steuern und Abgaben ab.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../../bmi-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M4 7h16"/><path d="M6 7l-2 4h4l-2-4zM18 7l-2 4h4l-2-4z"/></svg></span><span class="tool-text"><span class="tool-title">BMI-Rechner</span><span class="tool-desc">Größe und Gewicht eintippen, Body-Mass-Index sehen und gleich dazu, wo du damit stehst.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../../brutto-netto-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="3"/><path d="M6.5 10v.01M17.5 15v.01"/></svg></span><span class="tool-text"><span class="tool-title">Brutto-Netto-Rechner</span><span class="tool-desc">3.500 € brutto im Monat, was bleibt netto übrig? Der Rechner zieht Steuern und Abgaben ab.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../../bmi-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M4 7h16"/><path d="M6 7l-2 4h4l-2-4zM18 7l-2 4h4l-2-4z"/></svg></span><span class="tool-text"><span class="tool-title">BMI-Rechner</span><span class="tool-desc">Größe und Gewicht eintippen, Body-Mass-Index sehen und gleich dazu, wo du damit stehst.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
         </div>
-        <p class="more-tools-link"><a href="../../">Alle Rechner ansehen <span aria-hidden="true">→</span></a></p>
-        <p class="more-tools-link"><a href="../../ratgeber/">Alle Ratgeber ansehen <span aria-hidden="true">→</span></a></p>
+        <p class="more-tools-link"><a href="../../">Alle Rechner ansehen <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 H20 M14 6 L20 12 L14 18"/></svg></span></a></p>
+        <p class="more-tools-link"><a href="../../ratgeber/">Alle Ratgeber ansehen <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 H20 M14 6 L20 12 L14 18"/></svg></span></a></p>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="footer-main">
         <div class="footer-brand-col">
-          <a class="brand footer-brand" href="../../"><img class="brand-img" src="../../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
+          <a class="brand footer-brand" href="../../"><img loading="lazy" decoding="async" class="brand-img" src="../../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
           <p>Prozent berechnen. Einfach, schnell und ohne Mathe-Stress. Ein Produkt von Hastle.</p>
           <a class="footer-mail" href="mailto:kontakt@massklar-rechner.de">&#9993; kontakt@massklar-rechner.de</a>
         </div>
@@ -497,13 +504,13 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="current-year"></span> maßklar · Einfach rechnen. Klar verstehen.</span>
+        <span>© <span id="current-year"></span><span class="footer-hastle">Ein Hastle-Produkt</span> maßklar · Einfach rechnen. Klar verstehen.</span>
         
       </div>
       <p class="footer-note">Hinweis: Die Rechner und Informationen auf maßklar-rechner.de dienen nur der allgemeinen Orientierung. Die Ergebnisse können je nach persönlicher Situation und Rechtslage abweichen und ersetzen keine professionelle Steuer-, Rechts-, Finanz- oder medizinische Beratung.</p>
     </footer>
     <script>document.querySelector("#current-year").textContent = new Date().getFullYear();</script>
-    <button class="back-to-top" type="button" id="back-to-top" aria-label="Nach oben scrollen"><span aria-hidden="true">↑</span></button>
+    <button class="back-to-top" type="button" id="back-to-top" aria-label="Nach oben scrollen"><span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 V4 M6 10 L12 4 L18 10"/></svg></span></button>
     <script>
     // Back to top (2026-11-25): fixed button, appears after 500 px of scroll.
     (function () {
@@ -532,16 +539,89 @@
     })();
     </script>
     <div class="cookie-banner" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie-Hinweis" hidden>
-      <p class="cookie-banner-text">Wir nutzen Cookies nur, wenn sie nötig sind - zum Beispiel, damit die Rechner deine Eingaben merken und diese Auswahl hier gespeichert wird. Werbung gibt es im Moment nicht. Wir messen nur anonym, wie lange eine Seite offen ist, ohne Cookies und ohne persönliche Daten. <a class="cookie-banner-link" href="../../datenschutz.html">Mehr in der Datenschutzerklärung</a></p>
+      <p class="cookie-banner-text">Anonyme Statistik nur mit deiner Zustimmung. Ohne sie laden keine Tracker. <a class="cookie-banner-link" href="../../datenschutz.html">Datenschutz</a></p>
       <div class="cookie-banner-actions">
         <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Alle akzeptieren</button>
         <button type="button" class="cookie-btn cookie-btn-reject" data-cookie-reject>Ablehnen</button>
       </div>
     </div>
     <script src="../../assets/nav-overflow.min.js?v=1" defer></script>
-    <script src="../../assets/cookie-consent.min.js?v=3" defer></script>
+    <script src="../../assets/cookie-consent.min.js?v=4" defer></script>
     <script src="../../assets/webmcp.min.js?v=4" defer></script>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
-    <script src="/assets/time.js" defer></script>
+    <!-- Statistik erst nach Zustimmung: cookie-consent.js laedt diese beiden Skripte nur bei "accepted" -->
+    <script type="text/plain" data-consent-tracker data-tracker-type="module" data-src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script>
+    <script type="text/plain" data-consent-tracker data-src="../../assets/time.js"></script>
+<div class="lang-toggle lang-fab" role="group" aria-label="Sprache / Language"><span class="lang-fab-globe" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span><button type="button" data-lang="en" aria-pressed="false">En</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="de" class="is-active" aria-pressed="true">De</button></div>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Wie berechnet man Prozent? Die 3 Formeln, einfach erklärt.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Wie berechnet man Prozent? Die 3 Formeln, einfach erklärt.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Ratgeber</span>
+  <p class="overview-summary">Im Schaufenster steht 30% Rabatt, die Jacke kostet 89,90 €. Du zahlst 62,93 €, denn 30% von 89,90 € sind 26,97 €. Prozent heißt einfach: von hundert. Jede Aufgabe ist eine von drei Fragen. So geht Prozent berechnen.</p>
+  <p class="overview-meta">Von Hastle · Veröffentlicht am 27. November 2026 · Aktualisiert am 13. Dezember 2026</p>
+  <p class="overview-meta">Erklärung mit Beispielen, Fazit und Fragen.</p>
+  <ul class="overview-chips"><li><a href="#fazit">Fazit</a></li><li><a href="#formeln">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#formeln">Drei Fragen, mehr nicht.</a></li><li><a href="#beispiele">Drei Aufgaben, drei Richtungen.</a></li><li><a href="#rabatt">Rabatt: erst abziehen, dann zahlen.</a></li><li><a href="#fallen">Prozentpunkte sind nicht Prozent.</a></li><li><a href="#ueben">Jetzt bist du dran.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragst du dich das auch?</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../../prozentrechner/">Prozentrechner</a></li><li><a href="../../brutto-netto-rechner/">Brutto-Netto-Rechner</a></li><li><a href="../../bmi-rechner/">BMI-Rechner</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill: ease-in-out open/close animation
+   (2026-12-20), Esc, focus back to pill, in-page links close the
+   panel so the section is visible. The panel stays rendered with
+   visibility:hidden when closed so the CSS transition runs both
+   ways; [hidden] is dropped on first open and visibility plus
+   aria-expanded carry the state after that. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  var isOpen = false;
+  function setOpen(open) {
+    isOpen = open;
+    if (open) panel.hidden = false;
+    panel.classList.toggle('is-open', open);
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+    if (!open && panel.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+  }
+  pill.addEventListener('click', function () { setOpen(!isOpen); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (isOpen && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+    <script src="../../assets/lang.js?v=3" defer></script>
   </body>
 </html>

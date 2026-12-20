@@ -14,7 +14,7 @@ Kontakt: kontakt@massklar-rechner.de
 - Mathematik (Prozent, Quadratmeter)
 - Datum und Alter (Alter, Tage)
 
-## Wichtigste Rechner
+## Rechner (17)
 
 - [Maßstabsrechner](https://massklar-rechner.de/massstabsrechner/)
 - [Altersrechner](https://massklar-rechner.de/altersrechner/)
@@ -28,13 +28,13 @@ Kontakt: kontakt@massklar-rechner.de
 - [Steuerklassenrechner](https://massklar-rechner.de/steuerklassenrechner/)
 - [Quadratmeter-Rechner](https://massklar-rechner.de/quadratmeter-rechner/)
 - [Schlafzyklus-Rechner](https://massklar-rechner.de/schlafzyklus-rechner/)
-- [Bürgergeld-Rechner](https://massklar-rechner.de/buergergeld-rechner/)
+- [Grundsicherungsgeld-Rechner](https://massklar-rechner.de/buergergeld-rechner/)
 - [Grundsteuer-Rechner](https://massklar-rechner.de/grundsteuer-rechner/)
 - [Kreditrechner](https://massklar-rechner.de/kreditrechner/)
 - [Minijob-Rechner](https://massklar-rechner.de/minijob-rechner/)
 - [Stundenlohn-Rechner](https://massklar-rechner.de/stundenlohn-rechner/)
 
-## Maßstabsrechner im Detail
+## Maßstabsrechner im Detail (35 Maßstäbe)
 
 - [Maßstab 1:1](https://massklar-rechner.de/massstabsrechner/1-zu-1/)
 - [Maßstab 1:2](https://massklar-rechner.de/massstabsrechner/1-zu-2/)
@@ -72,7 +72,7 @@ Kontakt: kontakt@massklar-rechner.de
 - [Maßstab 5:1](https://massklar-rechner.de/massstabsrechner/5-zu-1/)
 - [Maßstab 10:1](https://massklar-rechner.de/massstabsrechner/10-zu-1/)
 
-## Ratgeber
+## Ratgeber (19)
 
 - [Ratgeber-Übersicht](https://massklar-rechner.de/ratgeber/)
 - [Maßstab berechnen](https://massklar-rechner.de/ratgeber/massstab-berechnen/)
@@ -93,6 +93,7 @@ Kontakt: kontakt@massklar-rechner.de
 - [Minijob berechnen](https://massklar-rechner.de/ratgeber/minijob-berechnen/)
 - [Grundsteuer berechnen](https://massklar-rechner.de/ratgeber/grundsteuer-berechnen/)
 - [Indexmiete berechnen](https://massklar-rechner.de/ratgeber/indexmiete-berechnen/)
+- [Messfehler in der Werkstatt vermeiden](https://massklar-rechner.de/ratgeber/messfehler-werkstatt-vermeiden/)
 
 ## Über maßklar
 

@@ -19,9 +19,10 @@
 
   function parseDE(s) {
     if (typeof s !== 'string') return NaN;
-    s = s.trim().replace(/\s/g, '');
+    s = s.trim().replace(/\s/g, '').replace(/\u2212/g, '-');
     if (!s) return NaN;
     if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+    else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); // 1.000 = tausend
     var n = Number(s);
     return isFinite(n) ? n : NaN;
   }
@@ -38,8 +39,10 @@
     var sonderMonat = (o.sonderzahlungJahr || 0) / 12;
     var gesamt = verdienst + sonderMonat + (o.andererVerdienst || 0);
     // Employee RV: 18.6% of max(verdienst, 175) minus employer RV share.
+    // Nie mehr abziehen als verdient: sonst wird die Auszahlung bei
+    // Mini-Verdienst unter der 175-€-Mindestbasis negativ.
     var rvAbzug = o.rvPflichtig
-      ? Math.max(0, RV_GESAMT / 100 * Math.max(verdienst, MINDESTBASIS) - ag.rv / 100 * verdienst)
+      ? Math.min(verdienst, Math.max(0, RV_GESAMT / 100 * Math.max(verdienst, MINDESTBASIS) - ag.rv / 100 * verdienst))
       : 0;
     var agSatz = ag.kv + ag.rv + ag.steuer + ag.u1 + ag.u2 + ag.unfall + ag.insolvenz;
     var agKosten = verdienst * agSatz / 100;
@@ -48,9 +51,11 @@
       stundenMonat: stundenMonat, verdienst: verdienst, sonderMonat: sonderMonat,
       gesamt: gesamt, abstand: y.grenze - gesamt,
       abstandStunden: (y.grenze - gesamt) / o.lohn,
-      maxStundenMonat: y.grenze / o.lohn,
-      maxStundenWoche: y.grenze / o.lohn * 3 / 13,
-      rvAbzug: rvAbzug, auszahlung: verdienst - rvAbzug,
+      // Anderer Verdienst und Sonderzahlung fressen Grenze: Max-Stunden
+      // nur aus dem, was von der Grenze noch übrig ist.
+      maxStundenMonat: Math.max(0, y.grenze - (o.andererVerdienst || 0) - sonderMonat) / o.lohn,
+      maxStundenWoche: Math.max(0, y.grenze - (o.andererVerdienst || 0) - sonderMonat) / o.lohn * 3 / 13,
+      rvAbzug: rvAbzug, auszahlung: Math.max(0, verdienst - rvAbzug),
       rvEigenSatz: RV_GESAMT - ag.rv,
       agSaetze: ag, agSatz: agSatz, agKosten: agKosten, agGesamt: verdienst + agKosten,
       ueberGrenze: gesamt > y.grenze,
@@ -71,9 +76,13 @@
     if (isNaN(lohn) || lohn <= 0 || isNaN(stunden) || stunden < 0 || anderer < 0 || sonder < 0) {
       err.textContent = 'Bitte trag einen Stundenlohn über 0 € und deine Wochenstunden ein.';
       err.hidden = false;
+      $('mj-result').hidden = true;
+      $('mj-copy').disabled = true;
       return;
     }
     err.hidden = true;
+    $('mj-result').hidden = false;
+    $('mj-copy').disabled = false;
     var r = berechne({ jahr: jahr, lohn: lohn, stundenWoche: stunden, rvPflichtig: rvPflichtig,
       haushalt: haushalt, andererVerdienst: anderer, sonderzahlungJahr: sonder,
       arbeitstageWoche: Number($('mj-tage').value) });
@@ -104,7 +113,8 @@
     $('mj-warn').hidden = warn.length === 0;
 
     $('result-also').textContent = 'Höchstens ' + fmt(r.maxStundenMonat, 2) + ' Stunden im Monat (' +
-      fmt(r.maxStundenWoche, 2) + ' pro Woche) gehen bei ' + eur(lohn) + ', ohne die Grenze zu reißen.';
+      fmt(r.maxStundenWoche, 2) + ' pro Woche) gehen bei ' + eur(lohn) + ', ohne die Grenze zu reißen' +
+      (anderer > 0 || sonder > 0 ? ' - anderer Verdienst und Sonderzahlung sind da schon abgezogen.' : '.');
 
     var rvText = rvPflichtig
       ? 'Rentenbeitrag: −' + eur(r.rvAbzug) + ' · Auszahlung danach: ' + eur(r.auszahlung) +
@@ -160,9 +170,19 @@
     $(id).addEventListener('input', render);
   });
   $('mj-tage').addEventListener('change', render);
+  $('mj-form').addEventListener('submit', function (e) { e.preventDefault(); render(); });
+  function setModeUI(id, attr, value) {
+    Array.prototype.forEach.call($(id).querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute(attr) === value ? 'true' : 'false');
+    });
+  }
   $('mj-reset').addEventListener('click', function () {
     $('mj-lohn').value = '15'; $('mj-stunden').value = '10';
     $('mj-anderer').value = '0'; $('mj-sonder').value = '0'; $('mj-tage').value = '2';
+    jahr = 2026; haushalt = false; rvPflichtig = true;
+    setModeUI('mj-jahr', 'data-jahr', '2026');
+    setModeUI('mj-art', 'data-art', 'betrieb');
+    setModeUI('mj-rv', 'data-rv', 'ja');
     render();
   });
   render();

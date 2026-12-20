@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img">
+<rect width="800" height="520" fill="#f7f5ee"/>
+<text x="64" y="72" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#22301f">Wer hinter maßklar steckt</text>
+<circle cx="400" cy="255" r="105" fill="#ffffff" stroke="#2e6b34" stroke-width="3"/><g transform="translate(310,165) scale(7.5)" fill="none" stroke="#2e6b34" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></g><text x="400" y="405" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#22301f">Hastle</text>
+<text x="400" y="450" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="400" fill="#4a5a46"><tspan x="400" dy="0">Name, Kontakt und Verantwortung stehen hier offen. Kein</tspan><tspan x="400" dy="25">Versteckspiel.</tspan></text>
+</svg>

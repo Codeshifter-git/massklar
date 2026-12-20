@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="L-förmiger Raum in zwei Rechtecke geteilt, 20 plus 6 sind 26 Quadratmeter">
+<title>L-förmiger Raum in zwei Rechtecke geteilt, 20 plus 6 sind 26 Quadratmeter</title>
+<rect width="800" height="520" fill="#fffefa"/>
+<style>text{font-family:'DM Sans',Arial,sans-serif;fill:#1d2925} .h{font-family:Bitter,Georgia,serif;font-weight:700} .hand{font-family:'Comic Sans MS',cursive;fill:#a45319} .mut{fill:#5a6a62} .light{fill:#fffefa} .lime{fill:#d7ed7b}</style>
+
+<text x="48" y="64" font-size="30" class="h">L-Raum: in zwei Rechtecke teilen</text>
+<path d="M96 120 H448 V264 H688 V408 H96 Z" fill="#eef3e4" stroke="#245c48" stroke-width="4"/>
+<path d="M448 264 V408" stroke="#e79a62" stroke-width="4" stroke-dasharray="10 8"/>
+<text x="272" y="224" font-size="32" class="h" text-anchor="middle">A</text>
+<text x="272" y="272" font-size="24" text-anchor="middle">4 m × 5 m = 20 m²</text>
+<text x="568" y="320" font-size="32" class="h" text-anchor="middle">B</text>
+<text x="568" y="368" font-size="23" text-anchor="middle">2 m × 3 m = 6 m²</text>
+<text x="48" y="472" font-size="28" class="h">Zusammen: 20 + 6 = 26 m²</text>
+<text x="752" y="472" font-size="24" class="hand" text-anchor="end" transform="rotate(-2 752 472)">hier schneiden</text></svg>

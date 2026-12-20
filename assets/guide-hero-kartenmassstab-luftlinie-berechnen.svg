@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Papierkarte mit gerader Linie zwischen zwei Orten und Kompass">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7e8ef"/><stop offset="1" stop-color="#8fb8c9"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<circle cx="1064" cy="104" r="46" fill="#fff3cf" opacity=".85"/>
+<rect y="500" width="1200" height="175" fill="#8a5a3b" opacity=".28"/>
+<g transform="translate(110,250)"><circle cx="100" cy="98" r="92" fill="#fffefa"/><circle cx="100" cy="98" r="72" fill="none" stroke="#2f6b57" stroke-width="6"/><path d="M100 34 122 98 100 162 78 98Z" fill="#2f6b57"/><circle cx="100" cy="98" r="10" fill="#193f34"/></g>
+<rect x="400" y="150" width="400" height="300" rx="24" fill="#fffefa"/>
+<path d="M448 214h304M448 262h304M448 310h208" stroke="#d8dfd2" stroke-width="14" stroke-linecap="round"/>
+<text x="600" y="412" text-anchor="middle" font-size="58" font-weight="700" fill="#193f34" font-family="Georgia,serif">Luftlinie</text>
+<g transform="translate(890,250)"><circle cx="100" cy="98" r="92" fill="#fffefa"/><circle cx="100" cy="98" r="72" fill="none" stroke="#c96f4a" stroke-width="6"/><path d="M100 34 122 98 100 162 78 98Z" fill="#c96f4a"/><circle cx="100" cy="98" r="10" fill="#193f34"/></g>
+<rect x="64" y="556" width="640" height="56" rx="28" fill="#193f34"/>
+<text x="96" y="592" font-size="27" fill="#fffefa" font-family="Verdana,sans-serif">Gerade Linie, ehrliche Entfernung</text>
+</svg>

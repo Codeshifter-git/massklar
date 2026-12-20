@@ -66,7 +66,9 @@ function euro(n) {
 function parseEuro(text) {
   const raw = (text || "").trim().replace(/\s/g, "").replace(/€/g, "");
   if (raw === "") return 0;
-  const norm = raw.indexOf(",") >= 0 ? raw.replace(/\./g, "").replace(",", ".") : raw;
+  // "1.083" ist tausend, nicht 1,083: Tausenderpunkte ohne Komma auch lesen.
+  const norm = raw.indexOf(",") >= 0 ? raw.replace(/\./g, "").replace(",", ".")
+    : (/^-?\d{1,3}(\.\d{3})+$/.test(raw) ? raw.replace(/\./g, "") : raw);
   const n = Number(norm);
   if (!Number.isFinite(n)) return { error: true };
   return n;
@@ -80,6 +82,7 @@ function markError(input, message) {
   errorEl.textContent = message;
   errorEl.hidden = false;
   resultPanel.hidden = true;
+  copyButton.disabled = true;
 }
 
 function clearError() {
@@ -89,6 +92,7 @@ function clearError() {
   errorEl.textContent = "";
   errorEl.hidden = true;
   resultPanel.hidden = false;
+  copyButton.disabled = false;
 }
 
 /* Freibetrag § 11b Abs. 2–3 SGB II. */
@@ -106,12 +110,13 @@ function freibetrag(brutto, hasMinorChild) {
    Kinder 0–5 sind unter 7, Kinder bis 17 sind unter 16. */
 function mehrbedarfAllein() {
   const u7 = kids["0-5"];
-  const u16 = kids["0-5"] + kids["6-13"] + kids["14-17"];
-  const u18 = u16 + kids["18-24"];
-  if (u18 === 0) return { pct: 0, amount: 0 };
-  let pct;
-  if (u7 >= 1 || (u16 >= 2 && u16 <= 3)) pct = 36;
-  else pct = Math.min(12 * u18, 60);
+  const minderjaehrig = kids["0-5"] + kids["6-13"] + kids["14-17"];
+  if (minderjaehrig === 0) return { pct: 0, amount: 0 };
+  // § 21 Abs. 3: 36 % (Kind unter 7 oder 2-3 Kinder unter 16) ODER
+  // 12 % je minderjährigem Kind - was mehr ist, höchstens 60 %.
+  // 18-24-Jährige zählen nicht mit.
+  const pct36 = (u7 >= 1 || (minderjaehrig >= 2 && minderjaehrig <= 3)) ? 36 : 0;
+  const pct = Math.min(60, Math.max(pct36, 12 * minderjaehrig));
   return { pct: pct, amount: Math.round(563 * pct) / 100 };
 }
 
@@ -159,13 +164,17 @@ function readInputs(options) {
 
 function compute(options) {
   const money = readInputs(options);
-  if (!money) return;
+  if (!money) { resultPanel.hidden = true; copyButton.disabled = true; return; }
   clearError();
 
   const rbAdults = household === "single" ? RBS.single : 2 * RBS.partner;
   const rbKids = BANDS.reduce(function (sum, b) { return sum + kids[b] * KIND[b]; }, 0);
   const rb = rbAdults + rbKids;
-  const mbSchwanger = schwangerInput.checked ? Math.round(563 * 0.17 * 100) / 100 : 0;
+  // 17 % vom maßgebenden Regelbedarf: allein 563 €, mit Partner 506 €.
+  const schwangerBasis = household === "single" ? RBS.single : RBS.partner;
+  const schwangerBetragEl = document.getElementById("bg-schwanger-betrag");
+  if (schwangerBetragEl) schwangerBetragEl.textContent = "+" + euro(Math.round(schwangerBasis * 0.17 * 100) / 100);
+  const mbSchwanger = schwangerInput.checked ? Math.round(schwangerBasis * 0.17 * 100) / 100 : 0;
   const mbAllein = (household === "single" && alleinInput.checked) ? mehrbedarfAllein() : { pct: 0, amount: 0 };
   const mb = Math.round((mbSchwanger + mbAllein.amount) * 100) / 100;
   const sofo = SOFORT * totalKids();
@@ -197,7 +206,7 @@ function compute(options) {
   }
   const lines = [];
   lines.push(["Regelbedarf" + (household === "partner" ? " (2 × 506 €)" : ""), euro(rb)]);
-  if (mbSchwanger > 0) lines.push(["Mehrbedarf Schwangerschaft (17 %)", euro(mbSchwanger)]);
+  if (mbSchwanger > 0) lines.push(["Mehrbedarf Schwangerschaft (17 % von " + euro(schwangerBasis) + ")", euro(mbSchwanger)]);
   if (mbAllein.amount > 0) lines.push(["Mehrbedarf Alleinerziehend (" + mbAllein.pct + " %)", euro(mbAllein.amount)]);
   if (sofo > 0) lines.push(["Kindersofortzuschlag (" + totalKids() + " × 25 €)", euro(sofo)]);
   lines.push(["Miete (Kalt + Neben + Heizung)", euro(kdu)]);

@@ -5,7 +5,7 @@
 Website: https://massklar-rechner.de/
 Kontakt: kontakt@massklar-rechner.de
 
-## Rechner (14)
+## Rechner (17)
 
 - [Maßstabsrechner](https://massklar-rechner.de/massstabsrechner/) - Für Karten, Grundrisse und Modellbau: Hier rechnest du echte Länge und Plan-Länge um - in beide Richtungen.
 - [Altersrechner](https://massklar-rechner.de/altersrechner/) - Wie alt bist du genau - in Jahren, Monaten und Tagen? Dazu gibt es noch einen Countdown bis zum nächsten Geburtstag.
@@ -18,11 +18,17 @@ Kontakt: kontakt@massklar-rechner.de
 - [Brutto-Netto-Rechner](https://massklar-rechner.de/brutto-netto-rechner/) - Was bleibt von deinem Gehalt wirklich übrig? Der Rechner zieht Steuern und Abgaben ab und zeigt dir das Ergebnis grob an.
 - [Kreditrechner](https://massklar-rechner.de/kreditrechner/) - Monatsrate, Zinsen und Gesamtkosten für deinen Kredit berechnen – mit Tilgungsplan und Rechenweg.
 - [Grundsteuer-Rechner](https://massklar-rechner.de/grundsteuer-rechner/) - Jahressteuer aus Grundsteuerwert, Messzahl und Hebesatz berechnen – mit Rechenweg und Beispiel.
-- [Bürgergeld-Rechner](https://massklar-rechner.de/buergergeld-rechner/) - Schätze deinen Anspruch aus Regelbedarf, Miete und Einkommen. Nur ein Richtwert – der Bescheid kommt vom Jobcenter.
+- [Grundsicherungsgeld-Rechner](https://massklar-rechner.de/buergergeld-rechner/) - Schätze deinen Anspruch aus Regelbedarf, Miete und Einkommen. Nur ein Richtwert – der Bescheid kommt vom Jobcenter.
 - [Schlafzyklus-Rechner](https://massklar-rechner.de/schlafzyklus-rechner/) - Finde deine Schlafenszeit in 90-Minuten-Schritten – 5 oder 6 Zyklen für 7,5 oder 9 Stunden Schlaf.
 - [Quadratmeter-Rechner](https://massklar-rechner.de/quadratmeter-rechner/) - Länge mal Breite für Zimmer und Grundstücke – mit Verschnitt und Kosten je m².
 
-## Ratgeber (12)
+- [Steuerklassenrechner](https://massklar-rechner.de/steuerklassenrechner/) - III/V oder IV/IV: Welche Steuerklassen-Kombination bringt euch im Monat mehr netto?
+
+- [Minijob-Rechner](https://massklar-rechner.de/minijob-rechner/) - 603 € Grenze 2026, 633 € ab 2027: Verdienst, Höchststunden und Arbeitgeberkosten.
+
+- [Stundenlohn-Rechner](https://massklar-rechner.de/stundenlohn-rechner/) - Was ist deine Stunde wert? Gehalt durch Stunden, brutto und netto.
+
+## Ratgeber (19)
 
 - [Maßstab berechnen](https://massklar-rechner.de/ratgeber/massstab-berechnen/) - Die drei Formeln, in Worten erklärt - mit Beispielen zum Nachrechnen und ein paar Aufgaben dazu.
 - [Modellgröße berechnen](https://massklar-rechner.de/ratgeber/modellgroesse-berechnen/) - Echte Länge durch den Maßstab teilen: So rechnest du es aus - mit Beispielen für H0 und 1:72.
@@ -36,6 +42,22 @@ Kontakt: kontakt@massklar-rechner.de
 - [Brutto-Netto 2026](https://massklar-rechner.de/ratgeber/brutto-netto-2026/) - Was von 3.000 € brutto netto übrig bleibt - mit Tabelle, Rechenweg und Beispielen für 2026.
 - [Grundsteuer berechnen](https://massklar-rechner.de/ratgeber/grundsteuer-berechnen/) - Grundsteuerwert × Messzahl × Hebesatz: die Formel, Beispiele und die Hebesatz-Tabelle 2026 - plus Aufgaben zum Selberrechnen.
 - [Indexmiete berechnen](https://massklar-rechner.de/ratgeber/indexmiete-berechnen/) - Neue Miete aus altem Index und neuem Index - mit Formel, VPI-Tabelle und Fristen.
+
+- [Brutto-Netto 2027](https://massklar-rechner.de/ratgeber/brutto-netto-2027/) - Mindestlohn 14,60 €, Minijob 633 € und die Steuerreform, die noch nicht beschlossen ist.
+
+- [Grundriss Maßstab berechnen](https://massklar-rechner.de/ratgeber/grundriss-massstab-berechnen/) - 1:100 und 1:50 am Bauplan lesen: Zimmer, Sofa und Tür mit dem Lineal ausmessen.
+
+- [Luftlinie berechnen](https://massklar-rechner.de/ratgeber/kartenmassstab-luftlinie-berechnen/) - Mit Lineal und Kartenmaßstab: Aus Zentimetern auf der Karte werden Kilometer in echt.
+
+- [Maßstab technische Zeichnung](https://massklar-rechner.de/ratgeber/massstab-technische-zeichnung/) - Normreihe nach DIN ISO 5455, Schriftfeld und Beispiele: welcher Maßstab wann gilt.
+
+- [Maßstab Übungen mit Lösungen](https://massklar-rechner.de/ratgeber/massstab-uebungen-mit-loesungen/) - 15 Aufgaben zum Ausdrucken, von leicht bis schwer, jede Lösung mit Rechenweg.
+
+- [Messfehler in der Werkstatt](https://massklar-rechner.de/ratgeber/messfehler-werkstatt-vermeiden/) - 7 Fehler, die dein Regal ruinieren: zweimal messen, Holzstärke und Schnittfuge.
+
+- [Minijob berechnen](https://massklar-rechner.de/ratgeber/minijob-berechnen/) - 603 € im Monat 2026, 633 € ab 2027, was bleibt netto, was zahlt der Arbeitgeber.
+
+Dazu kommen 35 Maßstab-Seiten von 1:1 bis 1:200.000 und 10:1, alle unter https://massklar-rechner.de/massstabsrechner/ verlinkt.
 
 ## Über maßklar
 

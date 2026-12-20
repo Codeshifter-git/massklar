@@ -35,8 +35,6 @@
         setTimeout(hide, 2500);
       })();
     </script>
-    <link rel="preload" href="../../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
       /* Loading skeleton - inline so it paints before the stylesheet arrives.
          Shown by the <head> script adding .is-loading to <html>; hidden by default. */
@@ -61,21 +59,41 @@
       .example-math { color: var(--ink); font: 500 16px/1.7 var(--mono); }
       .example-math strong { color: var(--green); }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=38">
+    <link rel="stylesheet" href="../../styles.min.css?v=78">
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "Luftlinie berechnen mit Kartenmaßstab",
-        "description": "Luftlinie berechnen auf der Karte: Kartenmaßstab lesen, mit Lineal messen und cm in km umrechnen. Mit Tabelle, Beispielen und Übungsaufgaben.",
-        "inLanguage": "de",
-        "author": {
-          "@type": "Organization",
-          "name": "maßklar"
-        },
-        "datePublished": "2026-12-12",
-        "dateModified": "2026-12-12"
-      }
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Luftlinie berechnen mit Kartenmaßstab",
+  "description": "Luftlinie berechnen auf der Karte: Kartenmaßstab lesen, mit Lineal messen und cm in km umrechnen. Mit Tabelle, Beispielen und Übungsaufgaben.",
+  "inLanguage": "de",
+  "author": {
+    "@type": "Person",
+    "name": "Hastle",
+    "alternateName": "Hastle",
+    "description": "BSCS-Student",
+    "url": "https://massklar-rechner.de/ueber-massklar.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://massklar-rechner.de/#organization",
+    "name": "maßklar",
+    "url": "https://massklar-rechner.de/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://massklar-rechner.de/assets/logo-mark.svg"
+    }
+  },
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "image": [
+    "https://massklar-rechner.de/assets/guide-hero-kartenmassstab-luftlinie-berechnen.webp"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://massklar-rechner.de/ratgeber/kartenmassstab-luftlinie-berechnen/"
+  }
+}
     </script>
     <script type="application/ld+json">
 {
@@ -176,7 +194,8 @@
       }
     </script>
   </head>
-  <body>
+  <body class="guide-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
     <div class="page-skeleton" id="page-skeleton" aria-hidden="true">
       <div class="sk-inner">
         <div class="sk-brand"><span class="sk-mark">mk</span></div>
@@ -196,7 +215,7 @@
       </div>
     </div>
     <header class="site-header">
-      <a class="brand" href="../../" aria-label="Maßklar Startseite"><img class="brand-img" src="../../assets/logo-mark.svg" width="30" height="30" alt="">
+      <a class="brand" href="../../" aria-label="Maßklar Startseite"><img loading="lazy" decoding="async" class="brand-img" src="../../assets/logo-mark.svg" width="30" height="30" alt="">
         <span>Maßklar<span class="brand-period">.</span></span>
       </a>
       <nav class="top-nav" aria-label="Hauptnavigation">
@@ -205,19 +224,24 @@
         <a href="../../#ratgeber">Ratgeber</a>
         <a href="../../ueber-massklar.html">Was ist maßklar?</a>
       </nav>
-      <a class="header-cta" href="../../massstabsrechner/">Zum Rechner <span aria-hidden="true">↗</span></a>
+      <div class="lang-toggle" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="false">En</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="de" class="is-active" aria-pressed="true">De</button></div>
+      <a class="header-cta" href="../../massstabsrechner/">Zum Rechner <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
     </header>
 
-    <main>
+    <main id="inhalt" tabindex="-1">
       <section class="hero">
         <div class="hero-copy">
+          <nav class="guide-breadcrumb" aria-label="Brotkrumen"><a href="../../">Start</a><span aria-hidden="true">/</span><a href="../">Ratgeber</a></nav>
           <p class="eyebrow"><span class="eyebrow-dot"></span> Ratgeber · Karte</p>
           <h1>Luftlinie berechnen.<br><span>Mit Lineal und Kartenmaßstab.</span></h1>
+
+          <p class="sources-line">Von Hastle · Veröffentlicht am 12. Dezember 2026 · Aktualisiert am 12. Dezember 2026</p>
+          <figure class="guide-hero-figure"><img src="../../assets/guide-hero-kartenmassstab-luftlinie-berechnen.webp" srcset="../../assets/guide-hero-kartenmassstab-luftlinie-berechnen-800.webp 800w, ../../assets/guide-hero-kartenmassstab-luftlinie-berechnen.webp 1200w" sizes="(max-width: 860px) 92vw, 800px" width="1200" height="675" alt="Eine Hand zeigt auf eine Wanderkarte auf einem Holztisch, daneben liegen Kompass und Bleistift" loading="eager" fetchpriority="high"><figcaption>Auf der Karte sind es nur ein paar Zentimeter. In echt läufst du dafür Stunden.</figcaption></figure>
           <p class="hero-description">Sagen wir, du planst eine Wanderung und breitest die Papierkarte aus.</p>
-<p class="hero-description">Vom Dorf bis zur Hütte misst du 12 cm, gerade von Punkt zu Punkt. Auf der Karte steht der Maßstab 1:50.000: 1 cm auf dem Papier sind 500 m in der Landschaft. <strong>12 cm sind damit 6 km</strong>, und diese gerade Strecke ohne Umweg nennt man die Luftlinie.</p>
-<p class="hero-description">So kannst du auf jeder Karte die Luftlinie berechnen: messen, mal die Maßstabszahl nehmen, in Kilometer umrechnen, fertig.</p>
-          <p class="sources-line">Von <a href="../../ueber-massklar.html">Hastle</a> · Veröffentlicht am 12. Dezember 2026 · Aktualisiert am 12. Dezember 2026</p>
-          <a class="text-link" href="#bedeutung">Was Luftlinie heißt <span aria-hidden="true">↓</span></a>
+          <p class="hero-description">Vom Dorf bis zur Hütte misst du 12 cm, gerade von Punkt zu Punkt. Auf der Karte steht der Maßstab 1:50.000: 1 cm auf dem Papier sind 500 m in der Landschaft. <strong>12 cm sind damit 6 km</strong>, und diese gerade Strecke ohne Umweg nennt man die Luftlinie.</p>
+          <p class="hero-description">So kannst du auf jeder Karte die Luftlinie berechnen: messen, mal die Maßstabszahl nehmen, in Kilometer umrechnen, fertig.</p>
+
+          <a class="text-link" href="#bedeutung">Was Luftlinie heißt <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 V20 M6 14 L12 20 L18 14"/></svg></span></a>
         </div>
         <div class="hero-visual" aria-label="Illustration einer Wanderkarte im Maßstab 1:50.000">
           <div class="map-card">
@@ -229,34 +253,10 @@
             </div>
             <div class="map-scale"><span>0</span><span class="scale-line"></span><span>5 km</span></div>
           </div>
-          <div class="floating-note"><span class="note-icon">↗</span><span><strong>12 cm</strong><small>auf der Karte</small></span><span class="note-equals">=</span><span><strong>6 km</strong><small>Luftlinie</small></span></div>
+          <div class="floating-note"><span class="note-icon"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span><span><strong>12 cm</strong><small>auf der Karte</small></span><span class="note-equals">=</span><span><strong>6 km</strong><small>Luftlinie</small></span></div>
           <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
           <span class="hero-index">Ratgeber · Karte</span>
-          <a class="overview-btn overview-btn-hero" href="#ueberblick">
-            <span>
-              <span class="overview-btn-title">Überblick</span>
-              <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-            </span>
-            <span class="overview-chevron" aria-hidden="true">↓</span>
-          </a>
         </div>
-      </section>
-      <section class="overview-section" id="ueberblick" aria-label="Überblick">
-        <div class="overview-card">
-          <div class="overview-card-head">
-            <span class="overview-btn-title">Überblick</span>
-            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </div>
-          <div class="overview-card-body">
-                  <p>Die Luftlinie ist die gerade, kürzeste Strecke zwischen zwei Punkten. Auf der Karte misst du sie mit dem Lineal und rechnest sie in echte Kilometer um.</p>
-                  <ul>
-                    <li><strong>Formel:</strong> gemessene cm mal Maßstabszahl, dann durch 100.000, ergibt die Luftlinie in km.</li>
-                    <li><strong>Beispiel:</strong> 12 cm bei 1:50.000 sind 12 mal 0,5 km, also 6 km.</li>
-                    <li><strong>Merke:</strong> Die Route auf der Straße ist fast immer länger als die Luftlinie.</li>
-                  </ul>
-          </div>
-        </div>
-        <script>(function(){var c=document.querySelector('.overview-card');if(!c){return;}if(!('IntersectionObserver' in window)){c.classList.add('shine');return;}var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){c.classList.add('shine');o.disconnect();}},{threshold:0.35});o.observe(c);})();</script>
       </section>
 
       <section class="table-section" id="bedeutung">
@@ -378,13 +378,13 @@
       </section>
 
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2>Das Wichtigste in Kürze.</h2></div>
+<div class="quick-title"><span class="eyebrow">Zusammenfassung</span><h2 id="fazit">Fazit</h2></div>
         <p class="table-intro">Die Luftlinie ist die gerade, kürzeste Strecke zwischen zwei Punkten, die Route ist fast immer länger. Auf der Karte misst du sie mit dem Lineal, einen kurvigen Weg mit Faden und Lineal. Dann gilt: Zentimeter mal Maßstabszahl, geteilt durch 100.000, ergibt die Kilometer.</p>
 <p class="table-intro">Bei 1:25.000 ist 1 cm genau 0,25 km, bei 1:50.000 sind es 0,5 km, bei 1:100.000 genau 1 km. Wer die Nullen in Ruhe zählt, kann auf jeder Karte sicher die Luftlinie berechnen.</p>
       </section>
 
       <section class="faq-section">
-        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2>Fragen zur Luftlinie und zur Karte.</h2></div>
+        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2 id="fragen-zur-luftlinie-und-zur-karte">Fragen zur Luftlinie und zur Karte.</h2></div>
         <div class="faq-list">
           <details><summary>Was ist der Unterschied zwischen Luftlinie und Wegstrecke?</summary><p>Die Luftlinie ist die kürzeste, gerade Verbindung zwischen zwei Punkten. Die Wegstrecke folgt Straße oder Weg mit allen Kurven und ist fast immer länger, oft grob um ein Fünftel bis zwei Fünftel.</p></details>
           <details><summary>Wie kann ich die Luftlinie messen?</summary><p>Mit dem Lineal, gerade von Punkt zu Punkt auf der Karte. Lies die Zentimeter ab und rechne sie mit dem Kartenmaßstab in Kilometer um. Bei 1:50.000 sind 12 cm zum Beispiel 6 km.</p></details>
@@ -398,26 +398,31 @@
       </section>
 
       <section class="table-section" id="quellen">
-        <div class="quick-title"><span class="eyebrow">Quellen</span><h2>Woher die Zahlen kommen.</h2></div>
+        <div class="quick-title"><span class="eyebrow">Quellen</span><h2>Quellen</h2></div>
         <p class="sources-line">Quellen: <a href="https://gdz.bkg.bund.de/index.php/default/digitale-geodaten/digitale-topographische-karten.html?dir=asc&amp;mode=list&amp;order=position&amp;price=-" target="_blank" rel="noopener">Bundesamt für Kartographie und Geodäsie (BKG) - Digitale Topographische Karten in den Maßstäben 1:25.000, 1:50.000 und 1:100.000</a>; <a href="https://de.wikipedia.org/wiki/Luftlinie" target="_blank" rel="noopener">Luftlinie - kürzeste Entfernung zweier Punkte</a>.</p>
         <p class="table-intro">Die Umrechnung selbst ist reine Mathematik: 1 km hat 100.000 cm.</p>
       </section>
 
+      <section class="author-card guide-author" aria-label="Über den Autor"><div class="author-avatar" aria-hidden="true">H</div><div>
+<h3>Hastle</h3>
+<p>Ich baue maßklar allein. Kein großes Team. Keine versteckten Kosten. Jeden Rechner prüfe ich mit Beispielen, die ich von Hand nachrechne.</p>
+<p>Ein falscher Rechner ist schlimmer als gar keiner. Findest du einen Fehler, schreib mir an <a href="mailto:kontakt@massklar-rechner.de">kontakt@massklar-rechner.de</a>. Dann fixe ich ihn. <span class="author-sign">- Hastle</span></p>
+</div></section>
       <section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Weiterrechnen</span><h2>Das gibt es noch bei maßklar.</h2></div>
         <div class="tool-grid">
-          <a class="tool-card" href="../../ratgeber/massstab-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstab berechnen</span><span class="tool-desc">Von der Karte in die echte Welt und zurück.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../../ratgeber/modellgroesse-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="13" rx="2"/><path d="M6 9h12"/><path d="M9 12.5h.01M15 12.5h.01"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="19" r="1.6"/></svg></span><span class="tool-text"><span class="tool-title">Modellgröße berechnen</span><span class="tool-desc">Echte Länge durch den Maßstab teilen, mit Beispielen.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../../ratgeber/hundealter-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="15" rx="4.5" ry="3.5"/><circle cx="7" cy="9.5" r="1.6"/><circle cx="12" cy="8" r="1.6"/><circle cx="17" cy="9.5" r="1.6"/></svg></span><span class="tool-text"><span class="tool-title">Hundealter berechnen</span><span class="tool-desc">Nicht einfach siebenmal so alt: Die Größe spielt mit.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../../ratgeber/massstab-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstab berechnen</span><span class="tool-desc">Von der Karte in die echte Welt und zurück.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../../ratgeber/modellgroesse-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="13" rx="2"/><path d="M6 9h12"/><path d="M9 12.5h.01M15 12.5h.01"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="19" r="1.6"/></svg></span><span class="tool-text"><span class="tool-title">Modellgröße berechnen</span><span class="tool-desc">Echte Länge durch den Maßstab teilen, mit Beispielen.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../../ratgeber/hundealter-berechnen/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="15" rx="4.5" ry="3.5"/><circle cx="7" cy="9.5" r="1.6"/><circle cx="12" cy="8" r="1.6"/><circle cx="17" cy="9.5" r="1.6"/></svg></span><span class="tool-text"><span class="tool-title">Hundealter berechnen</span><span class="tool-desc">Nicht einfach siebenmal so alt: Die Größe spielt mit.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
         </div>
-        <p class="more-tools-link"><a href="../../ratgeber/">Alle Ratgeber ansehen <span aria-hidden="true">→</span></a></p>
+        <p class="more-tools-link"><a href="../../ratgeber/">Alle Ratgeber ansehen <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 H20 M14 6 L20 12 L14 18"/></svg></span></a></p>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="footer-main">
         <div class="footer-brand-col">
-          <a class="brand footer-brand" href="../../"><img class="brand-img" src="../../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
+          <a class="brand footer-brand" href="../../"><img loading="lazy" decoding="async" class="brand-img" src="../../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
           <p>Maßstab berechnen. Einfach, schnell und ohne Mathe-Stress. Ein Produkt von Hastle.</p>
           <a class="footer-mail" href="mailto:kontakt@massklar-rechner.de">&#9993; kontakt@massklar-rechner.de</a>
         </div>
@@ -456,13 +461,13 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="current-year"></span> maßklar · Einfach rechnen. Klar verstehen.</span>
+        <span>© <span id="current-year"></span><span class="footer-hastle">Ein Hastle-Produkt</span> maßklar · Einfach rechnen. Klar verstehen.</span>
         
       </div>
       <p class="footer-note">Hinweis: Die Rechner und Informationen auf maßklar-rechner.de dienen nur der allgemeinen Orientierung. Die Ergebnisse können je nach persönlicher Situation und Rechtslage abweichen und ersetzen keine professionelle Steuer-, Rechts-, Finanz- oder medizinische Beratung.</p>
     </footer>
     <script>document.querySelector("#current-year").textContent = new Date().getFullYear();</script>
-    <button class="back-to-top" type="button" id="back-to-top" aria-label="Nach oben scrollen"><span aria-hidden="true">↑</span></button>
+    <button class="back-to-top" type="button" id="back-to-top" aria-label="Nach oben scrollen"><span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 V4 M6 10 L12 4 L18 10"/></svg></span></button>
     <script>
     // Back to top (2026-11-25): fixed button, appears after 500 px of scroll.
     (function () {
@@ -491,16 +496,89 @@
     })();
     </script>
     <div class="cookie-banner" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie-Hinweis" hidden>
-      <p class="cookie-banner-text">Wir nutzen Cookies nur, wenn sie nötig sind - zum Beispiel, damit die Rechner deine Eingaben merken und diese Auswahl hier gespeichert wird. Werbung gibt es im Moment nicht. Wir messen nur anonym, wie lange eine Seite offen ist, ohne Cookies und ohne persönliche Daten. <a class="cookie-banner-link" href="../../datenschutz.html">Mehr in der Datenschutzerklärung</a></p>
+      <p class="cookie-banner-text">Anonyme Statistik nur mit deiner Zustimmung. Ohne sie laden keine Tracker. <a class="cookie-banner-link" href="../../datenschutz.html">Datenschutz</a></p>
       <div class="cookie-banner-actions">
         <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Alle akzeptieren</button>
         <button type="button" class="cookie-btn cookie-btn-reject" data-cookie-reject>Ablehnen</button>
       </div>
     </div>
     <script src="../../assets/nav-overflow.min.js?v=1" defer></script>
-    <script src="../../assets/cookie-consent.min.js?v=3" defer></script>
+    <script src="../../assets/cookie-consent.min.js?v=4" defer></script>
     <script src="../../assets/webmcp.min.js?v=4" defer></script>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
-    <script src="/assets/time.js" defer></script>
+    <!-- Statistik erst nach Zustimmung: cookie-consent.js laedt diese beiden Skripte nur bei "accepted" -->
+    <script type="text/plain" data-consent-tracker data-tracker-type="module" data-src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script>
+    <script type="text/plain" data-consent-tracker data-src="../../assets/time.js"></script>
+<div class="lang-toggle lang-fab" role="group" aria-label="Sprache / Language"><span class="lang-fab-globe" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span><button type="button" data-lang="en" aria-pressed="false">En</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="de" class="is-active" aria-pressed="true">De</button></div>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Luftlinie berechnen. Mit Lineal und Kartenmaßstab.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Luftlinie berechnen. Mit Lineal und Kartenmaßstab.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Ratgeber</span>
+  <p class="overview-summary">Sagen wir, du planst eine Wanderung und breitest die Papierkarte aus.</p>
+  <p class="overview-meta">Von Hastle · Veröffentlicht am 12. Dezember 2026 · Aktualisiert am 12. Dezember 2026</p>
+  <p class="overview-meta">Erklärung mit Beispielen, Fazit und Fragen.</p>
+  <ul class="overview-chips"><li><a href="#fazit">Fazit</a></li><li><a href="#fragen-zur-luftlinie-und-zur-karte">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#bedeutung">Gerade durch die Luft, ohne Umweg.</a></li><li><a href="#messen">Lineal für gerade, Faden für kurvig.</a></li><li><a href="#formel">Eine Zeile, mehr ist es nicht.</a></li><li><a href="#beispiele">Drei Karten, drei Entfernungen.</a></li><li><a href="#tabelle">Zentimeter rein, Kilometer raus.</a></li><li><a href="#fehler">Drei Fehler, die fast jeder macht.</a></li><li><a href="#ueben">Jetzt bist du dran.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragen-zur-luftlinie-und-zur-karte">Fragen zur Luftlinie und zur Karte.</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../../ratgeber/massstab-berechnen/">Maßstab berechnen</a></li><li><a href="../../ratgeber/modellgroesse-berechnen/">Modellgröße berechnen</a></li><li><a href="../../ratgeber/hundealter-berechnen/">Hundealter berechnen</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill: ease-in-out open/close animation
+   (2026-12-20), Esc, focus back to pill, in-page links close the
+   panel so the section is visible. The panel stays rendered with
+   visibility:hidden when closed so the CSS transition runs both
+   ways; [hidden] is dropped on first open and visibility plus
+   aria-expanded carry the state after that. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  var isOpen = false;
+  function setOpen(open) {
+    isOpen = open;
+    if (open) panel.hidden = false;
+    panel.classList.toggle('is-open', open);
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+    if (!open && panel.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+  }
+  pill.addEventListener('click', function () { setOpen(!isOpen); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (isOpen && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+    <script src="../../assets/lang.js?v=3" defer></script>
   </body>
 </html>

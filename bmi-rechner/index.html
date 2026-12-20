@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f4ed">
     <title>BMI-Rechner – Body-Mass-Index berechnen | maßklar</title>
     <meta name="description" content="BMI-Rechner kostenlos: Größe und Gewicht eingeben, Body-Mass-Index sofort sehen – mit WHO-Tabelle, Normalgewicht und Grenzen des BMI. Ohne Anmeldung.">
     <link rel="canonical" href="https://massklar-rechner.de/bmi-rechner/">
@@ -21,9 +22,71 @@
     <script>
       document.documentElement.classList.add('js');
     </script>
-    <link rel="preload" href="../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../styles.min.css?v=38">
+    <link rel="stylesheet" href="../styles.min.css?v=78">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "BMI-Rechner",
+      "url": "https://massklar-rechner.de/bmi-rechner/",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "de",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "description": "BMI-Rechner kostenlos: Größe und Gewicht eingeben, Body-Mass-Index sofort sehen – mit WHO-Tabelle, Normalgewicht und Grenzen des BMI. Ohne Anmeldung.",
+      "author": {
+        "@type": "Person",
+        "name": "Hastle",
+        "alternateName": "Hastle",
+        "description": "BSCS-Student",
+        "url": "https://massklar-rechner.de/ueber-massklar.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://massklar-rechner.de/#organization",
+        "name": "maßklar",
+        "url": "https://massklar-rechner.de/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://massklar-rechner.de/assets/logo-mark.svg"
+        }
+      },
+      "dateModified": "2026-12-20"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://massklar-rechner.de/bmi-rechner/#webpage",
+      "url": "https://massklar-rechner.de/bmi-rechner/",
+      "name": "BMI-Rechner",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "Hastle",
+        "alternateName": "Hastle",
+        "description": "BSCS-Student",
+        "url": "https://massklar-rechner.de/ueber-massklar.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://massklar-rechner.de/#organization",
+        "name": "maßklar",
+        "url": "https://massklar-rechner.de/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://massklar-rechner.de/assets/logo-mark.svg"
+        }
+      },
+      "dateModified": "2026-12-20"
+    }
+  ]
+}
+    </script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -75,7 +138,7 @@
       </div>
     </div>
     <header class="site-header">
-      <a class="brand" href="../"><img class="brand-img" src="../assets/logo-mark.svg" width="30" height="30" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
+      <a class="brand" href="../"><img loading="lazy" decoding="async" class="brand-img" src="../assets/logo-mark.svg" width="30" height="30" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="../">Alle Rechner</a>
         <a href="#rechner">Rechner</a>
@@ -85,6 +148,7 @@
         <a href="../ratgeber/">Ratgeber</a>
         <a href="../ueber-massklar.html">Was ist maßklar?</a>
       </nav>
+      <div class="lang-toggle" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="false">En</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="de" class="is-active" aria-pressed="true">De</button></div>
       <a class="header-cta" href="../kontakt.html">Kontakt</a>
     </header>
 
@@ -95,8 +159,8 @@
           <h1>BMI-Rechner.<br><span>Ist dein Gewicht okay? Die Antwort in Sekunden.</span></h1>
           <p class="hero-description">Der Body-Mass-Index sagt dir, ob dein Gewicht zu deiner Größe passt: Gewicht in Kilo geteilt durch Größe in Metern mal sich selbst. Bei 175 cm und 70 kg sind das 22,9, also Normalgewicht.</p>
           <div class="hero-actions">
-            <a class="text-link" href="#rechner">BMI berechnen ↓</a>
-            <a class="text-link" href="#tabelle">WHO-Tabelle ansehen ↓</a>
+            <a class="text-link" href="#rechner">BMI berechnen <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 V20 M6 14 L12 20 L18 14"/></svg></a>
+            <a class="text-link" href="#tabelle">WHO-Tabelle ansehen <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 V20 M6 14 L12 20 L18 14"/></svg></a>
           </div>
         </div>
       </section>
@@ -151,7 +215,7 @@
             <p class="reset-row"><button type="button" class="reset-link" id="bmi-reset">Zurücksetzen</button></p>
 
             <div class="result-panel" id="bmi-result" aria-live="polite">
-              <p class="result-topline">DEIN ERGEBNIS ✓</p>
+              <p class="result-topline">DEIN ERGEBNIS <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6"/></svg></p>
               <p class="result-value" id="result-value">22,9</p>
               <p class="result-context" id="result-context">Bei 175 cm und 70 kg ist dein BMI 22,9, Normalgewicht.</p>
               <div class="bmi-scale" aria-hidden="true">
@@ -184,24 +248,6 @@
           <div class="ad-slot-box">Werbeplatz</div>
         </div>
       </section>
-      <section class="overview-section" id="ueberblick" aria-label="Überblick">
-        <div class="overview-card">
-          <div class="overview-card-head">
-            <span class="overview-btn-title">Überblick</span>
-            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </div>
-          <div class="overview-card-body">
-                <p>Der Body-Mass-Index sagt dir, ob dein Gewicht zu deiner Größe passt: Gewicht in Kilo geteilt durch Größe in Metern mal sich selbst. Bei 175 cm und 70 kg sind das 22,9, also Normalgewicht.</p>
-                <ul>
-                  <li><strong>Formel:</strong> BMI = Gewicht in kg ÷ (Größe in m × Größe in m).</li>
-                  <li><strong>WHO-Tabelle:</strong> Unter 18,5 Untergewicht, 18,5 bis 24,9 Normalgewicht, 25 bis 29,9 Übergewicht, ab 30 Adipositas.</li>
-                  <li><strong>Merke:</strong> Der BMI ist nur ein Richtwert, er sagt nichts über Muskeln, Fettverteilung oder Gesundheit im Einzelnen.</li>
-                </ul>
-          </div>
-        </div>
-        <script>(function(){var c=document.querySelector('.overview-card');if(!c){return;}if(!('IntersectionObserver' in window)){c.classList.add('shine');return;}var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){c.classList.add('shine');o.disconnect();}},{threshold:0.35});o.observe(c);})();</script>
-      </section>
-
 
       <section class="quick-examples" id="beispiele">
         <p class="eyebrow">Drei Beispiele zum Ausprobieren</p>
@@ -209,19 +255,19 @@
         <p class="section-intro">Tipp eine Karte an, und der Rechner oben rechnet sofort mit genau diesen Werten weiter, probier es einfach aus.</p>
         <div class="example-grid">
           <article class="example-card" data-height="175" data-weight="70" tabindex="0" role="button" aria-label="Beispiel laden: 175 cm, 70 kg">
-            <span class="example-symbol" aria-hidden="true">✓</span>
+            <span class="example-symbol" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6"/></svg></span>
             <h3>Normalgewicht</h3>
             <p>175 cm · 70 kg</p>
             <p class="example-result">22,9 - Normalgewicht</p>
           </article>
           <article class="example-card" data-height="180" data-weight="95" tabindex="0" role="button" aria-label="Beispiel laden: 180 cm, 95 kg">
-            <span class="example-symbol" aria-hidden="true">↗</span>
+            <span class="example-symbol" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span>
             <h3>Übergewicht</h3>
             <p>180 cm · 95 kg</p>
             <p class="example-result">29,3 - Übergewicht</p>
           </article>
           <article class="example-card" data-height="165" data-weight="50" tabindex="0" role="button" aria-label="Beispiel laden: 165 cm, 50 kg">
-            <span class="example-symbol" aria-hidden="true">↓</span>
+            <span class="example-symbol" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 V20 M6 14 L12 20 L18 14"/></svg></span>
             <h3>Untergewicht</h3>
             <p>165 cm · 50 kg</p>
             <p class="example-result">18,4 - Untergewicht</p>
@@ -444,8 +490,13 @@
 
             <p class="table-intro">Die Zahl allein sagt nicht alles: Im Ratgeber steht, wie du dein <a href="../ratgeber/idealgewicht-berechnen/">Idealgewicht nach Broca und Devine berechnest</a> und was der BMI-Bereich dazu sagt.</p>
 
-      <section class="faq-section" id="faq">
-        <div class="faq-heading"><p class="eyebrow">Häufige Fragen</p><h2>Was du noch<br><span>wissen solltest.</span></h2></div>
+      <section class="fazit"><div class="fazit-panel"><h2 id="fazit">Fazit</h2><p>Der BMI ist eine grobe Zahl, kein Urteil. Er ordnet ein, mehr nicht. Muskeln und Körperbau sieht die Formel nicht.</p></div></section>
+
+<section class="immersive-section"><figure class="immersive-figure"><img src="../assets/photo-bmi-rechner.webp" srcset="../assets/photo-bmi-rechner-800.webp 800w, ../assets/photo-bmi-rechner.webp 1200w" sizes="(max-width: 860px) 92vw, 1000px" width="1200" height="750" alt="Frau steht barfuß auf einer Waage neben einer Messlatte an der Wand" loading="lazy"><figcaption>Gewicht auf der Waage, Größe an der Wand. Mehr braucht der BMI nicht.</figcaption></figure></section>
+<section class="faq-section" id="faq">
+        
+<div class="faq-heading"><p class="eyebrow">Häufige Fragen</p><h2>Was du noch<br><span>wissen solltest.</span></h2></div>
+
         <div class="faq-list">
           <details class="faq-item">
             <summary>Welcher BMI ist normal?</summary>
@@ -483,30 +534,29 @@
       </section>
 
       <section class="table-section">
-        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2>Woher die Zahlen kommen.</h2></div>
-        <p class="sources-line">Quellen: <a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" rel="noopener">WHO - Obesity and overweight</a>, <a href="https://publications.iarc.who.int/download/Handbook6-1.pdf" target="_blank" rel="noopener">WHO - BMI-Grenzen, für Frauen und Männer gleich</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4780070/table/table1-2048004016633371/" target="_blank" rel="noopener">BMI- und Taillenumfang-Grenzen (Tabelle)</a>, <a href="https://www.hirslanden.ch/de/corporate/fuer-alle-folgen-des-lebens/orthopaedie-sportmedizin/bmi-rechner.html" target="_blank" rel="noopener">Hirslanden - Alters-Tabelle des National Research Council</a>, <a href="https://derfitness.guru/koerperfettanteil/" target="_blank" rel="noopener">Gallagher u.&nbsp;a. 2000 - Körperfett-Anteile</a>.</p>
+        <div class="quick-title"><span class="eyebrow">Quellen und Aktualität</span><h2 id="quellen">Quellen</h2></div>
+        <p class="sources-line">Quellen: <a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" rel="noopener">WHO - Obesity and overweight</a>, <a href="https://publications.iarc.who.int/download/Handbook6-1.pdf" target="_blank" rel="noopener">WHO - BMI-Grenzen, für Frauen und Männer gleich</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4780070/table/table1-2048004016633371/" target="_blank" rel="noopener">BMI- und Taillenumfang-Grenzen (Tabelle)</a>.</p>
         <p class="table-intro"><strong>Annahmen:</strong> Der BMI gilt nur für Erwachsene, für Kinder und Jugendliche gelten Perzentilkurven, nicht diese Tabelle. In der Schwangerschaft gilt der BMI so nicht. Und ein BMI allein ist keine Diagnose: Er sagt nichts über Muskeln oder Körperfett.</p>
-        <p class="sources-line">Zuletzt geprüft am 30. November 2026.</p>
+        <p class="sources-line">Zuletzt geprüft am 20. Dezember 2026.</p>
       </section>
 
             <section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Mehr Rechner</span><h2>Das gibt es noch bei maßklar.</h2></div>
         <div class="tool-grid">
-          <a class="tool-card" href="../massstabsrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstabsrechner</span><span class="tool-desc">Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, um beide Längen zu sehen.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../altersrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 12h14v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7z"/><path d="M9 9V6M12 9V5M15 9V6"/></svg></span><span class="tool-text"><span class="tool-title">Altersrechner</span><span class="tool-desc">Wie alt bist du, auf den Tag genau? In Jahren, Monaten und Tagen, plus Countdown bis zum nächsten Geburtstag.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../tage-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></span><span class="tool-text"><span class="tool-title">Tage-Rechner</span><span class="tool-desc">Wie viele Tage sind es noch bis zum Urlaub? Zwei Daten wählen, fertig, mit Wochen, Arbeitstagen und Wochentag.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../schlafzyklus-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="tool-text"><span class="tool-title">Schlafzyklus-Rechner</span><span class="tool-desc">Besser aufwachen: Schlafenszeit in 90-Minuten-Schritten planen.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../ratgeber/bmi-frauen-maenner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="tool-text"><span class="tool-title">BMI Frauen Männer</span><span class="tool-desc">Gleiche Zahl, anderer Körper: Tabelle nach Alter, Taillenumfang und Beispiele für Frauen und Männer.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../massstabsrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstabsrechner</span><span class="tool-desc">Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, um beide Längen zu sehen.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../altersrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 12h14v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7z"/><path d="M9 9V6M12 9V5M15 9V6"/></svg></span><span class="tool-text"><span class="tool-title">Altersrechner</span><span class="tool-desc">Wie alt bist du, auf den Tag genau? In Jahren, Monaten und Tagen, plus Countdown bis zum nächsten Geburtstag.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../tage-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></span><span class="tool-text"><span class="tool-title">Tage-Rechner</span><span class="tool-desc">Wie viele Tage sind es noch bis zum Urlaub? Zwei Daten wählen, fertig, mit Wochen, Arbeitstagen und Wochentag.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../schlafzyklus-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="tool-text"><span class="tool-title">Schlafzyklus-Rechner</span><span class="tool-desc">Besser aufwachen: Schlafenszeit in 90-Minuten-Schritten planen.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../ratgeber/bmi-frauen-maenner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="tool-text"><span class="tool-title">BMI Frauen Männer</span><span class="tool-desc">Gleiche Zahl, anderer Körper: Tabelle nach Alter, Taillenumfang und Beispiele für Frauen und Männer.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
 </div>
-        <p class="more-tools-link"><a href="../">Alle Rechner ansehen <span aria-hidden="true">→</span></a></p>
-      </section>
-    </main>
+        <p class="more-tools-link"><a href="../">Alle Rechner ansehen <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 H20 M14 6 L20 12 L14 18"/></svg></span></a></p>
+      </section></main>
 
     <footer class="site-footer">
       <div class="footer-main">
         <div class="footer-brand-col">
-          <a class="brand footer-brand" href="../"><img class="brand-img" src="../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
+          <a class="brand footer-brand" href="../"><img loading="lazy" decoding="async" class="brand-img" src="../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
           <p>BMI berechnen. Einfach, schnell und ohne Mathe-Stress. Ein Produkt von Hastle.</p>
           <a class="footer-mail" href="mailto:kontakt@massklar-rechner.de">&#9993; kontakt@massklar-rechner.de</a>
         </div>
@@ -546,13 +596,13 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="current-year"></span> maßklar · Einfach rechnen. Klar verstehen.</span>
+        <span>© <span id="current-year"></span><span class="footer-hastle">Ein Hastle-Produkt</span> maßklar · Einfach rechnen. Klar verstehen.</span>
         
       </div>
       <p class="footer-note">Hinweis: Die Rechner und Informationen auf maßklar-rechner.de dienen nur der allgemeinen Orientierung. Die Ergebnisse können je nach persönlicher Situation und Rechtslage abweichen und ersetzen keine professionelle Steuer-, Rechts-, Finanz- oder medizinische Beratung.</p>
     </footer>
 
-    <button class="back-to-top" id="back-to-top" type="button" aria-label="Nach oben scrollen">↑</button>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Nach oben scrollen"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 V4 M6 10 L12 4 L18 10"/></svg></button>
     <script>
       document.querySelector("#current-year").textContent = new Date().getFullYear();
     </script>
@@ -578,16 +628,88 @@
     </script>
     <script src="app.js" defer></script>
     <div class="cookie-banner" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie-Hinweis" hidden>
-      <p class="cookie-banner-text">Wir nutzen Cookies nur, wenn sie nötig sind - zum Beispiel, damit die Rechner deine Eingaben merken und diese Auswahl hier gespeichert wird. Werbung gibt es im Moment nicht. Wir messen nur anonym, wie lange eine Seite offen ist, ohne Cookies und ohne persönliche Daten. <a class="cookie-banner-link" href="../datenschutz.html">Mehr in der Datenschutzerklärung</a></p>
+      <p class="cookie-banner-text">Anonyme Statistik nur mit deiner Zustimmung. Ohne sie laden keine Tracker. <a class="cookie-banner-link" href="../datenschutz.html">Datenschutz</a></p>
       <div class="cookie-banner-actions">
         <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Alle akzeptieren</button>
         <button type="button" class="cookie-btn cookie-btn-reject" data-cookie-reject>Ablehnen</button>
       </div>
     </div>
     <script src="../assets/nav-overflow.min.js?v=1" defer></script>
-    <script src="../assets/cookie-consent.min.js?v=3" defer></script>
+    <script src="../assets/cookie-consent.min.js?v=4" defer></script>
     <script src="../assets/webmcp.min.js?v=4" defer></script>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
-    <script src="/assets/time.js" defer></script>
+    <!-- Statistik erst nach Zustimmung: cookie-consent.js laedt diese beiden Skripte nur bei "accepted" -->
+    <script type="text/plain" data-consent-tracker data-tracker-type="module" data-src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script>
+    <script type="text/plain" data-consent-tracker data-src="../assets/time.js"></script>
+<div class="lang-toggle lang-fab" role="group" aria-label="Sprache / Language"><span class="lang-fab-globe" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span><button type="button" data-lang="en" aria-pressed="false">En</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="de" class="is-active" aria-pressed="true">De</button></div>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: BMI-Rechner. Ist dein Gewicht okay? Die Antwort in Sekunden.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">BMI-Rechner. Ist dein Gewicht okay? Die Antwort in Sekunden.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Rechner</span>
+  <p class="overview-summary">Der Body-Mass-Index sagt dir, ob dein Gewicht zu deiner Größe passt: Gewicht in Kilo geteilt durch Größe in Metern mal sich selbst. Bei 175 cm und 70 kg sind das 22,9, also Normalgewicht.</p>
+  <p class="overview-meta">Rechner oben, Erklärung und Beispiele darunter.</p>
+  <ul class="overview-chips"><li><a href="#rechner">Zum Rechner</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#beispiele">Drei Zahlen, drei Antworten.</a></li><li><a href="#tabelle">Was dein BMI bedeutet.</a></li><li><a href="#tabelle">BMI für Frauen: gleiche Formel, anderer Körper.</a></li><li><a href="#tabelle">BMI im Alter: ein bisschen mehr darf es sein.</a></li><li><a href="#tabelle">Wie viel darf ich bei meiner Größe wiegen?</a></li><li><a href="#anleitung">BMI berechnen: so funktioniert’s.</a></li><li><a href="#ueben">Jetzt bist du dran.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#faq">Was du noch wissen solltest.</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../massstabsrechner/">Maßstabsrechner</a></li><li><a href="../altersrechner/">Altersrechner</a></li><li><a href="../prozentrechner/">Prozentrechner</a></li><li><a href="../tage-rechner/">Tage-Rechner</a></li><li><a href="../schlafzyklus-rechner/">Schlafzyklus-Rechner</a></li><li><a href="../ratgeber/bmi-frauen-maenner/">BMI Frauen Männer</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill: ease-in-out open/close animation
+   (2026-12-20), Esc, focus back to pill, in-page links close the
+   panel so the section is visible. The panel stays rendered with
+   visibility:hidden when closed so the CSS transition runs both
+   ways; [hidden] is dropped on first open and visibility plus
+   aria-expanded carry the state after that. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  var isOpen = false;
+  function setOpen(open) {
+    isOpen = open;
+    if (open) panel.hidden = false;
+    panel.classList.toggle('is-open', open);
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+    if (!open && panel.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+  }
+  pill.addEventListener('click', function () { setOpen(!isOpen); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (isOpen && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+    <script src="../assets/lang.js?v=3" defer></script>
   </body>
 </html>

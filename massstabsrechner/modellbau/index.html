@@ -35,8 +35,6 @@
         setTimeout(hide, 2500);
       })();
     </script>
-    <link rel="preload" href="../../fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
       /* Loading skeleton - inline so it paints before the stylesheet arrives.
          Shown by the <head> script adding .is-loading to <html>; hidden by default. */
@@ -55,14 +53,78 @@
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
       /* Nenngröße presets - page-local, same tokens as the design system. */
       .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-      .preset-button { border: 1px solid #245c48; border-radius: 999px; background: transparent; color: #245c48; font: 600 14px/1 "DM Sans", system-ui, sans-serif; padding: 9px 14px; cursor: pointer; }
+      .preset-button { border: 1px solid #245c48; border-radius: 999px; background: transparent; color: #245c48; font: 600 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; padding: 9px 14px; cursor: pointer; }
       .preset-button:hover { background: #d7ed7b; }
       .preset-button.is-active { background: #245c48; color: #f5f4ed; }
     </style>
-    <link rel="stylesheet" href="../../styles.min.css?v=38">
+    <link rel="stylesheet" href="../../styles.min.css?v=78">
     
     <script src="app.js" defer></script>
       <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Modellbau-Maßstabsrechner",
+      "url": "https://massklar-rechner.de/massstabsrechner/modellbau/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "de",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "description": "Modellbau-Maßstab umrechnen: echte Länge in Modell-Länge - für H0, Spur N, 1:72 und mehr. Kostenlos, ohne Anmeldung, mit Nenngrößen-Tabelle.",
+      "author": {
+        "@type": "Person",
+        "name": "Hastle",
+        "alternateName": "Hastle",
+        "description": "BSCS-Student",
+        "url": "https://massklar-rechner.de/ueber-massklar.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://massklar-rechner.de/#organization",
+        "name": "maßklar",
+        "url": "https://massklar-rechner.de/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://massklar-rechner.de/assets/logo-mark.svg"
+        }
+      },
+      "dateModified": "2026-12-20"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://massklar-rechner.de/massstabsrechner/modellbau/#webpage",
+      "url": "https://massklar-rechner.de/massstabsrechner/modellbau/",
+      "name": "Modellbau-Maßstabsrechner",
+      "inLanguage": "de",
+      "author": {
+        "@type": "Person",
+        "name": "Hastle",
+        "alternateName": "Hastle",
+        "description": "BSCS-Student",
+        "url": "https://massklar-rechner.de/ueber-massklar.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://massklar-rechner.de/#organization",
+        "name": "maßklar",
+        "url": "https://massklar-rechner.de/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://massklar-rechner.de/assets/logo-mark.svg"
+        }
+      },
+      "dateModified": "2026-12-20"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -162,7 +224,7 @@
     {
       "@type": "HowToStep",
       "name": "Denk an Fläche und Gewicht.",
-      "text": "Eine Länge teilt sich durch 87. Eine Fläche aber durch 87 mal 87 - und ein Gewicht sogar durch 87 mal 87 mal 87. Darum wiegt ein Modell so wenig, obwohl es genauso aussieht wie das Original. Fläche ×87² · Gewicht ×87³"
+      "text": "Eine Länge teilt sich durch 87. Eine Fläche aber durch 87 mal 87 - und ein Gewicht sogar durch 87 mal 87 mal 87. Darum wiegt ein Modell so wenig, obwohl es genauso aussieht wie das Original. Fläche ÷ 87² · Gewicht ÷ 87³"
     },
     {
       "@type": "HowToStep",
@@ -174,6 +236,7 @@
     </script>
   </head>
   <body class="tool-page">
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
     <div class="page-skeleton" id="page-skeleton" aria-hidden="true">
       <div class="sk-inner">
         <div class="sk-brand"><span class="sk-mark">mk</span></div>
@@ -193,7 +256,7 @@
       </div>
     </div>
     <header class="site-header">
-      <a class="brand" href="../../" aria-label="Maßklar Startseite"><img class="brand-img" src="../../assets/logo-mark.svg" width="30" height="30" alt="">
+      <a class="brand" href="../../" aria-label="Maßklar Startseite"><img loading="lazy" decoding="async" class="brand-img" src="../../assets/logo-mark.svg" width="30" height="30" alt="">
         <span>Maßklar<span class="brand-period">.</span></span>
       </a>
       <nav class="top-nav" aria-label="Hauptnavigation">
@@ -204,16 +267,17 @@
         <a href="../../ratgeber/">Ratgeber</a>
         <a href="../../ueber-massklar.html">Was ist maßklar?</a>
       </nav>
-      <a class="header-cta" href="#rechner">Jetzt berechnen <span aria-hidden="true">↗</span></a>
+      <div class="lang-toggle" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="false">En</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="de" class="is-active" aria-pressed="true">De</button></div>
+      <a class="header-cta" href="#rechner">Jetzt berechnen <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
     </header>
 
-    <main>
+    <main id="inhalt" tabindex="-1">
       <section class="hero">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span> Der Rechner für Modellbauer</p>
           <h1>Modellbau-Maßstab.<br><span>Für deine Bahn, dein Schiff, dein Flugzeug.</span></h1>
           <p class="hero-description">Ein Modell ist die echte Länge geteilt durch den Maßstab. Bei 1:72 ist ein 4,5 m langes Flugzeug im Modell 62,5 mm lang.</p>
-          <a class="text-link" href="#rechner">Rechner öffnen <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#rechner">Rechner öffnen <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 V20 M6 14 L12 20 L18 14"/></svg></span></a>
         </div>
       </section>
 
@@ -231,25 +295,25 @@
 
               <span class="target-label" id="preset-label">Deine Baugröße:</span>
               <div class="preset-row" role="group" aria-labelledby="preset-label" id="preset-row">
-                <button type="button" class="preset-button" data-scale="220">Z · 1:220</button>
-                <button type="button" class="preset-button" data-scale="160">N · 1:160</button>
-                <button type="button" class="preset-button" data-scale="120">TT · 1:120</button>
+                <button type="button" class="preset-button" aria-pressed="false" data-scale="220">Z · 1:220</button>
+                <button type="button" class="preset-button" aria-pressed="false" data-scale="160">N · 1:160</button>
+                <button type="button" class="preset-button" aria-pressed="false" data-scale="120">TT · 1:120</button>
                 <button type="button" class="preset-button is-active" data-scale="87">H0 · 1:87</button>
-                <button type="button" class="preset-button" data-scale="64">S · 1:64</button>
-                <button type="button" class="preset-button" data-scale="45">0 · 1:45</button>
-                <button type="button" class="preset-button" data-scale="32">I · 1:32</button>
-                <button type="button" class="preset-button" data-scale="22.5">II · 1:22,5</button>
-                <button type="button" class="preset-button" data-scale="72">1:72</button>
-                <button type="button" class="preset-button" data-scale="48">1:48</button>
-                <button type="button" class="preset-button" data-scale="35">1:35</button>
-                <button type="button" class="preset-button" data-scale="24">1:24</button>
+                <button type="button" class="preset-button" aria-pressed="false" data-scale="64">S · 1:64</button>
+                <button type="button" class="preset-button" aria-pressed="false" data-scale="45">0 · 1:45</button>
+                <button type="button" class="preset-button" aria-pressed="false" data-scale="32">I · 1:32</button>
+                <button type="button" class="preset-button" aria-pressed="false" data-scale="22.5">II · 1:22,5</button>
+                <button type="button" class="preset-button" aria-pressed="false" data-scale="72">1:72</button>
+                <button type="button" class="preset-button" aria-pressed="false" data-scale="48">1:48</button>
+                <button type="button" class="preset-button" aria-pressed="false" data-scale="35">1:35</button>
+                <button type="button" class="preset-button" aria-pressed="false" data-scale="24">1:24</button>
               </div>
 
               <div class="input-grid">
                 <div class="field" id="drawing-field">
                   <label for="drawing-length">Länge im Modell</label>
                   <div class="input-with-unit">
-                    <input id="drawing-length" name="drawing" type="number" min="0" step="any" placeholder="steht gleich hier" inputmode="decimal">
+                    <input id="drawing-length" name="drawing" type="text" placeholder="steht gleich hier" inputmode="decimal">
                     <select id="drawing-unit" name="drawingUnit" aria-label="Einheit der Länge im Modell">
                       <option value="mm">mm</option><option value="cm" selected>cm</option><option value="m">m</option><option value="km">km</option>
                     </select>
@@ -258,7 +322,7 @@
                 <div class="field" id="real-field">
                   <label for="real-length">Länge in echt</label>
                   <div class="input-with-unit">
-                    <input id="real-length" name="real" type="number" min="0" step="any" value="15" inputmode="decimal">
+                    <input id="real-length" name="real" type="text" value="15" inputmode="decimal">
                     <select id="real-unit" name="realUnit" aria-label="Einheit der realen Länge">
                       <option value="mm">mm</option><option value="cm">cm</option><option value="m" selected>m</option><option value="km">km</option>
                     </select>
@@ -268,25 +332,25 @@
                   <label for="scale-denominator">Maßstab</label>
                   <div class="ratio-input">
                     <span class="ratio-leading">1 :</span>
-                    <input id="scale-denominator" name="scale" type="number" min="0" step="any" value="87" inputmode="decimal" aria-label="Maßstabszahl nach 1 zu">
+                    <input id="scale-denominator" name="scale" type="text" value="87" inputmode="decimal" aria-label="Maßstabszahl nach 1 zu">
                   </div>
                 </div>
               </div>
               <p class="form-error" id="form-error" role="alert" hidden></p>
               <div class="calc-actions">
-              <button class="calculate-button" type="submit">Modell-Länge berechnen <span aria-hidden="true">↗</span></button>
+              <button class="calculate-button" type="submit">Modell-Länge berechnen <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></button>
             </div>
               <p class="live-hint">Du musst gar nicht erst auf den Knopf drücken: Sobald du tippst, steht das Ergebnis schon da.</p>
             </form>
             <p class="reset-row"><button type="button" class="reset-link" id="reset-button">Zurücksetzen</button></p>
 
             <div class="result-panel" id="result-panel" aria-live="polite" aria-atomic="true">
-              <div class="result-topline"><span>DEIN ERGEBNIS</span><span class="result-check" aria-hidden="true">✓</span></div>
+              <div class="result-topline"><span>DEIN ERGEBNIS</span><span class="result-check" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6"/></svg></span></div>
               <div class="result-value" id="result-value">17,2 cm</div>
               <p class="result-context" id="result-context">15 m in echt sind bei 1:87 im Modell 17,2 cm lang.</p>
               <p class="result-also" id="result-also">Das sind auch: 172,4 mm · 0,17 m</p>
-              <p class="result-also" id="result-scale-note">Bei 1:87: Flächen ×87², Volumen und Gewicht ×87³.</p>
-              <div class="result-meta"><span id="result-formula">15 m ÷ 87 = 17,2 cm</span><button type="button" id="copy-button">Ergebnis kopieren <span aria-hidden="true">⧉</span></button></div>
+              <p class="result-also" id="result-scale-note">Bei 1:87: Flächen ÷ 87², Volumen und Gewicht ÷ 87³.</p>
+              <div class="result-meta"><span id="result-formula">15 m ÷ 87 = 17,2 cm</span><button type="button" id="copy-button">Ergebnis kopieren <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9 H20 V20 H9 Z M5 15 H4 V4 H15 V5"/></svg></span></button></div>
             </div>
             <noscript><p class="form-error">Diese Seite braucht JavaScript zum Rechnen. Ein Beispiel: 15 m in echt sind bei 1:87 im Modell 17,2 cm lang.</p></noscript>
           </div>
@@ -297,31 +361,13 @@
       </div>
       </section>
 
-      <section class="overview-section" id="ueberblick" aria-label="Überblick">
-        <div class="overview-card">
-          <div class="overview-card-head">
-            <span class="overview-btn-title">Überblick</span>
-            <span class="overview-btn-sub">Das Wichtigste auf einen Blick</span>
-          </div>
-          <div class="overview-card-body">
-                <p>Ein Modell ist die echte Länge geteilt durch den Maßstab. Bei 1:72 ist ein 4,5 m langes Flugzeug im Modell 62,5 mm lang.</p>
-                <ul>
-                  <li><strong>Formel:</strong> Modell-Länge = echte Länge ÷ Maßstabszahl.</li>
-                  <li><strong>Beispiel:</strong> Ein 4,5 m langes Flugzeug ist bei 1:72 im Modell 62,5 mm lang.</li>
-                  <li><strong>Merke:</strong> Erst die Einheiten angleichen, dann rechnen, sonst wird das Zehnfache herauskommen.</li>
-                </ul>
-          </div>
-        </div>
-        <script>(function(){var c=document.querySelector('.overview-card');if(!c){return;}if(!('IntersectionObserver' in window)){c.classList.add('shine');return;}var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){c.classList.add('shine');o.disconnect();}},{threshold:0.35});o.observe(c);})();</script>
-      </section>
-
       <section class="quick-examples" id="beispiele">
         <div class="quick-title"><span class="eyebrow">Häufige Modelle</span><h2>Drei Beispiele aus der Werkstatt.</h2></div>
         <p class="examples-hint">Tipp eins an, der Rechner füllt sich von allein aus.</p>
         <div class="example-strip">
-          <button type="button" class="example-card" data-real="15" data-real-unit="m" data-scale="87" data-drawing-unit="cm"><span class="example-symbol">🚂</span><span class="example-text"><span class="example-title">H0-Lok</span><span class="example-sub">1:87 <i>·</i> 15 m = 17,2 cm</span></span><span class="example-arrow" aria-hidden="true">↗</span></button>
-          <button type="button" class="example-card" data-real="12" data-real-unit="m" data-scale="72" data-drawing-unit="cm"><span class="example-symbol">✈</span><span class="example-text"><span class="example-title">Flugzeug</span><span class="example-sub">1:72 <i>·</i> 12 m = 16,7 cm</span></span><span class="example-arrow" aria-hidden="true">↗</span></button>
-          <button type="button" class="example-card" data-real="100" data-real-unit="m" data-scale="200" data-drawing-unit="cm"><span class="example-symbol">🚢</span><span class="example-text"><span class="example-title">Schiff</span><span class="example-sub">1:200 <i>·</i> 100 m = 50 cm</span></span><span class="example-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="example-card" data-real="15" data-real-unit="m" data-scale="87" data-drawing-unit="cm"><span class="example-symbol">🚂</span><span class="example-text"><span class="example-title">H0-Lok</span><span class="example-sub">1:87 <i>·</i> 15 m = 17,2 cm</span></span><span class="example-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></button>
+          <button type="button" class="example-card" data-real="12" data-real-unit="m" data-scale="72" data-drawing-unit="cm"><span class="example-symbol">✈</span><span class="example-text"><span class="example-title">Flugzeug</span><span class="example-sub">1:72 <i>·</i> 12 m = 16,7 cm</span></span><span class="example-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></button>
+          <button type="button" class="example-card" data-real="100" data-real-unit="m" data-scale="200" data-drawing-unit="cm"><span class="example-symbol">🚢</span><span class="example-text"><span class="example-title">Schiff</span><span class="example-sub">1:200 <i>·</i> 100 m = 50 cm</span></span><span class="example-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></button>
         </div>
       </section>
 
@@ -334,7 +380,7 @@
               <tr><th scope="col">Nenngröße</th><th scope="col">Maßstab</th><th scope="col">Spurweite</th><th scope="col">Wofür?</th></tr>
             </thead>
             <tbody>
-              <tr class="scale-row" data-scale="220" data-real-unit="m"><th scope="row">Z</th><td>1:220</td><td>4,5 mm</td><td>Kleine Bahn, große Anlage</td></tr>
+              <tr class="scale-row" data-scale="220" data-real-unit="m"><th scope="row">Z</th><td>1:220</td><td>6,5 mm</td><td>Kleine Bahn, große Anlage</td></tr>
               <tr class="scale-row" data-scale="160" data-real-unit="m"><th scope="row">N</th><td>1:160</td><td>9 mm</td><td>Spur N</td></tr>
               <tr class="scale-row" data-scale="120" data-real-unit="m"><th scope="row">TT</th><td>1:120</td><td>12 mm</td><td>Spur TT</td></tr>
               <tr class="scale-row" data-scale="87" data-real-unit="m"><th scope="row">H0</th><td>1:87</td><td>16,5 mm</td><td>Die beliebteste Baugröße</td></tr>
@@ -356,7 +402,7 @@
           <div class="field">
             <label for="ship-speed">Echte Geschwindigkeit (Knoten)</label>
             <div class="input-with-unit">
-              <input id="ship-speed" name="shipSpeed" type="number" min="0" step="any" value="20" inputmode="decimal">
+              <input id="ship-speed" name="shipSpeed" type="text" value="20" inputmode="decimal">
               <span class="ratio-leading" aria-hidden="true">kn</span>
             </div>
           </div>
@@ -364,13 +410,13 @@
             <label for="ship-scale">Maßstab vom Modell</label>
             <div class="ratio-input">
               <span class="ratio-leading">1 :</span>
-              <input id="ship-scale" name="shipScale" type="number" min="0" step="any" value="200" inputmode="decimal" aria-label="Maßstabszahl vom Modell">
+              <input id="ship-scale" name="shipScale" type="text" value="200" inputmode="decimal" aria-label="Maßstabszahl vom Modell">
             </div>
           </div>
         </form>
         <p class="form-error" id="ship-error" role="alert" hidden></p>
         <div class="result-panel compare-result" id="ship-result-panel" aria-live="polite" aria-atomic="true">
-          <div class="result-topline"><span>IM MODELL</span><span class="result-check" aria-hidden="true">✓</span></div>
+          <div class="result-topline"><span>IM MODELL</span><span class="result-check" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6"/></svg></span></div>
           <div class="result-value" id="ship-result-value">1,41 kn</div>
           <p class="result-context" id="ship-result-context">20 Knoten in echt sind bei 1:200 im Modell 1,41 Knoten.</p>
           <div class="result-meta"><span id="ship-result-formula">20 kn ÷ √200 = 1,41 kn</span></div>
@@ -388,7 +434,7 @@
           <article class="guide-step"><span class="step-number">01</span><div><h3>Miss das Vorbild.</h3><p>Bevor du rechnest, brauchst du eine Zahl: Wie lang ist das echte Ding? Unsere Lok hier ist 15 m lang, das sind 1.500 cm. Alles andere ist Rechnen.</p><span class="step-equation">15 m = 1.500 cm</span></div></article>
           <article class="guide-step"><span class="step-number">02</span><div><h3>Wähl deine Baugröße.</h3><p>Baust du in H0, N oder TT? Jede Baugröße hat ihren festen Maßstab, H0 ist 1:87, Spur N ist 1:160. Tipp oben auf deine Baugröße, der Maßstab steht dann schon da.</p><span class="step-equation">H0 = 1:87 · N = 1:160 · TT = 1:120</span></div></article>
           <article class="guide-step"><span class="step-number">03</span><div><h3>Teil die echte Länge durch den Maßstab.</h3><p>Jetzt wird gerechnet: 15 m durch 87, das sind 17,2 cm. So lang muss deine Lok im Modell sein. Der Rechner macht das für dich, aber die Rechnung ist so einfach, dass du sie auch im Kopf nachprüfen kannst.</p><span class="step-equation">1.500 cm ÷ 87 = 17,2 cm</span></div></article>
-          <article class="guide-step"><span class="step-number">04</span><div><h3>Denk an Fläche und Gewicht.</h3><p>Eine Länge teilt sich durch 87. Eine Fläche aber durch 87 mal 87 und ein Gewicht sogar durch 87 mal 87 mal 87. Darum wiegt ein Modell so wenig, obwohl es genauso aussieht wie das Original.</p><span class="step-equation">Fläche ×87² · Gewicht ×87³</span></div></article>
+          <article class="guide-step"><span class="step-number">04</span><div><h3>Denk an Fläche und Gewicht.</h3><p>Eine Länge teilt sich durch 87. Eine Fläche aber durch 87 mal 87 und ein Gewicht sogar durch 87 mal 87 mal 87. Darum wiegt ein Modell so wenig, obwohl es genauso aussieht wie das Original.</p><span class="step-equation">Fläche ÷ 87² · Gewicht ÷ 87³</span></div></article>
           <article class="guide-step"><span class="step-number">05</span><div><h3>Schiffe: Geschwindigkeit mit der Wurzel.</h3><p>Ein Schiff fährt im Modell langsamer, nicht durch den Maßstab, sondern durch seine Wurzel. Bei 1:200 und 20 Knoten in echt sind das 1,41 Knoten im Modell. Probier es oben im Schiffs-Rechner aus.</p><span class="step-equation">20 kn ÷ √200 = 1,41 kn</span></div></article>
         </div>
       </section>
@@ -409,7 +455,7 @@
           <div class="field">
             <label for="compare-length">Länge auf dem Plan</label>
             <div class="input-with-unit">
-              <input id="compare-length" name="compareLength" type="number" min="0" step="any" value="10" inputmode="decimal">
+              <input id="compare-length" name="compareLength" type="text" value="10" inputmode="decimal">
               <select id="compare-unit" name="compareUnit" aria-label="Einheit der Länge auf dem Plan">
                 <option value="mm">mm</option><option value="cm" selected>cm</option><option value="m">m</option><option value="km">km</option>
               </select>
@@ -419,28 +465,33 @@
             <label for="compare-scale-a">Maßstab vom Plan</label>
             <div class="ratio-input">
               <span class="ratio-leading">1 :</span>
-              <input id="compare-scale-a" name="compareScaleA" type="number" min="0" step="any" value="48" inputmode="decimal" aria-label="Maßstabszahl vom Plan">
+              <input id="compare-scale-a" name="compareScaleA" type="text" value="48" inputmode="decimal" aria-label="Maßstabszahl vom Plan">
             </div>
           </div>
           <div class="field">
             <label for="compare-scale-b">Maßstab vom Modell</label>
             <div class="ratio-input">
               <span class="ratio-leading">1 :</span>
-              <input id="compare-scale-b" name="compareScaleB" type="number" min="0" step="any" value="72" inputmode="decimal" aria-label="Maßstabszahl vom Modell">
+              <input id="compare-scale-b" name="compareScaleB" type="text" value="72" inputmode="decimal" aria-label="Maßstabszahl vom Modell">
             </div>
           </div>
         </form>
         <p class="form-error" id="compare-error" role="alert" hidden></p>
         <div class="result-panel compare-result" id="compare-result-panel" aria-live="polite" aria-atomic="true">
-          <div class="result-topline"><span>IM MODELL</span><span class="result-check" aria-hidden="true">✓</span></div>
+          <div class="result-topline"><span>IM MODELL</span><span class="result-check" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6"/></svg></span></div>
           <div class="result-value" id="compare-result-value">6,7 cm</div>
           <p class="result-context" id="compare-result-context">10 cm auf dem Plan mit 1:48 sind im Maßstab 1:72 6,7 cm lang.</p>
           <div class="result-meta"><span id="compare-result-formula">10 cm × (48 ÷ 72) = 6,7 cm</span></div>
         </div>
       </section>
 
-      <section class="faq-section">
-        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p><h2>Fragst du dich<br>das auch?</h2></div>
+      <section class="fazit"><div class="fazit-panel"><h2 id="fazit">Fazit</h2><p>Echte Länge durch Maßstab teilen, fertig. Größere Zahl heißt kleineres Modell. Miss das Modell nach, bevor du baust.</p></div></section>
+
+<section class="immersive-section"><figure class="immersive-figure"><img src="../../assets/guide-hero-modellgroesse-berechnen.webp" srcset="../../assets/guide-hero-modellgroesse-berechnen-800.webp 800w, ../../assets/guide-hero-modellgroesse-berechnen.webp 1200w" sizes="(max-width: 860px) 92vw, 1000px" width="1200" height="750" alt="Modellbauer arbeitet an einem kleinen Modell" loading="lazy"><figcaption>Modellbau lebt vom Maßstab: klein gebaut, groß gedacht.</figcaption></figure></section>
+<section class="faq-section">
+        <div class="faq-heading"><p class="eyebrow">Noch eine Frage?</p>
+<h2 id="fragst-du-dich-das-auch">Fragst du dich<br>das auch?</h2></div>
+
         <div class="faq-list">
           <details><summary>Was ist eine Nenngröße?</summary><p>Eine Nenngröße ist der Name für eine Baugröße bei der Modelleisenbahn, H0, N, TT und so weiter. Dahinter steckt immer ein fester Maßstab: H0 ist 1:87, Spur N ist 1:160. Wenn du deine Nenngröße kennst, kennst du deinen Maßstab.</p></details>
           <details><summary>Welcher Maßstab passt zu meiner Modelleisenbahn?</summary><p>Das hängt von deiner Anlage ab: H0 (1:87) ist die beliebteste Baugröße in Deutschland, groß genug zum Anfassen, klein genug fürs Wohnzimmer. Spur N (1:160) passt auf noch weniger Platz, TT (1:120) liegt dazwischen.</p></details>
@@ -459,28 +510,28 @@
           <div class="scale-carousel-track"><a class="scale-chip" href="../1-zu-24/">Maßstab 1:24</a><a class="scale-chip" href="../1-zu-35/">Maßstab 1:35</a><a class="scale-chip" href="../1-zu-72/">Maßstab 1:72</a><a class="scale-chip" href="../1-zu-87/">Maßstab 1:87</a></div>
           <button class="scale-carousel-btn scale-carousel-next" type="button" aria-label="Weitere Maßstäbe">›</button>
         </div>
-        <p class="table-intro"><a href="../">Zum Maßstabsrechner für Karten und Grundrisse →</a></p>
+        <p class="table-intro"><a href="../">Zum Maßstabsrechner für Karten und Grundrisse <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 H20 M14 6 L20 12 L14 18"/></svg></a></p>
       </section>
 
-            <section class="more-tools">
+            <section class="quellen"><div class="quellen-panel"><h2 id="quellen">Quellen</h2><p>Modellbahn-Maßstäbe folgen den NEM-Normen des MOROP-Verbands.</p><p><a href="https://www.morop.org/" rel="noopener">MOROP, NEM-Normen</a></p></div></section>
+<section class="more-tools">
         <div class="quick-title"><span class="eyebrow">Mehr Rechner</span><h2>Das gibt es noch bei maßklar.</h2></div>
         <div class="tool-grid">
-          <a class="tool-card" href="../"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstabsrechner</span><span class="tool-desc">Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, um beide Längen zu sehen.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../../altersrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 12h14v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7z"/><path d="M9 9V6M12 9V5M15 9V6"/></svg></span><span class="tool-text"><span class="tool-title">Altersrechner</span><span class="tool-desc">Wie alt bist du, auf den Tag genau? In Jahren, Monaten und Tagen, plus Countdown bis zum nächsten Geburtstag.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../../tage-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></span><span class="tool-text"><span class="tool-title">Tage-Rechner</span><span class="tool-desc">Wie viele Tage sind es noch bis zum Urlaub? Zwei Daten wählen, fertig, mit Wochen, Arbeitstagen und Wochentag.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../../quadratmeter-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg></span><span class="tool-text"><span class="tool-title">Quadratmeter-Rechner</span><span class="tool-desc">Fläche von Zimmern und Grundstücken, mit Verschnitt und Kosten.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
-          <a class="tool-card" href="../../brutto-netto-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="3"/><path d="M6.5 10v.01M17.5 15v.01"/></svg></span><span class="tool-text"><span class="tool-title">Brutto-Netto-Rechner</span><span class="tool-desc">3.500 € brutto im Monat, was bleibt netto übrig? Der Rechner zieht Steuern und Abgaben ab.</span></span><span class="tool-arrow" aria-hidden="true">↗</span></a>
+          <a class="tool-card" href="../"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="tool-text"><span class="tool-title">Maßstabsrechner</span><span class="tool-desc">Vom Plan in die echte Welt und zurück. Eine Zahl eintippen, um beide Längen zu sehen.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../../altersrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 12h14v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7z"/><path d="M9 9V6M12 9V5M15 9V6"/></svg></span><span class="tool-text"><span class="tool-title">Altersrechner</span><span class="tool-desc">Wie alt bist du, auf den Tag genau? In Jahren, Monaten und Tagen, plus Countdown bis zum nächsten Geburtstag.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../../prozentrechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span class="tool-text"><span class="tool-title">Prozentrechner</span><span class="tool-desc">Rabatt, Erhöhung, Anteil, drei Zahlen, ein Ergebnis. Dauert ein paar Sekunden.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../../tage-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></span><span class="tool-text"><span class="tool-title">Tage-Rechner</span><span class="tool-desc">Wie viele Tage sind es noch bis zum Urlaub? Zwei Daten wählen, fertig, mit Wochen, Arbeitstagen und Wochentag.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../../quadratmeter-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg></span><span class="tool-text"><span class="tool-title">Quadratmeter-Rechner</span><span class="tool-desc">Fläche von Zimmern und Grundstücken, mit Verschnitt und Kosten.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
+          <a class="tool-card" href="../../brutto-netto-rechner/"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="3"/><path d="M6.5 10v.01M17.5 15v.01"/></svg></span><span class="tool-text"><span class="tool-title">Brutto-Netto-Rechner</span><span class="tool-desc">3.500 € brutto im Monat, was bleibt netto übrig? Der Rechner zieht Steuern und Abgaben ab.</span></span><span class="tool-arrow" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
 </div>
-        <p class="more-tools-link"><a href="../../">Alle Rechner ansehen <span aria-hidden="true">→</span></a></p>
-        <p class="more-tools-link"><a href="../../ratgeber/modellgroesse-berechnen/">Ratgeber: Modellgröße berechnen – so geht's <span aria-hidden="true">→</span></a></p>
-      </section>
-    </main>
+        <p class="more-tools-link"><a href="../../">Alle Rechner ansehen <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 H20 M14 6 L20 12 L14 18"/></svg></span></a></p>
+        <p class="more-tools-link"><a href="../../ratgeber/modellgroesse-berechnen/">Ratgeber: Modellgröße berechnen – so geht's <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 H20 M14 6 L20 12 L14 18"/></svg></span></a></p>
+      </section></main>
 
     <footer class="site-footer">
       <div class="footer-main">
         <div class="footer-brand-col">
-          <a class="brand footer-brand" href="../../"><img class="brand-img" src="../../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
+          <a class="brand footer-brand" href="../../"><img loading="lazy" decoding="async" class="brand-img" src="../../assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
           <p>Modellbau-Maßstab umrechnen. Einfach, schnell und ohne Mathe-Stress. Ein Produkt von Hastle.</p>
           <a class="footer-mail" href="mailto:kontakt@massklar-rechner.de">&#9993; kontakt@massklar-rechner.de</a>
         </div>
@@ -520,12 +571,12 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="current-year"></span> maßklar · Einfach rechnen. Klar verstehen.</span>
+        <span>© <span id="current-year"></span><span class="footer-hastle">Ein Hastle-Produkt</span> maßklar · Einfach rechnen. Klar verstehen.</span>
         
       </div>
       <p class="footer-note">Hinweis: Die Rechner und Informationen auf maßklar-rechner.de dienen nur der allgemeinen Orientierung. Die Ergebnisse können je nach persönlicher Situation und Rechtslage abweichen und ersetzen keine professionelle Steuer-, Rechts-, Finanz- oder medizinische Beratung.</p>
     </footer>
-    <button class="back-to-top" type="button" id="back-to-top" aria-label="Nach oben scrollen"><span aria-hidden="true">↑</span></button>
+    <button class="back-to-top" type="button" id="back-to-top" aria-label="Nach oben scrollen"><span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 V4 M6 10 L12 4 L18 10"/></svg></span></button>
     <script>
     // Back to top (2026-11-25): fixed button, appears after 500 px of scroll.
     (function () {
@@ -554,16 +605,88 @@
     })();
     </script>
     <div class="cookie-banner" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie-Hinweis" hidden>
-      <p class="cookie-banner-text">Wir nutzen Cookies nur, wenn sie nötig sind - zum Beispiel, damit die Rechner deine Eingaben merken und diese Auswahl hier gespeichert wird. Werbung gibt es im Moment nicht. Wir messen nur anonym, wie lange eine Seite offen ist, ohne Cookies und ohne persönliche Daten. <a class="cookie-banner-link" href="../../datenschutz.html">Mehr in der Datenschutzerklärung</a></p>
+      <p class="cookie-banner-text">Anonyme Statistik nur mit deiner Zustimmung. Ohne sie laden keine Tracker. <a class="cookie-banner-link" href="../../datenschutz.html">Datenschutz</a></p>
       <div class="cookie-banner-actions">
         <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Alle akzeptieren</button>
         <button type="button" class="cookie-btn cookie-btn-reject" data-cookie-reject>Ablehnen</button>
       </div>
     </div>
     <script src="../../assets/nav-overflow.min.js?v=1" defer></script>
-    <script src="../../assets/cookie-consent.min.js?v=3" defer></script>
+    <script src="../../assets/cookie-consent.min.js?v=4" defer></script>
     <script src="../../assets/webmcp.min.js?v=4" defer></script>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
-    <script src="/assets/time.js" defer></script>
+    <!-- Statistik erst nach Zustimmung: cookie-consent.js laedt diese beiden Skripte nur bei "accepted" -->
+    <script type="text/plain" data-consent-tracker data-tracker-type="module" data-src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script>
+    <script type="text/plain" data-consent-tracker data-src="../../assets/time.js"></script>
+<div class="lang-toggle lang-fab" role="group" aria-label="Sprache / Language"><span class="lang-fab-globe" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span><button type="button" data-lang="en" aria-pressed="false">En</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="de" class="is-active" aria-pressed="true">De</button></div>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Modellbau-Maßstab. Für deine Bahn, dein Schiff, dein Flugzeug.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Modellbau-Maßstab. Für deine Bahn, dein Schiff, dein Flugzeug.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Rechner</span>
+  <p class="overview-summary">Ein Modell ist die echte Länge geteilt durch den Maßstab. Bei 1:72 ist ein 4,5 m langes Flugzeug im Modell 62,5 mm lang.</p>
+  <p class="overview-meta">Rechner oben, Erklärung und Beispiele darunter.</p>
+  <ul class="overview-chips"><li><a href="#rechner">Zum Rechner</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragen</a></li><li><a href="#quellen">Quellen</a></li></ul>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#beispiele">Drei Beispiele aus der Werkstatt.</a></li><li><a href="#nenngroessen">Welche Baugröße hast du?</a></li><li><a href="#schiffe">Dein Schiff fährt im Modell langsamer. Warum?</a></li><li><a href="#anleitung">Modellbau-Maßstab: so funktioniert’s.</a></li><li><a href="#ueben">Üben wie in der Werkstatt.</a></li><li><a href="#vergleichen">Gleicher Plan, anderer Maßstab.</a></li><li><a href="#fazit">Fazit</a></li><li><a href="#fragst-du-dich-das-auch">Fragst du dich das auch?</a></li><li><a href="#massstaebe">Jeden Maßstab einzeln erklärt.</a></li><li><a href="#quellen">Quellen</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="../">Maßstabsrechner</a></li><li><a href="../../altersrechner/">Altersrechner</a></li><li><a href="../../prozentrechner/">Prozentrechner</a></li><li><a href="../../tage-rechner/">Tage-Rechner</a></li><li><a href="../../quadratmeter-rechner/">Quadratmeter-Rechner</a></li><li><a href="../../brutto-netto-rechner/">Brutto-Netto-Rechner</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill: ease-in-out open/close animation
+   (2026-12-20), Esc, focus back to pill, in-page links close the
+   panel so the section is visible. The panel stays rendered with
+   visibility:hidden when closed so the CSS transition runs both
+   ways; [hidden] is dropped on first open and visibility plus
+   aria-expanded carry the state after that. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  var isOpen = false;
+  function setOpen(open) {
+    isOpen = open;
+    if (open) panel.hidden = false;
+    panel.classList.toggle('is-open', open);
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+    if (!open && panel.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+  }
+  pill.addEventListener('click', function () { setOpen(!isOpen); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (isOpen && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+    <script src="../../assets/lang.js?v=3" defer></script>
   </body>
 </html>

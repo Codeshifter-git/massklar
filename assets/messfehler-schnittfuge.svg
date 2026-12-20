@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Die Schnittfuge frisst Holz">
+<rect width="800" height="520" fill="#fffefa"/>
+<text x="400" y="64" text-anchor="middle" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#193f34">Die Schnittfuge frisst Holz</text>
+<rect x="96" y="180" width="240" height="80" rx="8" fill="#e8c39a" stroke="#193f34" stroke-width="3"/>
+<rect x="352" y="180" width="32" height="80" fill="#c0392b"/>
+<rect x="400" y="180" width="304" height="80" rx="8" fill="#e8c39a" stroke="#193f34" stroke-width="3"/>
+<circle cx="368" cy="140" r="34" fill="none" stroke="#7f8c8d" stroke-width="8"/>
+<text x="216" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#193f34">Stück 1</text>
+<text x="368" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#c0392b">3 mm weg</text>
+<text x="552" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#193f34">Stück 2 wird kürzer</text>
+<text x="400" y="372" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#193f34">Schnittfuge immer einplanen</text>
+<text x="400" y="472" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#4f5f56">Pro Schnitt fehlen 2 bis 3 mm. Vier Schnitte sind fast 1 cm.</text>
+</svg>

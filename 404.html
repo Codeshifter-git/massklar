@@ -5,14 +5,13 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f4ed">
+    <meta name="robots" content="noindex, follow">
     <meta name="description" content="Diese Seite gibt es bei maßklar nicht. Zurück zur Startseite oder direkt zu einem Rechner.">
     <title>Seite nicht gefunden (404) | maßklar</title>
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_DE">
-    <link rel="canonical" href="https://massklar-rechner.de/">
     <meta property="og:title" content="Seite nicht gefunden (404) | maßklar">
     <meta property="og:description" content="Diese Seite gibt es bei maßklar nicht. Zurück zur Startseite oder direkt zu einem Rechner.">
-    <meta property="og:url" content="https://massklar-rechner.de/">
     <meta property="og:image" content="https://massklar-rechner.de/assets/og-image.png">
     <meta property="og:site_name" content="maßklar">
     <meta name="twitter:card" content="summary_large_image">
@@ -35,8 +34,6 @@
         setTimeout(hide, 2500);
       })();
     </script>
-    <link rel="preload" href="fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
       /* Loading skeleton - inline so it paints before the stylesheet arrives.
          Shown by the <head> script adding .is-loading to <html>; hidden by default. */
@@ -54,11 +51,12 @@
       @keyframes sk-shimmer { to { transform: translateX(100%); } }
       @media (prefers-reduced-motion: reduce) { .sk-bar::after, .sk-card::after { animation: none; } }
     </style>
-    <link rel="stylesheet" href="styles.min.css?v=38">
+    <link rel="stylesheet" href="styles.min.css?v=78">
     
 
   </head>
   <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
     <div class="topbar">
       <span class="topbar-tagline">Kostenlose Rechner, einfach erklärt.</span>
       <div class="topbar-socials">
@@ -68,26 +66,26 @@
       </div>
     </div>
     <header class="site-header">
-      <a class="brand" href="#" aria-label="Maßklar Startseite"><img class="brand-img" src="assets/logo-mark.svg" width="30" height="30" alt="">
+      <a class="brand" href="#" aria-label="Maßklar Startseite"><img loading="lazy" decoding="async" class="brand-img" src="assets/logo-mark.svg" width="30" height="30" alt="">
         <span>Maßklar<span class="brand-period">.</span></span>
       </a>
       <nav class="top-nav" aria-label="Hauptnavigation">
         <a href="#rechner">Rechner</a>
         <div class="nav-dropdown">
-          <button class="nav-dropdown-btn" type="button" aria-haspopup="true">Kategorien <span class="nav-dropdown-chevron" aria-hidden="true">↓</span></button>
+          <button class="nav-dropdown-btn" type="button" aria-haspopup="true">Kategorien <span class="nav-dropdown-chevron" aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 V20 M6 14 L12 20 L18 14"/></svg></span></button>
           <div class="nav-dropdown-menu">
             <a href="https://massklar-rechner.de/#kat-geld">Geld &amp; Finanzen</a>
             <a href="https://massklar-rechner.de/#kat-zeit">Zeit &amp; Datum</a>
             <a href="https://massklar-rechner.de/#kat-alltag">Alltag &amp; Wohnen</a>
           </div>
         </div>
-        <a href="#fragen">Fragen</a>
         <a href="ratgeber/">Ratgeber</a>
         <a href="ueber-massklar.html">Was ist maßklar?</a>
       </nav>
-      <a class="header-cta" href="#rechner">Jetzt berechnen <span aria-hidden="true">↗</span></a>
+      <div class="lang-toggle" role="group" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="false">En</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="de" class="is-active" aria-pressed="true">De</button></div>
+      <a class="header-cta" href="#rechner">Jetzt berechnen <span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></span></a>
     </header>
-    <main>
+    <main id="inhalt" tabindex="-1">
       <section class="hero">
         <div class="hero-copy">
           <p class="eyebrow">Fehler 404</p>
@@ -96,12 +94,13 @@
           <p><a class="button-primary" href="/">Zur Startseite</a> <a class="btn-kontakt" href="kontakt.html">Kontakt</a></p>
         </div>
       </section>
-      <section class="guide-section">
-        <h2>Was ist passiert?</h2>
+<figure class="erklaer-figure"><img src="assets/erklaer-404.svg" width="800" height="520" alt="Diese Seite gibt es nicht: Vielleicht ein alter Link. Zurück zur Startseite und neu rechnen." loading="lazy"><figcaption>Vielleicht ein alter Link. Zurück zur Startseite und neu rechnen.</figcaption></figure>
+<section class="guide-section">
+        <h2 id="was-ist-passiert">Was ist passiert?</h2>
         <p>Die Adresse, die du aufgerufen hast, gibt es bei maßklar nicht mehr. Meistens ist der Grund einfach: ein Tippfehler in der Adresse, ein alter Link aus einem Lesezeichen oder einer Suchmaschine, oder die Seite ist umgezogen und liegt jetzt unter einer anderen Adresse.</p>
 <p>Der Inhalt ist nicht weg, du bist nur auf der falschen Adresse gelandet.</p>
-        <h2>So geht es weiter</h2>
-        <p>Am schnellsten geht es über die Rechner unten weiter. Alle 15 Rechner von maßklar sind kostenlos, brauchen keine Anmeldung und zeigen dir das Ergebnis sofort. Suchst du lieber eine Erklärung statt eines Rechners, findest du sie im <a href="ratgeber/">Ratgeber</a>: Dort steht Schritt für Schritt, wie man einen Maßstab berechnet, Prozent rechnet oder das Hundealter ausrechnet.</p>
+        <h2 id="so-geht-es-weiter">So geht es weiter</h2>
+        <p>Am schnellsten geht es über die Rechner unten weiter. Alle 17 Rechner von maßklar sind kostenlos, brauchen keine Anmeldung und zeigen dir das Ergebnis sofort. Suchst du lieber eine Erklärung statt eines Rechners, findest du sie im <a href="ratgeber/">Ratgeber</a>: Dort steht Schritt für Schritt, wie man einen Maßstab berechnet, Prozent rechnet oder das Hundealter ausrechnet.</p>
 <p>Und wenn du den Rechner suchst, den du eben öffnen wolltest, ist er unten in der Liste bestimmt dabei.</p>
       </section>
       <section class="tools-section" id="rechner">
@@ -128,7 +127,7 @@
     <footer class="site-footer">
       <div class="footer-main">
         <div class="footer-brand-col">
-          <a class="brand footer-brand" href="#"><img class="brand-img" src="assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
+          <a class="brand footer-brand" href="#"><img loading="lazy" decoding="async" class="brand-img" src="assets/logo-mark.svg" width="26" height="26" alt=""><span>Maßklar<span class="brand-period">.</span></span></a>
           <p>Kostenlose Online-Rechner. Einfach, schnell und ohne Anmeldung. Ein Produkt von Hastle.</p>
           <a class="footer-mail" href="mailto:kontakt@massklar-rechner.de">&#9993; kontakt@massklar-rechner.de</a>
         </div>
@@ -168,12 +167,12 @@
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="current-year"></span> maßklar · Einfach rechnen. Klar verstehen.</span>
+        <span>© <span id="current-year"></span><span class="footer-hastle">Ein Hastle-Produkt</span> maßklar · Einfach rechnen. Klar verstehen.</span>
         
       </div>
       <p class="footer-note">Hinweis: Die Rechner und Informationen auf maßklar-rechner.de dienen nur der allgemeinen Orientierung. Die Ergebnisse können je nach persönlicher Situation und Rechtslage abweichen und ersetzen keine professionelle Steuer-, Rechts-, Finanz- oder medizinische Beratung.</p>
     </footer>
-    <button class="back-to-top" type="button" id="back-to-top" aria-label="Nach oben scrollen"><span aria-hidden="true">↑</span></button>
+    <button class="back-to-top" type="button" id="back-to-top" aria-label="Nach oben scrollen"><span aria-hidden="true"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 V4 M6 10 L12 4 L18 10"/></svg></span></button>
     <script>
     // Back to top (2026-11-25): fixed button, appears after 500 px of scroll.
     (function () {
@@ -202,16 +201,87 @@
     })();
     </script>
     <div class="cookie-banner" id="cookie-banner" role="region" aria-live="polite" aria-label="Cookie-Hinweis" hidden>
-      <p class="cookie-banner-text">Wir nutzen Cookies nur, wenn sie nötig sind - zum Beispiel, damit die Rechner deine Eingaben merken und diese Auswahl hier gespeichert wird. Werbung gibt es im Moment nicht. Wir messen nur anonym, wie lange eine Seite offen ist, ohne Cookies und ohne persönliche Daten. <a class="cookie-banner-link" href="datenschutz.html">Mehr in der Datenschutzerklärung</a></p>
+      <p class="cookie-banner-text">Anonyme Statistik nur mit deiner Zustimmung. Ohne sie laden keine Tracker. <a class="cookie-banner-link" href="datenschutz.html">Datenschutz</a></p>
       <div class="cookie-banner-actions">
         <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Alle akzeptieren</button>
         <button type="button" class="cookie-btn cookie-btn-reject" data-cookie-reject>Ablehnen</button>
       </div>
     </div>
     <script src="assets/nav-overflow.min.js?v=1" defer></script>
-    <script src="assets/cookie-consent.min.js?v=3" defer></script>
+    <script src="assets/cookie-consent.min.js?v=4" defer></script>
     <script src="assets/webmcp.min.js?v=4" defer></script>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script><!-- End Cloudflare Web Analytics -->
-    <script src="/assets/time.js" defer></script>
+    <!-- Statistik erst nach Zustimmung: cookie-consent.js laedt diese beiden Skripte nur bei "accepted" -->
+    <script type="text/plain" data-consent-tracker data-tracker-type="module" data-src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "25d307a5dbe846d79c3d1e1b2a2ef2a3"}'></script>
+    <script type="text/plain" data-consent-tracker data-src="assets/time.js"></script>
+<div class="lang-toggle lang-fab" role="group" aria-label="Sprache / Language"><span class="lang-fab-globe" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span><button type="button" data-lang="en" aria-pressed="false">En</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" data-lang="de" class="is-active" aria-pressed="true">De</button></div>
+<button class="overview-pill" id="overview-pill" type="button"
+  aria-expanded="false" aria-controls="overview-panel"
+  aria-label="Übersicht zu dieser Seite öffnen: Diese Seite gibt es nicht.">
+  <span class="overview-dot" aria-hidden="true"></span>Übersicht
+</button>
+<section class="overview-panel" id="overview-panel" hidden
+  role="dialog" aria-modal="false" aria-labelledby="overview-title">
+  <div class="overview-head">
+    <div>
+      <p class="overview-eyebrow">Auf dieser Seite</p>
+      <h2 class="overview-page-title" id="overview-title">Diese Seite gibt es nicht.</h2>
+    </div>
+    <button class="overview-close" type="button"
+      aria-label="Übersicht schließen">&times;</button>
+  </div>
+  <span class="overview-type">Fehlerseite</span>
+  <p class="overview-summary">Die Adresse stimmt nicht, oder die Seite ist umgezogen. Kein Problem, hier geht es weiter.</p>
+  <p class="overview-meta">Diese Seite gibt es nicht. Unten geht es weiter.</p>
+  <h3>Inhalt</h3>
+  <ol class="overview-toc"><li><a href="#was-ist-passiert">Was ist passiert?</a></li><li><a href="#so-geht-es-weiter">So geht es weiter</a></li><li><a href="#rechner">Beliebte Rechner</a></li></ol>
+  <h3>Passend dazu</h3>
+  <ul class="overview-links"><li><a href="massstabsrechner/">Maßstabsrechner</a></li><li><a href="prozentrechner/">Prozentrechner</a></li><li><a href="bmi-rechner/">BMI-Rechner</a></li><li><a href="brutto-netto-rechner/">Brutto-Netto-Rechner</a></li><li><a href="steuerklassenrechner/">Steuerklassenrechner</a></li><li><a href="tage-rechner/">Tage-Rechner</a></li></ul>
+  <div class="overview-foot">
+    <p>Ein Hastle-Produkt</p>
+  </div>
+</section>
+
+<script>
+/* Page overview pill: ease-in-out open/close animation
+   (2026-12-20), Esc, focus back to pill, in-page links close the
+   panel so the section is visible. The panel stays rendered with
+   visibility:hidden when closed so the CSS transition runs both
+   ways; [hidden] is dropped on first open and visibility plus
+   aria-expanded carry the state after that. */
+(function () {
+  var pill = document.getElementById('overview-pill');
+  var panel = document.getElementById('overview-panel');
+  if (!pill || !panel) return;
+  var closeBtn = panel.querySelector('.overview-close');
+  var isOpen = false;
+  function setOpen(open) {
+    isOpen = open;
+    if (open) panel.hidden = false;
+    panel.classList.toggle('is-open', open);
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && closeBtn) closeBtn.focus();
+    if (!open && panel.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+  }
+  pill.addEventListener('click', function () { setOpen(!isOpen); });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    setOpen(false); pill.focus();
+  });
+  panel.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen) { setOpen(false); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (isOpen && !panel.contains(e.target) &&
+        !pill.contains(e.target)) setOpen(false);
+  });
+})();
+</script>
+
+    <script src="assets/lang.js?v=3" defer></script>
   </body>
 </html>

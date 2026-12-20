@@ -104,8 +104,8 @@ WORLD = {
         ratio=("Ein Bahnsteig", 60), area=("Eine Modellbahnanlage", 100, 50),
         vol=("Ein Bahnhof", 20)),
     (1, 100): dict(
-        suffix="Bauplan",
-        hook="Baupläne und Grundrisse: 1 cm auf dem Plan ist genau 1 m auf der Baustelle.",
+        suffix="Grundriss & Bauplan",
+        hook="Grundrisse und Baupläne: 1 cm auf dem Plan ist genau 1 m auf der Baustelle.",
         fwd=("Eine Hauswand", 9), rev=("Ein Einfamilienhaus", 1200),
         ratio=("Ein Gartenweg", 15), area=("Ein Grundstück", 20, 15),
         vol=("Ein Haus", 10)),
@@ -146,8 +146,8 @@ WORLD = {
         ratio=("Eine Stadtmauer", 25), area=("Ein Spielfeld", 60, 40),
         vol=("Ein Turm", 5)),
     (1, 500): dict(
-        suffix="Bebauungsplan",
-        hook="Bebauungspläne lesen: Straßen, Plätze und Baufelder in deiner Gemeinde.",
+        suffix="Lageplan & Bebauungsplan",
+        hook="Lageplan und Bebauungsplan lesen: Straßen, Plätze und Baufelder in deiner Gemeinde.",
         fwd=("Eine Wohnstraße", 20), rev=("Ein Stadtplatz", 5000),
         ratio=("Ein Baublock", 16), area=("Ein Neubaugebiet", 20, 14),
         vol=("Ein Hochhaus", 4)),

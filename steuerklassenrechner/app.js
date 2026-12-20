@@ -172,6 +172,17 @@ function midijobAN(ae, kinder, kvz, sachsen, rvPflichtig) {
 
 function svSum(sv) { return round2(sv.kv + sv.pv + sv.rv + sv.av); }
 
+/* Minijob (bis 603 €): keine Lohnsteuer/SV für den Arbeitnehmer, aber
+   Rentenbeitrag, wenn nicht befreit: 18,6 % von max(Brutto, 175 €)
+   Mindestbasis minus 15 % Arbeitgeberanteil - nie mehr als das Brutto,
+   die Auszahlung wird nie negativ. */
+function minijobRv(monat, rvPflichtig) {
+  if (!rvPflichtig || monat <= 0) return 0;
+  const raw = 0.186 * Math.max(monat, 175) - 0.15 * monat;
+  return round2(Math.min(monat, Math.max(0, raw)));
+}
+
+
 /* Ein Fall komplett durchrechnen (Monatswerte, auf Cent gerundet).
    Die Aufschlüsselung geht immer exakt auf: Netto = Brutto − alle Abzüge. */
 function berechnen(state) {
@@ -180,10 +191,11 @@ function berechnen(state) {
   const monat = state.zeitraum === "jahr" ? state.brutto / 12 : state.brutto;
   const jahresbrutto = state.zeitraum === "jahr" ? state.brutto : state.brutto * 12;
   if (monat <= P.MIDI_G) {
+    const rv = minijobRv(monat, state.rvPflichtig);
     return {
       monat: round2(monat), jahresbrutto: round2(jahresbrutto),
-      lst: 0, soli: 0, ki: 0, sv: { kv: 0, pv: 0, rv: 0, av: 0 },
-      svNormal: null, netto: round2(monat), isMinijob: true, isMidijob: false
+      lst: 0, soli: 0, ki: 0, sv: { kv: 0, pv: 0, rv: rv, av: 0 },
+      svNormal: null, netto: round2(monat - rv), isMinijob: true, isMidijob: false
     };
   }
   const lst = round2(lohnsteuerJahr(jahresbrutto, state.stkl, state.kinder, kvz, sachsen, state.rvPflichtig) / 12);
@@ -263,10 +275,11 @@ function berechnenFaktor(state, faktor) {
   const monat = state.brutto;
   const jahresbrutto = state.brutto * 12;
   if (monat <= P.MIDI_G) {
+    const rv = minijobRv(monat, state.rvPflichtig);
     return {
       monat: round2(monat), jahresbrutto: round2(jahresbrutto),
-      lst: 0, soli: 0, ki: 0, sv: { kv: 0, pv: 0, rv: 0, av: 0 },
-      svNormal: null, netto: round2(monat), isMinijob: true, isMidijob: false
+      lst: 0, soli: 0, ki: 0, sv: { kv: 0, pv: 0, rv: rv, av: 0 },
+      svNormal: null, netto: round2(monat - rv), isMinijob: true, isMidijob: false
     };
   }
   const lst = round2((lohnsteuerJahr(jahresbrutto, "IV", state.kinder, kvz, sachsen, state.rvPflichtig) * faktor) / 12);
@@ -317,8 +330,11 @@ function vergleich(aBrutto, bBrutto, kinder, kircheA, kircheB, bundesland, kvz, 
     faktor: { a: fak.a, b: fak.b, sum: sum(fak), erk: erk(fak), faktor: f },
     viii: { a: viii.a, b: viii.b, sum: sum(viii), erk: erk(viii) }
   };
+  // V/III gehört dazu: Verdient B mehr, ist V/III die beste Kombination,
+  // nicht III/V. Bei Gleichstand bleibt die frühere (ruhigere) Wahl.
   let best = "iviv";
   if (kombis.iiiv.sum > kombis[best].sum) best = "iiiv";
+  if (kombis.viii.sum > kombis[best].sum) best = "viii";
   if (kombis.faktor.sum > kombis[best].sum) best = "faktor";
   return {
     kombis: kombis, jahressteuer: js.est, kfbBesser: js.kfbBesser, faktor: f,
@@ -397,8 +413,8 @@ function applyState(s) {
 }
 
 function showError(msg) {
-  if (msg) { errorEl.textContent = msg; errorEl.hidden = false; }
-  else { errorEl.textContent = ""; errorEl.hidden = true; }
+  if (msg) { errorEl.textContent = msg; errorEl.hidden = false; resultPanel.hidden = true; copyButton.disabled = true; }
+  else { errorEl.textContent = ""; errorEl.hidden = true; resultPanel.hidden = false; copyButton.disabled = false; }
 }
 
 function extraRow(label, value, total) {
@@ -427,8 +443,12 @@ function render() {
 
   const v = vergleich(s.a, s.b, s.kinder, s.kircheA, s.kircheB, s.bundesland, s.kvz, s.rvPflichtig);
   const k = v.kombis;
-  const bestName = { iiiv: "III/V", iviv: "IV/IV", faktor: "IV/IV mit Faktor" }[v.best];
-  const diffIIIV = round2(k.iiiv.sum - k.iviv.sum);
+  const bestName = { iiiv: "III/V", viii: "V/III", iviv: "IV/IV", faktor: "IV/IV mit Faktor" }[v.best];
+  // III gehört zum höheren Gehalt: verdient B mehr, heißt die Kombi V/III.
+  const hochKey = s.b > s.a ? "viii" : "iiiv";
+  const hochName = hochKey === "viii" ? "V/III" : "III/V";
+  const hochWer = hochKey === "viii" ? "Partner B in III, Partner A in V" : "Partner A in III, Partner B in V";
+  const diffIIIV = round2(k[hochKey].sum - k.iviv.sum);
   const diffFaktor = round2(k.faktor.sum - k.iviv.sum);
   const kinderText = s.kinder === 0 ? "keine Kinder" : (s.kinder === 1 ? "1 Kind" : s.kinder + " Kinder");
 
@@ -436,23 +456,25 @@ function render() {
   resultValue.textContent = euro(k[v.best].sum, true);
   let empfehlung;
   if (!v.beideVerdienen) {
-    empfehlung = "Mit nur einem Gehalt ist III/V die richtige Wahl: " + euro(k.iiiv.sum, true) + " gemeinsam statt " + euro(k.iviv.sum, true) + " mit IV/IV - und mit der Steuererklärung kommt nichts nach, die einbehaltene Steuer entspricht schon der Jahressteuer. Das Faktorverfahren gibt es nur, wenn beide arbeiten.";
+    empfehlung = "Mit nur einem Gehalt ist " + hochName + " die richtige Wahl (" + hochWer + "): " + euro(k[hochKey].sum, true) + " gemeinsam statt " + euro(k.iviv.sum, true) + " mit IV/IV - und mit der Steuererklärung kommt nichts nach, die einbehaltene Steuer entspricht schon der Jahressteuer. Das Faktorverfahren gibt es nur, wenn beide arbeiten.";
   } else if (diffIIIV <= 0) {
-    empfehlung = "Eure Gehälter sind fast gleich - IV/IV passt zu euch. III/V würde euch " + euro(-diffIIIV, true) + " weniger Netto im Monat bringen, und der Faktor wäre 1,000, also wirkungslos. Mit IV/IV kommt mit der Steuererklärung voraussichtlich " + erkText(k.iviv.erk).toLowerCase() + ".";
+    empfehlung = "Eure Gehälter sind fast gleich - IV/IV passt zu euch. " + hochName + " würde euch " + euro(-diffIIIV, true) + " weniger Netto im Monat bringen, und der Faktor wäre 1,000, also wirkungslos. Mit IV/IV kommt mit der Steuererklärung voraussichtlich " + erkText(k.iviv.erk).toLowerCase() + ".";
   } else {
-    empfehlung = "III/V bringt das meiste Netto im Monat: " + euro(diffIIIV, true) + " mehr als IV/IV - aber rechnet mit einer Nachzahlung von ca. " + euro(Math.round(k.iiiv.erk)) + " mit der Steuererklärung. Wenn ihr keine Nachzahlung wollt, nehmt IV/IV mit Faktor (" + faktorText(v.faktor) + "): " + euro(diffFaktor, true) + " mehr als IV/IV im Monat und die Steuererklärung ist " + erkText(k.faktor.erk).toLowerCase() + ".";
+    empfehlung = hochName + " bringt das meiste Netto im Monat (" + hochWer + "): " + euro(diffIIIV, true) + " mehr als IV/IV - aber rechnet mit einer Nachzahlung von ca. " + euro(Math.round(k[hochKey].erk)) + " mit der Steuererklärung. Wenn ihr keine Nachzahlung wollt, nehmt IV/IV mit Faktor (" + faktorText(v.faktor) + "): " + euro(diffFaktor, true) + " mehr als IV/IV im Monat und die Steuererklärung ist " + erkText(k.faktor.erk).toLowerCase() + ".";
   }
   resultContext.textContent = euro(s.a) + " und " + euro(s.b) + " brutto, " + kinderText + ": " + empfehlung;
   resultAlso.textContent = "Das sind " + euro(round2(k[v.best].sum * 12)) + " im Jahr. Die Jahressteuer ist in allen Kombinationen gleich: " + euro(v.jahressteuer) + ".";
   let extra = "";
   extra += extraRow("Netto gemeinsam (III/V)", euro(k.iiiv.sum, true));
+  extra += extraRow("Netto gemeinsam (V/III)", euro(k.viii.sum, true));
   extra += extraRow("Netto gemeinsam (IV/IV)", euro(k.iviv.sum, true));
   extra += extraRow("Netto gemeinsam (IV/IV mit Faktor " + faktorText(v.faktor) + ")", euro(k.faktor.sum, true));
   extra += extraRow("Jahressteuer (Splitting, alle gleich)", euro(v.jahressteuer));
   extra += extraRow("Steuererklärung III/V (geschätzt)", erkText(k.iiiv.erk));
+  extra += extraRow("Steuererklärung V/III (geschätzt)", erkText(k.viii.erk));
   extra += extraRow("Steuererklärung IV/IV (geschätzt)", erkText(k.iviv.erk));
   extra += extraRow("Steuererklärung Faktor (geschätzt)", erkText(k.faktor.erk));
-  extra += extraRow("Mehr Netto im Monat (III/V statt IV/IV)", diffText(diffIIIV), true);
+  extra += extraRow("Mehr Netto im Monat (" + hochName + " statt IV/IV)", diffText(diffIIIV), true);
   resultExtra.innerHTML = extra;
   resultFormula.textContent = bestName + ": " + euro(k[v.best].a.netto, true) + " (Partner A) + " + euro(k[v.best].b.netto, true) + " (Partner B) = " + euro(k[v.best].sum, true) + " gemeinsam";
   einverdienerNote.hidden = v.beideVerdienen;
@@ -465,7 +487,7 @@ function render() {
     { key: "iiiv", name: "III/V", hinweis: "A in III, B in V" },
     { key: "iviv", name: "IV/IV", hinweis: "Beide in IV" },
     { key: "faktor", name: "IV/IV mit Faktor " + faktorText(v.faktor), hinweis: "Beide in IV, Steuer × Faktor" },
-    { key: "viii", name: "V/III", hinweis: "A in V, B in III - fast immer falsch" }
+    { key: "viii", name: "V/III", hinweis: s.b > s.a ? "A in V, B in III - B verdient mehr" : "A in V, B in III" }
   ];
   vergleichTbody.innerHTML = zeilen.map(function (z) {
     const r = k[z.key];
@@ -566,7 +588,9 @@ copyButton.addEventListener("click", function () {
   const s = readState();
   const v = vergleich(s.a, s.b, s.kinder, s.kircheA, s.kircheB, s.bundesland, s.kvz, s.rvPflichtig);
   const k = v.kombis;
-  const text = "Gemeinsames Netto: " + euro(k[v.best].sum, true) + " im Monat (" + { iiiv: "III/V", iviv: "IV/IV", faktor: "IV/IV mit Faktor" }[v.best] + "). IV/IV: " + euro(k.iviv.sum, true) + ", III/V: " + euro(k.iiiv.sum, true) + ", mit Faktor " + faktorText(v.faktor) + ": " + euro(k.faktor.sum, true) + ". Jahressteuer " + euro(v.jahressteuer) + " (Splitting, alle gleich). Geschätzte Steuererklärung III/V: " + erkText(k.iiiv.erk) + ". Richtwert, Stand November 2026.";
+  const hochKey = s.b > s.a ? "viii" : "iiiv";
+  const hochName = hochKey === "viii" ? "V/III" : "III/V";
+  const text = "Gemeinsames Netto: " + euro(k[v.best].sum, true) + " im Monat (" + { iiiv: "III/V", viii: "V/III", iviv: "IV/IV", faktor: "IV/IV mit Faktor" }[v.best] + "). IV/IV: " + euro(k.iviv.sum, true) + ", III/V: " + euro(k.iiiv.sum, true) + ", V/III: " + euro(k.viii.sum, true) + ", mit Faktor " + faktorText(v.faktor) + ": " + euro(k.faktor.sum, true) + ". Jahressteuer " + euro(v.jahressteuer) + " (Splitting, alle gleich). Geschätzte Steuererklärung " + hochName + ": " + erkText(k[hochKey].erk) + ". Richtwert, Stand November 2026.";
   const done = function () {
     copyButton.textContent = "Kopiert ✓";
     copyButton.classList.add("copied");

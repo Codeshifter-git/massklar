@@ -46,20 +46,27 @@ function daysBetween(a, b) {
 
 /* Ganze Jahre, Monate und Tage zwischen zwei Daten.
    Monate werden mit echten Monatslängen gezählt, nicht mit 30 Tagen. */
+function addMonthsClamped(d, m) {
+  const total = d.getFullYear() * 12 + d.getMonth() + m;
+  const y = Math.floor(total / 12);
+  const mo = total - y * 12;
+  const last = new Date(y, mo + 1, 0).getDate();
+  return new Date(y, mo, Math.min(d.getDate(), last));
+}
+
+/* Verankert am Geburtsdatum: ganze Monate ab Geburt (31.01. + 1 Monat =
+   28.02.), Rest Tage. Die alte Subtraktion lieferte negative Tage
+   (31.01. -> 01.03. ergab -2 Tage). */
 function calcAge(birth, ref) {
-  let years = ref.getFullYear() - birth.getFullYear();
-  let months = ref.getMonth() - birth.getMonth();
-  let days = ref.getDate() - birth.getDate();
-  if (days < 0) {
-    months -= 1;
-    const prevMonthLastDay = new Date(ref.getFullYear(), ref.getMonth(), 0).getDate();
-    days += prevMonthLastDay;
-  }
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
-  return { years, months, days };
+  let totalMonths = (ref.getFullYear() - birth.getFullYear()) * 12
+    + (ref.getMonth() - birth.getMonth());
+  if (utcMs(addMonthsClamped(birth, totalMonths)) > utcMs(ref)) totalMonths -= 1;
+  const anchor = addMonthsClamped(birth, totalMonths);
+  return {
+    years: Math.floor(totalMonths / 12),
+    months: totalMonths % 12,
+    days: daysBetween(anchor, ref)
+  };
 }
 
 function nextBirthday(birth, ref) {
@@ -141,6 +148,7 @@ function calculate(event, silent = false) {
       : `Nächster Geburtstag in ${daysTo} ${daysTo === 1 ? "Tag" : "Tagen"}, am ${fmtDate.format(next)}`;
     resultExtra.textContent = `${birthdayText} · Sternzeichen: ${sign}`;
     resultPanel.hidden = false;
+    copyButton.disabled = false;
     resultPanel.classList.remove("flash");
     void resultPanel.offsetWidth;
     resultPanel.classList.add("flash");
@@ -148,6 +156,7 @@ function calculate(event, silent = false) {
   } catch (error) {
     // Leise beim Tippen: kein Fehler-Blinken, solange ein Datum noch
     // halb eingetippt ist. Der Fehler kommt erst beim Abschicken.
+    resultPanel.hidden = true; copyButton.disabled = true;
     if (silent) { errorMessage.hidden = true; return; }
     fail(error.message, error.field);
   }
