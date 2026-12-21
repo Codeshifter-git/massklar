@@ -20,7 +20,18 @@ const resultFormula = document.querySelector("#result-formula");
 const resultPanel = document.querySelector("#result-panel");
 const calculateButton = document.querySelector(".calculate-button");
 const copyButton = document.querySelector("#copy-button");
-const formatNumber = new Intl.NumberFormat("de-DE", { maximumSignificantDigits: 8 });
+// Display rounding only (2026-12-21): 6,67 cm, not 6,6666667 cm.
+// Math underneath keeps full precision; only the shown text is rounded.
+const formatSmall = new Intl.NumberFormat("de-DE", { maximumSignificantDigits: 3 });
+const formatByDigits = {
+  0: new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 }),
+  1: new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }),
+  2: new Intl.NumberFormat("de-DE", { maximumFractionDigits: 2 }),
+  3: new Intl.NumberFormat("de-DE", { maximumFractionDigits: 3 }),
+  5: new Intl.NumberFormat("de-DE", { maximumFractionDigits: 5 }),
+};
+const LENGTH_DIGITS = { mm: 1, cm: 2, m: 2, km: 3, in: 2, ft: 2, yd: 2, mi: 3, nmi: 3 };
+const AREA_DIGITS = { "cm2": 2, "m2": 2, "km2": 5, "in2": 2, "ft2": 2 };
 // Deutsche Zahl: "25.000" = 25000 (Tausenderpunkt), "2,5" = 2.5.
 function parseGermanNumber(text) {
   const raw = String(text == null ? "" : text).trim().replace(/\s/g, "").replace(/\u2212/g, "-");
@@ -35,7 +46,15 @@ let target = "real";
 let lastSubmitAt = 0;
 let lastValue = "";
 
-function format(value) { return formatNumber.format(value); }
+function format(value, digits) {
+  const d = digits == null ? 2 : digits;
+  // Tiny values must not round to "0": below 0,01 keep 3 significant digits.
+  if (value !== 0 && Math.abs(value) < 0.01) return formatSmall.format(value);
+  return formatByDigits[d].format(value);
+}
+// Field write-back keeps 8 significant digits for precision, but in German
+// notation: "1,234" must not come back as "1.234" (= 1234 when re-parsed).
+function fieldValue(x) { return String(Number(x.toPrecision(8))).replace(".", ","); }
 // Default result unit by scale: small scales (1:1) read best in cm,
 // model scales in m, map scales in km. Only the fresh-load default;
 // a saved state, a URL param or the user's own pick always wins.
@@ -45,7 +64,7 @@ function defaultRealUnitForScale(scale) {
   return "cm";
 }
 function formatLength(meters, preferredUnit) {
-  return `${format(meters / unitInMeters[preferredUnit])} ${preferredUnit}`;
+  return `${format(meters / unitInMeters[preferredUnit], LENGTH_DIGITS[preferredUnit])} ${preferredUnit}`;
 }
 function formatScale(drawingMeters, realMeters) {
   const ratio = drawingMeters / realMeters;
@@ -207,7 +226,7 @@ function calculate(event, silent = false) {
       alsoMeters = real; alsoUnit = realUnit.value;
       // Auf 8 signifikante Stellen runden: sonst zeigen die Felder
       // Fließkomma-Artefakte wie 13.333333333333332 (3:1, 4 cm Zeichnung).
-      realInput.value = String(Number((real / unitInMeters[realUnit.value]).toPrecision(8)));
+      realInput.value = fieldValue((real / unitInMeters[realUnit.value]));
     } else if (target === "drawing") {
       const real = realMeters * unitInMeters[realUnit.value];
       const drawing = real / scaleDenominator;
@@ -216,7 +235,7 @@ function calculate(event, silent = false) {
       context = `${format(realMeters)} ${realUnit.value} in echt sind bei ${formatScaleLabel(scaleDenominator)} auf der Zeichnung ${value} lang.`;
       formula = `${format(realMeters)} ${realUnit.value} ÷ ${format(scaleDenominator)} = ${formatLength(drawing, drawingUnit.value)}`;
       alsoMeters = drawing; alsoUnit = drawingUnit.value;
-      drawingInput.value = String(Number((drawing / unitInMeters[drawingUnit.value]).toPrecision(8)));
+      drawingInput.value = fieldValue((drawing / unitInMeters[drawingUnit.value]));
     } else {
       const drawing = drawingMeters * unitInMeters[drawingUnit.value];
       const real = realMeters * unitInMeters[realUnit.value];
@@ -225,7 +244,7 @@ function calculate(event, silent = false) {
       value = ratio;
       context = `${format(drawingMeters)} ${drawingUnit.value} auf der Zeichnung sind in echt ${format(realMeters)} ${realUnit.value} lang.`;
       formula = `${formatLength(drawing, "m")} : ${formatLength(real, "m")} = ${ratio}`;
-      scaleInput.value = String(Number((real / drawing).toPrecision(8)));
+      scaleInput.value = fieldValue((real / drawing));
     }
 
     if (resultValue) resultValue.textContent = value;
@@ -445,7 +464,7 @@ const areaValue = document.querySelector("#area-result-value");
 const areaContext = document.querySelector("#area-result-context");
 const areaFormula = document.querySelector("#area-result-formula");
 function formatArea(m2, unit) {
-  return `${format(m2 / areaInM2[unit])} ${areaLabels[unit]}`;
+  return `${format(m2 / areaInM2[unit], AREA_DIGITS[unit])} ${areaLabels[unit]}`;
 }
 function calculateArea(silent = false) {
   if (!areaPlan || !areaScale || !areaError || !areaPanel) return;
@@ -473,7 +492,7 @@ function calculateArea(silent = false) {
   areaFormula.textContent = `${format(plan)} ${areaLabels[areaPlanUnit.value]} × ${format(scale)}² = ${formatArea(realM2, areaPlanUnit.value)} = ${formatArea(realM2, areaRealUnit.value)}`;
   // Auf 8 signifikante Stellen runden: sonst zeigt das Feld
   // Fließkomma-Artefakte wie 12.000000000000002 (12 cm² bei 1:100).
-  areaReal.value = String(Number((realM2 / areaInM2[areaRealUnit.value]).toPrecision(8)));
+  areaReal.value = fieldValue((realM2 / areaInM2[areaRealUnit.value]));
   areaPanel.hidden = false;
 }
 for (const el of [areaPlan, areaPlanUnit, areaScale, areaRealUnit].filter(Boolean)) {
